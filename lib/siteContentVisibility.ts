@@ -24,6 +24,8 @@ export const INTERNAL_SITE_CONTENT_KEYS = [
   "shipping_restrict_to_zones",
   "wa_confirm_template",
   "wa_dispatch_template",
+  "theme_preset",
+  "theme_brand_hex",
 ] as const;
 
 export type InternalSiteContentKey = (typeof INTERNAL_SITE_CONTENT_KEYS)[number];

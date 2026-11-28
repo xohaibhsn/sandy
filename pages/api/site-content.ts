@@ -65,6 +65,11 @@ import type { AdminSession } from '../../lib/adminAuth';
 import { getAdminSession } from '../../lib/adminAuth';
 import { filterSiteContentForPublic } from '../../lib/siteContentVisibility';
 import { auditFieldDiff, recordAudit } from '../../lib/auditLog';
+import {
+  assertThemeBatchValid,
+  isThemeContentKey,
+  validateThemeSetting,
+} from '../../lib/theme';
 
 export class ContentValidationError extends Error {
   constructor(message: string) {
@@ -145,6 +150,14 @@ function persistSiteContentValue(
 
   if (isShippingSettingsContentKey(key)) {
     const parsed = validateShippingSetting(key, value);
+    if (!parsed.ok) {
+      throw new ContentValidationError(parsed.error);
+    }
+    return parsed.value;
+  }
+
+  if (isThemeContentKey(key)) {
+    const parsed = validateThemeSetting(key, value);
     if (!parsed.ok) {
       throw new ContentValidationError(parsed.error);
     }
@@ -694,6 +707,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         for (const row of prepared) {
           await assertShippingEnableAllowed(row.contentKey, row.safeValue);
         }
+        const themeGate = assertThemeBatchValid(prepared);
+        if (!themeGate.ok) {
+          throw new ContentValidationError(themeGate.error);
+        }
         const auditBefore = await loadSiteContentSnapshot(prepared.map((row) => row.contentKey));
         for (const row of prepared) {
           await upsert(row.contentKey, row.safeValue);
@@ -717,6 +734,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const contentKey = String(key);
         const safeValue = persistSiteContentValue(contentKey, value);
         await assertShippingEnableAllowed(contentKey, safeValue);
+        const themeGate = assertThemeBatchValid([{ contentKey, safeValue }]);
+        if (!themeGate.ok) {
+          throw new ContentValidationError(themeGate.error);
+        }
         const auditBefore = await loadSiteContentSnapshot([contentKey]);
         await upsert(contentKey, safeValue);
         if (isShippingSettingsContentKey(contentKey)) {

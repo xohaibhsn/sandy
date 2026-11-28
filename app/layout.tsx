@@ -6,6 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 import { getContactConfig } from "@/lib/contact-config";
 import { PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/site";
+import { buildBrandTokens, themeCss } from "@/lib/theme";
 
 const inter = localFont({
   src: "./fonts/Inter-Variable-Latin.woff2",
@@ -41,7 +42,9 @@ async function getSiteSettings(): Promise<Record<string, string>> {
             'favicon_url',
             'og_default_image',
             'whatsapp_icon_url',
-            'site_logo_url'
+            'site_logo_url',
+            'theme_preset',
+            'theme_brand_hex'
           )`
     );
     const result: Record<string, string> = {};
@@ -162,13 +165,19 @@ export default async function RootLayout({
     },
     sameAs: contact.telegramUrl ? [contact.telegramUrl] : [],
   };
+  const themeBuilt = buildBrandTokens(settings.theme_preset, settings.theme_brand_hex);
+  const themeOverride = themeBuilt.tokens ? themeCss(themeBuilt.tokens) : null;
 
   return (
     <html
       lang="en"
       className={`${inter.variable} ${jakarta.variable} ${cinzel.variable} h-full antialiased`}
     >
-      <head />
+      <head>
+        {themeOverride ? (
+          <style id="sandy-theme" dangerouslySetInnerHTML={{ __html: themeOverride }} />
+        ) : null}
+      </head>
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationLd} />
         <CartProvider>{children}</CartProvider>

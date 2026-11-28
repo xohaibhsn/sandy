@@ -266,6 +266,9 @@ export const SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS: ReadonlySet<string> = new Set([
   "invoice_footer_note",
   "wa_confirm_template",
   "wa_dispatch_template",
+  // Theme (BATCH-69 / THEME-02): storefront brand colour — Settings panel is super_admin only.
+  "theme_preset",
+  "theme_brand_hex",
 ]);
 
 export function isSuperAdminOnlySiteContentKey(key: unknown): boolean {
