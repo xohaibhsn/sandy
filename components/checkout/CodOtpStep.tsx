@@ -90,9 +90,9 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
   const btnStyle: React.CSSProperties = {
     padding: "10px 18px",
     borderRadius: 10,
-    border: "1px solid #5B21B6",
-    background: "#5B21B6",
-    color: "#fff",
+    border: "1px solid var(--brand)",
+    background: "var(--brand)",
+    color: "var(--bg)",
     fontSize: 13,
     fontWeight: 600,
     cursor: "pointer",
@@ -101,7 +101,7 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
   if (verified) {
     return (
       <div className="bank-details" data-cod-otp="verified">
-        <div style={{ fontSize: 14, fontWeight: 600, color: "#15803D" }}>
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--c-15803d)" }}>
           ✅ {CUSTOMER_TEXTS.COD_OTP_VERIFIED}
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
 
   return (
     <div className="bank-details" data-cod-otp="pending">
-      <p style={{ fontSize: 13, color: "#555", lineHeight: 1.6, marginBottom: 12 }}>
+      <p style={{ fontSize: 13, color: "var(--text-4)", lineHeight: 1.6, marginBottom: 12 }}>
         {CUSTOMER_TEXTS.COD_OTP_REQUIRED}
       </p>
 
@@ -126,7 +126,7 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
 
       {challengeId && (
         <div className="form-group" style={{ marginTop: 14 }}>
-          <p data-otp-sent={channel || "sms"} style={{ fontSize: 13, color: "#333", lineHeight: 1.5, marginBottom: 8 }}>
+          <p data-otp-sent={channel || "sms"} style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.5, marginBottom: 8 }}>
             {otpCodeSentText(channel || "sms", phone)}
           </p>
           <label>{CUSTOMER_TEXTS.COD_OTP_ENTER}</label>
@@ -154,7 +154,7 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
       )}
 
       {error && (
-        <div style={{ fontSize: 12, color: "#DC2626", marginTop: 10 }} role="alert">
+        <div style={{ fontSize: 12, color: "var(--danger)", marginTop: 10 }} role="alert">
           ⚠️ {error}
         </div>
       )}

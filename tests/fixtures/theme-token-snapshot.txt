@@ -1,0 +1,85 @@
+literal	token	value
+#111111	--ink	#111111
+#128c7e	--wa-dark	#128C7E
+#16a34a	--success	#16A34A
+#25d366	--wa	#25D366
+#333333	--text-2	#333333
+#444444	--text-3	#444444
+#4c1d95	--brand-dark	#4C1D95
+#555555	--text-4	#555555
+#5b21b6	--brand	#5B21B6
+#666666	--muted	#666666
+#6b6560	--muted-warm	#6B6560
+#888888	--muted-2	#888888
+#999999	--muted-3	#999999
+#9ca3af	--gray-400	#9CA3AF
+#aaaaaa	--muted-4	#aaaaaa
+#cccccc	--line-3	#CCCCCC
+#dc2626	--danger	#DC2626
+#e5e5e5	--line	#E5E5E5
+#e8e4df	--line-warm	#E8E4DF
+#ede9fe	--brand-100	#EDE9FE
+#f0f0f0	--line-2	#F0F0F0
+#f5f3ff	--brand-50	#F5F3FF
+#f5f5f5	--surface-1	#F5F5F5
+#f7f5f2	--surface-warm	#F7F5F2
+#f9f9f9	--surface-2	#F9F9F9
+#fafafa	--surface-3	#FAFAFA
+#ffffff	--bg	#FFFFFF
+rgb-channels:0,0,0	--black-rgb	0, 0, 0
+rgb-channels:139,0,255	--accent-glow-rgb	139, 0, 255
+rgb-channels:255,255,255	--white-rgb	255, 255, 255
+rgb-channels:37,211,102	--wa-rgb	37, 211, 102
+rgb-channels:91,33,182	--brand-rgb	91, 33, 182
+rgb-channels:21,128,61	--rgb-extra-1	21, 128, 61
+rgb-channels:22,163,74	--rgb-extra-2	22, 163, 74
+rgb-channels:220,38,38	--rgb-extra-3	220, 38, 38
+rgb-channels:234,179,8	--rgb-extra-4	234, 179, 8
+rgb-channels:234,88,12	--rgb-extra-5	234, 88, 12
+rgb-channels:245,158,11	--rgb-extra-6	245, 158, 11
+rgb-channels:255,68,68	--rgb-extra-7	255, 68, 68
+rgb-channels:37,99,235	--rgb-extra-8	37, 99, 235
+rgb-channels:74,0,128	--rgb-extra-9	74, 0, 128
+#00c864	--c-00c864	#00C864
+#15803d	--c-15803d	#15803D
+#166534	--c-166534	#166534
+#1a1917	--c-1a1917	#1A1917
+#1a1a1a	--c-1a1a1a	#1A1A1A
+#1e3a8a	--c-1e3a8a	#1E3A8A
+#222222	--c-222222	#222222
+#229ed9	--c-229ed9	#229ED9
+#22c55e	--c-22c55e	#22C55E
+#2563eb	--c-2563eb	#2563EB
+#374151	--c-374151	#374151
+#3b0764	--c-3b0764	#3B0764
+#3f3a36	--c-3f3a36	#3F3A36
+#64748b	--c-64748b	#64748B
+#777777	--c-777777	#777777
+#7c3aed	--c-7c3aed	#7C3AED
+#7f1d1d	--c-7f1d1d	#7F1D1D
+#92400e	--c-92400e	#92400E
+#991b1b	--c-991b1b	#991B1B
+#a78bca	--c-a78bca	#A78BCA
+#b45309	--c-b45309	#B45309
+#b91c1c	--c-b91c1c	#B91C1C
+#bbbbbb	--c-bbbbbb	#BBBBBB
+#bfa5ff	--c-bfa5ff	#BFA5FF
+#dbeafe	--c-dbeafe	#DBEAFE
+#dcfce7	--c-dcfce7	#DCFCE7
+#ddd6fe	--c-ddd6fe	#DDD6FE
+#dddddd	--c-dddddd	#DDDDDD
+#ea580c	--c-ea580c	#EA580C
+#eeeeee	--c-eeeeee	#EEEEEE
+#f0fdf4	--c-f0fdf4	#F0FDF4
+#f3a5a5	--c-f3a5a5	#F3A5A5
+#f3f4f6	--c-f3f4f6	#F3F4F6
+#f59e0b	--c-f59e0b	#F59E0B
+#f8f8f8	--c-f8f8f8	#F8F8F8
+#f9f7ff	--c-f9f7ff	#F9F7FF
+#fecaca	--c-fecaca	#FECACA
+#fee2e2	--c-fee2e2	#FEE2E2
+#fef2f2	--c-fef2f2	#FEF2F2
+#fef3c7	--c-fef3c7	#FEF3C7
+#ff6666	--c-ff6666	#FF6666
+#ff8888	--c-ff8888	#FF8888
+#ff9999	--c-ff9999	#FF9999

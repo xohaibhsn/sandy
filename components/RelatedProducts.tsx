@@ -16,18 +16,18 @@ export default function RelatedProducts({
   return (
     <section className="related-products" aria-label={title}>
       <style>{`
-        .related-products{margin-top:48px;padding-top:32px;border-top:1px solid #E8E4DF;}
-        .related-products h2{font-family:var(--font-display);font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-0.02em;color:#111;margin:0 0 20px;}
+        .related-products{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-warm);}
+        .related-products h2{font-family:var(--font-display);font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:0 0 20px;}
         .related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
         .related-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0;}
         .related-card:hover .related-name{opacity:0.7;}
-        .related-img{position:relative;aspect-ratio:1;background:#F7F5F2;overflow:hidden;margin-bottom:12px;}
+        .related-img{position:relative;aspect-ratio:1;background:var(--surface-warm);overflow:hidden;margin-bottom:12px;}
         .related-img img{object-fit:cover;}
-        .related-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9CA3AF;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
-        .related-badge{position:absolute;top:10px;left:10px;z-index:1;background:#111;color:#fff;font-size:10px;font-weight:600;padding:4px 8px;letter-spacing:0.08em;}
-        .related-name{font-family:var(--font-display);font-size:15px;font-weight:600;color:#111;line-height:1.35;margin:0 0 6px;}
-        .related-price{font-family:var(--font-display);font-size:14px;font-weight:600;color:#111;margin:0;}
-        .related-oos{font-size:12px;color:#6B6560;margin-top:4px;letter-spacing:0.04em;}
+        .related-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--gray-400);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
+        .related-badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;padding:4px 8px;letter-spacing:0.08em;}
+        .related-name{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink);line-height:1.35;margin:0 0 6px;}
+        .related-price{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ink);margin:0;}
+        .related-oos{font-size:12px;color:var(--muted-warm);margin-top:4px;letter-spacing:0.04em;}
         @media(max-width:640px){.related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}}
       `}</style>
       <h2>{title}</h2>

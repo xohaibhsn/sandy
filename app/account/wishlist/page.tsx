@@ -64,7 +64,7 @@ function WishlistView() {
                     width={64}
                     height={64}
                     sizes="64px"
-                    style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 10, background: "#F7F5F2" }}
+                    style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 10, background: "var(--surface-warm)" }}
                   />
                 ) : null}
                 <div>

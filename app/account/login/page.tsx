@@ -115,7 +115,7 @@ export default function AccountLoginPage() {
               verify();
             }}
           >
-            <p data-otp-sent={channel || "sms"} style={{ marginBottom: 12, fontSize: 14, lineHeight: 1.5, color: "#333" }}>
+            <p data-otp-sent={channel || "sms"} style={{ marginBottom: 12, fontSize: 14, lineHeight: 1.5, color: "var(--text-2)" }}>
               {otpCodeSentText(channel || "sms", phone)}
             </p>
             <div className="acc-field">

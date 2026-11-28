@@ -1,0 +1,4 @@
+# THEME-01 allowlist — remaining raw colour literals outside :root values
+# Format: file:line or file:line:#literal
+# SVG fill/stroke attributes would be listed here (THEME-03). None found in scope on a025a23.
+# :root token values in app/globals.css are excluded by the test (stripRootBlock).

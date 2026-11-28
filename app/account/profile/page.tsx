@@ -96,8 +96,8 @@ function ProfileForm({ me }: { me: AccountMe }) {
         {error ? <p className="acc-error" role="alert">{error}</p> : null}
       </form>
 
-      <div className="acc-card" style={{ borderColor: "#FECACA" }}>
-        <h3 style={{ color: "#DC2626" }}>{CUSTOMER_TEXTS.ACCOUNT_DELETE_TITLE}</h3>
+      <div className="acc-card" style={{ borderColor: "var(--c-fecaca)" }}>
+        <h3 style={{ color: "var(--danger)" }}>{CUSTOMER_TEXTS.ACCOUNT_DELETE_TITLE}</h3>
         <p className="acc-muted" style={{ marginBottom: 14 }}>{CUSTOMER_TEXTS.ACCOUNT_DELETE_WARN}</p>
         <div className="acc-field">
           <label className="acc-label" htmlFor="prof-delete">{CUSTOMER_TEXTS.ACCOUNT_DELETE_CONFIRM}</label>

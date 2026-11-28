@@ -13,23 +13,112 @@ html {
   --font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-logo: var(--font-cinzel), 'Cinzel', Georgia, serif;
 
-  /* Brand colors — Prestige: black chrome, purple only as a quiet accent */
-  --color-bg: #FFFFFF;
-  --color-text: #111111;
-  --color-purple: #5B21B6;
-  --color-purple-dark: #4C1D95;
-  --color-black: #111111;
-  --color-border: #E8E4DF;
-  --color-gray-bg: #F7F5F2;
-  --color-gray-text: #6B6560;
-  --color-white: #FFFFFF;
-  --color-accent: #111111;
+  /* THEME-01 semantic colour tokens (literal values unchanged) */
+  --brand: #5B21B6;
+  --brand-dark: #4C1D95;
+  --brand-50: #F5F3FF;
+  --brand-100: #EDE9FE;
+  --brand-rgb: 91, 33, 182;
+  --ink: #111111;
+  --text-2: #333333;
+  --text-3: #444444;
+  --text-4: #555555;
+  --muted: #666666;
+  --muted-2: #888888;
+  --muted-3: #999999;
+  --muted-4: #aaaaaa;
+  --muted-warm: #6B6560;
+  --gray-400: #9CA3AF;
+  --bg: #FFFFFF;
+  --surface-1: #F5F5F5;
+  --surface-2: #F9F9F9;
+  --surface-3: #FAFAFA;
+  --surface-warm: #F7F5F2;
+  --line: #E5E5E5;
+  --line-2: #F0F0F0;
+  --line-3: #CCCCCC;
+  --line-warm: #E8E4DF;
+  --success: #16A34A;
+  --danger: #DC2626;
+  --wa: #25D366;
+  --wa-dark: #128C7E;
+  --wa-rgb: 37, 211, 102;
+  --white-rgb: 255, 255, 255;
+  --black-rgb: 0, 0, 0;
+  --accent-glow-rgb: 139, 0, 255;
+  --rgb-extra-1: 21, 128, 61;
+  --rgb-extra-2: 22, 163, 74;
+  --rgb-extra-3: 220, 38, 38;
+  --rgb-extra-4: 234, 179, 8;
+  --rgb-extra-5: 234, 88, 12;
+  --rgb-extra-6: 245, 158, 11;
+  --rgb-extra-7: 255, 68, 68;
+  --rgb-extra-8: 37, 99, 235;
+  --rgb-extra-9: 74, 0, 128;
+
+  /* THEME-01 additional colour tokens (1:1 literals) */
+  --c-00c864: #00C864;
+  --c-15803d: #15803D;
+  --c-166534: #166534;
+  --c-1a1917: #1A1917;
+  --c-1a1a1a: #1A1A1A;
+  --c-1e3a8a: #1E3A8A;
+  --c-222222: #222222;
+  --c-229ed9: #229ED9;
+  --c-22c55e: #22C55E;
+  --c-2563eb: #2563EB;
+  --c-374151: #374151;
+  --c-3b0764: #3B0764;
+  --c-3f3a36: #3F3A36;
+  --c-64748b: #64748B;
+  --c-777777: #777777;
+  --c-7c3aed: #7C3AED;
+  --c-7f1d1d: #7F1D1D;
+  --c-92400e: #92400E;
+  --c-991b1b: #991B1B;
+  --c-a78bca: #A78BCA;
+  --c-b45309: #B45309;
+  --c-b91c1c: #B91C1C;
+  --c-bbbbbb: #BBBBBB;
+  --c-bfa5ff: #BFA5FF;
+  --c-dbeafe: #DBEAFE;
+  --c-dcfce7: #DCFCE7;
+  --c-ddd6fe: #DDD6FE;
+  --c-dddddd: #DDDDDD;
+  --c-ea580c: #EA580C;
+  --c-eeeeee: #EEEEEE;
+  --c-f0fdf4: #F0FDF4;
+  --c-f3a5a5: #F3A5A5;
+  --c-f3f4f6: #F3F4F6;
+  --c-f59e0b: #F59E0B;
+  --c-f8f8f8: #F8F8F8;
+  --c-f9f7ff: #F9F7FF;
+  --c-fecaca: #FECACA;
+  --c-fee2e2: #FEE2E2;
+  --c-fef2f2: #FEF2F2;
+  --c-fef3c7: #FEF3C7;
+  --c-ff6666: #FF6666;
+  --c-ff8888: #FF8888;
+  --c-ff9999: #FF9999;
+
+  /* Legacy aliases — keep names, point at semantic tokens */
+  --color-bg: var(--bg);
+  --color-text: var(--ink);
+  --color-purple: var(--brand);
+  --color-purple-dark: var(--brand-dark);
+  --color-black: var(--ink);
+  --color-border: var(--line-warm);
+  --color-gray-bg: var(--surface-warm);
+  --color-gray-text: var(--muted-warm);
+  --color-white: var(--bg);
+  --color-accent: var(--ink);
 }
+
 
 /* ── Base ─────────────────────────────── */
 html body {
-  background-color: #FFFFFF !important;
-  color: #111111 !important;
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
   font-family: var(--font-body);
   font-weight: 400;
 }
@@ -37,7 +126,7 @@ html body {
 html body h1, html body h2, html body h3, html body h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  color: #111111 !important;
+  color: var(--ink) !important;
   letter-spacing: -0.02em;
 }
 
@@ -67,7 +156,7 @@ html body h3 {
 /* Remove dark overlay backgrounds */
 .bg-fixed,
 .bg-animated {
-  background: #FFFFFF !important;
+  background: var(--bg) !important;
   display: none !important;
 }
 
@@ -75,57 +164,57 @@ html body h3 {
 
 /* ── Navigation ───────────────────────── */
 html body nav {
-  background: #FFFFFF !important;
+  background: var(--bg) !important;
   backdrop-filter: none !important;
-  border-bottom: 1px solid #E8E4DF !important;
+  border-bottom: 1px solid var(--line-warm) !important;
   box-shadow: none !important;
 }
 
 html body .nav-logo {
   background: none !important;
   -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: #111111 !important;
-  color: #111111 !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  color: var(--ink) !important;
   font-weight: 800 !important;
 }
 
 html body .nav-links a {
-  color: #111111 !important;
+  color: var(--ink) !important;
 }
 html body .nav-links a:hover {
-  color: #111111 !important;
+  color: var(--ink) !important;
 }
 html body .nav-cta,
 html body .nav-cta:not([class*="hover"]) {
-  background: #111111 !important;
-  color: #FFFFFF !important;
+  background: var(--ink) !important;
+  color: var(--bg) !important;
   border-radius: 2px !important;
 }
 html body .nav-cta:hover {
-  background: #333333 !important;
+  background: var(--text-2) !important;
 }
 
 /* Mobile nav open overlay */
 html body .nav-links.open {
-  background: #FFFFFF !important;
+  background: var(--bg) !important;
 }
 html body .nav-links.open a {
-  color: #111111 !important;
+  color: var(--ink) !important;
   font-size: 18px;
 }
 html body .nav-links.open a:hover {
-  color: #5B21B6 !important;
+  color: var(--brand) !important;
 }
 
 /* Hamburger */
 html body .hamburger span {
-  background: #111111 !important;
+  background: var(--ink) !important;
 }
 
 /* ── Headings & Text ─────────────────── */
 html body h1, html body h2, html body h3,
 html body h4, html body h5, html body h6 {
-  color: #111111 !important;
+  color: var(--ink) !important;
   font-family: var(--font-display);
 }
 
@@ -134,18 +223,18 @@ html body .hero-slider h1,
 html body .hero-slider h1 *,
 html body .hero-slider .slider-hero-inner h1,
 html body .hero-slider .slider-hero-inner h1 * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--bg) !important;
+  -webkit-text-fill-color: var(--bg) !important;
 }
 html body .hero-slider h1 span,
 html body .hero-slider .slider-hero-inner h1 span {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--bg) !important;
+  -webkit-text-fill-color: var(--bg) !important;
 }
 html body .hero-slider p,
 html body .hero-slider .slider-hero-inner p {
-  color: rgba(255, 255, 255, 0.95) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  color: rgba(var(--white-rgb), 0.95) !important;
+  -webkit-text-fill-color: rgba(var(--white-rgb), 0.95) !important;
 }
 
 html body .page-title,
@@ -168,7 +257,7 @@ html body .card-title {
 
 html body .section-tag,
 html body .hero-tag {
-  color: #6B6560 !important;
+  color: var(--muted-warm) !important;
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
@@ -216,23 +305,23 @@ html body .section-title span,
 html body .page-heading span {
   background: none !important;
   -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: #111111 !important;
-  color: #111111 !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  color: var(--ink) !important;
 }
 
 /* ── Buttons — Global ────────────────── */
 html body .btn-primary,
 html body button.btn-primary,
 html body a.btn-primary {
-  background: #111111 !important;
-  color: #FFFFFF !important;
+  background: var(--ink) !important;
+  color: var(--bg) !important;
   border: none !important;
   border-radius: 2px !important;
 }
 html body .btn-primary:hover,
 html body button.btn-primary:hover,
 html body a.btn-primary:hover {
-  background: #333333 !important;
+  background: var(--text-2) !important;
   transform: none !important;
   box-shadow: none !important;
 }
@@ -240,118 +329,118 @@ html body a.btn-primary:hover {
 html body .btn-secondary,
 html body button.btn-secondary,
 html body a.btn-secondary {
-  background: #1A1A1A !important;
-  color: #FFFFFF !important;
+  background: var(--c-1a1a1a) !important;
+  color: var(--bg) !important;
   border: none !important;
   border-radius: 8px !important;
 }
 html body .btn-secondary:hover {
-  background: #5B21B6 !important;
+  background: var(--brand) !important;
 }
 
 html body .btn-outline,
 html body button.btn-outline,
 html body a.btn-outline {
-  border: 2px solid #111111 !important;
+  border: 2px solid var(--ink) !important;
   background: transparent !important;
-  color: #111111 !important;
+  color: var(--ink) !important;
 }
 html body .btn-outline:hover {
-  border-color: #5B21B6 !important;
-  color: #5B21B6 !important;
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
 }
 
 /* ── Page Wrappers ───────────────────── */
 html body .page-wrapper,
 html body .wrap,
 html body .page-wrap {
-  background: #FFFFFF !important;
+  background: var(--bg) !important;
   position: relative;
   z-index: 1;
 }
 
 /* ── Cards & Sections (admin only, NOT erp) ─ */
 html body .section-card {
-  background: #FFFFFF !important;
-  border: 1px solid #E5E5E5 !important;
-  color: #111111 !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
 }
 /* ERP keeps its own dark theme — do NOT override */
 
 /* ── Tables ─────────────────────────── */
 html body th {
-  color: #111111 !important;
-  border-bottom: 1px solid #E5E5E5 !important;
-  background: #F5F5F5 !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: var(--surface-1) !important;
 }
 html body td {
-  color: #333333 !important;
-  border-bottom: 1px solid #F0F0F0 !important;
+  color: var(--text-2) !important;
+  border-bottom: 1px solid var(--line-2) !important;
 }
 html body tr:hover td {
-  background: #F9F9F9 !important;
+  background: var(--surface-2) !important;
 }
 
 /* ── Forms ───────────────────────────── */
 html body input:not([type="checkbox"]):not([type="radio"]),
 html body textarea,
 html body select {
-  background: #FFFFFF !important;
-  border: 1px solid #E5E5E5 !important;
-  color: #111111 !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
   border-radius: 8px !important;
 }
 html body input:focus,
 html body textarea:focus,
 html body select:focus {
-  border-color: #5B21B6 !important;
+  border-color: var(--brand) !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(91,33,182,0.1) !important;
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.1) !important;
 }
 html body input::placeholder,
 html body textarea::placeholder {
-  color: #999999 !important;
+  color: var(--muted-3) !important;
 }
 html body label {
-  color: #111111 !important;
+  color: var(--ink) !important;
 }
 html body select option {
-  background: #FFFFFF !important;
-  color: #111111 !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
 }
 
 /* ── Footer ──────────────────────────── */
 html body footer {
-  background: #111111 !important;
-  border-top: 1px solid rgba(255,255,255,0.1) !important;
+  background: var(--ink) !important;
+  border-top: 1px solid rgba(var(--white-rgb), 0.1) !important;
 }
 html body .footer-logo {
   background: none !important;
   -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  color: #FFFFFF !important;
+  -webkit-text-fill-color: var(--bg) !important;
+  color: var(--bg) !important;
 }
 html body .footer-links a {
-  color: rgba(255,255,255,0.7) !important;
+  color: rgba(var(--white-rgb), 0.7) !important;
 }
 html body .footer-links a:hover {
-  color: #FFFFFF !important;
+  color: var(--bg) !important;
 }
 html body .footer-copy {
-  color: rgba(255,255,255,0.5) !important;
+  color: rgba(var(--white-rgb), 0.5) !important;
 }
 
 /* ── WhatsApp Float ─────────────────── */
 html body .whatsapp-btn {
-  background: linear-gradient(135deg,#25d366,#128c7e) !important;
+  background: linear-gradient(135deg,var(--wa),var(--wa-dark)) !important;
 }
 
 /* ── Badges ──────────────────────────── */
-html body .badge-green  { background: rgba(22,163,74,0.1)  !important; border-color: rgba(22,163,74,0.3)  !important; color: #16a34a !important; }
-html body .badge-red    { background: rgba(220,38,38,0.1)  !important; border-color: rgba(220,38,38,0.25) !important; color: #dc2626 !important; }
-html body .badge-orange { background: rgba(234,88,12,0.1)  !important; border-color: rgba(234,88,12,0.25) !important; color: #ea580c !important; }
-html body .badge-blue   { background: rgba(37,99,235,0.1)  !important; border-color: rgba(37,99,235,0.25) !important; color: #2563eb !important; }
-html body .badge-purple { background: rgba(91,33,182,0.1)  !important; border-color: rgba(91,33,182,0.25) !important; color: #5B21B6 !important; }
+html body .badge-green  { background: rgba(var(--rgb-extra-2), 0.1)  !important; border-color: rgba(var(--rgb-extra-2), 0.3)  !important; color: var(--success) !important; }
+html body .badge-red    { background: rgba(var(--rgb-extra-3), 0.1)  !important; border-color: rgba(var(--rgb-extra-3), 0.25) !important; color: var(--danger) !important; }
+html body .badge-orange { background: rgba(var(--rgb-extra-5), 0.1)  !important; border-color: rgba(var(--rgb-extra-5), 0.25) !important; color: var(--c-ea580c) !important; }
+html body .badge-blue   { background: rgba(var(--rgb-extra-8), 0.1)  !important; border-color: rgba(var(--rgb-extra-8), 0.25) !important; color: var(--c-2563eb) !important; }
+html body .badge-purple { background: rgba(var(--brand-rgb), 0.1)  !important; border-color: rgba(var(--brand-rgb), 0.25) !important; color: var(--brand) !important; }
 
 /* ══════════════════════════════════════════════
    CONTRAST FIX — Post-theme-migration
@@ -367,132 +456,132 @@ html body h4, html body h5, html body h6 {
 }
 
 /* ── List items explicit ────────────────── */
-html body ul li, html body ol li { color: #111111 !important; }
-html body ul li::marker, html body ol li::marker { color: #5B21B6 !important; }
+html body ul li, html body ol li { color: var(--ink) !important; }
+html body ul li::marker, html body ol li::marker { color: var(--brand) !important; }
 
 /* ── Placeholders ───────────────────────── */
 html body input::placeholder,
-html body textarea::placeholder { color: #999999 !important; }
+html body textarea::placeholder { color: var(--muted-3) !important; }
 
 /* ── Policy pages ───────────────────────── */
-html body .policy-section h2 { color: #111111 !important; border-bottom-color: #E5E5E5 !important; }
-html body .policy-section p { color: #333333 !important; }
+html body .policy-section h2 { color: var(--ink) !important; border-bottom-color: var(--line) !important; }
+html body .policy-section p { color: var(--text-2) !important; }
 html body .policy-section ul li,
-html body .policy-section ol li { color: #333333 !important; }
-html body .policy-section ul li::marker { color: #5B21B6 !important; }
+html body .policy-section ol li { color: var(--text-2) !important; }
+html body .policy-section ul li::marker { color: var(--brand) !important; }
 
-html body .highlight-box { background: #EDE9FE !important; border-color: rgba(91,33,182,0.25) !important; }
-html body .highlight-box p, html body .highlight-box { color: #3B0764 !important; }
+html body .highlight-box { background: var(--brand-100) !important; border-color: rgba(var(--brand-rgb), 0.25) !important; }
+html body .highlight-box p, html body .highlight-box { color: var(--c-3b0764) !important; }
 
-html body .warning-box { background: #FEF3C7 !important; border-color: rgba(234,179,8,0.3) !important; }
-html body .warning-box p, html body .warning-box { color: #92400E !important; }
+html body .warning-box { background: var(--c-fef3c7) !important; border-color: rgba(var(--rgb-extra-4), 0.3) !important; }
+html body .warning-box p, html body .warning-box { color: var(--c-92400e) !important; }
 
-html body .success-box { background: #DCFCE7 !important; border-color: rgba(22,163,74,0.3) !important; }
-html body .success-box p, html body .success-box { color: #166534 !important; }
+html body .success-box { background: var(--c-dcfce7) !important; border-color: rgba(var(--rgb-extra-2), 0.3) !important; }
+html body .success-box p, html body .success-box { color: var(--c-166534) !important; }
 
-html body .error-box { background: #FEE2E2 !important; border-color: rgba(220,38,38,0.25) !important; }
-html body .error-box p, html body .error-box { color: #991B1B !important; }
+html body .error-box { background: var(--c-fee2e2) !important; border-color: rgba(var(--rgb-extra-3), 0.25) !important; }
+html body .error-box p, html body .error-box { color: var(--c-991b1b) !important; }
 
 /* ── Summary cards ──────────────────────── */
-html body .summary-card { background: #FFFFFF !important; border: 1px solid #E5E5E5 !important; }
-html body .summary-card-title { color: #111111 !important; }
-html body .summary-card-text { color: #555555 !important; }
+html body .summary-card { background: var(--bg) !important; border: 1px solid var(--line) !important; }
+html body .summary-card-title { color: var(--ink) !important; }
+html body .summary-card-text { color: var(--text-4) !important; }
 
 /* ── Policy content wrapper ─────────────── */
-html body .policy-content, html body .toc { color: #111111 !important; background: #FFFFFF !important; }
-html body .toc-list a { color: #555555 !important; }
-html body .toc-list a:hover { color: #5B21B6 !important; }
-html body .last-updated { color: #666666 !important; }
+html body .policy-content, html body .toc { color: var(--ink) !important; background: var(--bg) !important; }
+html body .toc-list a { color: var(--text-4) !important; }
+html body .toc-list a:hover { color: var(--brand) !important; }
+html body .last-updated { color: var(--muted) !important; }
 
 /* ── Blog cards ─────────────────────────── */
-html body .blog-card { background: #FFFFFF !important; border-color: #E5E5E5 !important; }
-html body .card-title { color: #111111 !important; }
-html body .card-excerpt { color: #555555 !important; }
-html body .card-meta { color: #666666 !important; }
+html body .blog-card { background: var(--bg) !important; border-color: var(--line) !important; }
+html body .card-title { color: var(--ink) !important; }
+html body .card-excerpt { color: var(--text-4) !important; }
+html body .card-meta { color: var(--muted) !important; }
 /* Featured card has DARK bg — force WHITE text */
-html body .featured-title { color: #FFFFFF !important; }
-html body .featured-excerpt { color: #DDDDDD !important; }
-html body .post-meta { color: #BBBBBB !important; }
+html body .featured-title { color: var(--bg) !important; }
+html body .featured-excerpt { color: var(--c-dddddd) !important; }
+html body .post-meta { color: var(--c-bbbbbb) !important; }
 
 /* ── Blog post content ──────────────────── */
-html body .post-title { color: #111111 !important; }
-html body .post-excerpt { color: #444444 !important; border-bottom-color: #E5E5E5 !important; }
-html body .post-content { color: #222222 !important; }
-html body .post-content h2 { color: #111111 !important; border-bottom-color: #E5E5E5 !important; }
-html body .post-content h3 { color: #5B21B6 !important; }
-html body .post-content p { color: #222222 !important; }
-html body .post-content li { color: #222222 !important; }
-html body .post-content blockquote { color: #444444 !important; border-left-color: #5B21B6 !important; background: #F9F7FF !important; }
-html body .post-content a { color: #5B21B6 !important; }
-html body .post-content strong { color: #111111 !important; }
-html body .post-badge { color: #FFFFFF !important; }
+html body .post-title { color: var(--ink) !important; }
+html body .post-excerpt { color: var(--text-3) !important; border-bottom-color: var(--line) !important; }
+html body .post-content { color: var(--c-222222) !important; }
+html body .post-content h2 { color: var(--ink) !important; border-bottom-color: var(--line) !important; }
+html body .post-content h3 { color: var(--brand) !important; }
+html body .post-content p { color: var(--c-222222) !important; }
+html body .post-content li { color: var(--c-222222) !important; }
+html body .post-content blockquote { color: var(--text-3) !important; border-left-color: var(--brand) !important; background: var(--c-f9f7ff) !important; }
+html body .post-content a { color: var(--brand) !important; }
+html body .post-content strong { color: var(--ink) !important; }
+html body .post-badge { color: var(--bg) !important; }
 
 /* ── Breadcrumb ─────────────────────────── */
-html body .breadcrumb, html body .breadcrumb span { color: #666666 !important; }
-html body .breadcrumb a { color: #666666 !important; }
-html body .breadcrumb a:hover { color: #5B21B6 !important; }
+html body .breadcrumb, html body .breadcrumb span { color: var(--muted) !important; }
+html body .breadcrumb a { color: var(--muted) !important; }
+html body .breadcrumb a:hover { color: var(--brand) !important; }
 
 /* ── FAQ page ───────────────────────────── */
-html body .faq-q-text { color: #111111 !important; }
-html body .faq-a-text { color: #444444 !important; }
-html body .faq-item { background: #FFFFFF !important; border-color: #E5E5E5 !important; }
-html body .faq-q { background: #F9F9F9 !important; }
-html body .faq-item.open .faq-q { background: #F5F5F5 !important; }
-html body .faq-chevron { color: #5B21B6 !important; }
-html body .help-sub, html body .page-sub { color: #555555 !important; }
+html body .faq-q-text { color: var(--ink) !important; }
+html body .faq-a-text { color: var(--text-3) !important; }
+html body .faq-item { background: var(--bg) !important; border-color: var(--line) !important; }
+html body .faq-q { background: var(--surface-2) !important; }
+html body .faq-item.open .faq-q { background: var(--surface-1) !important; }
+html body .faq-chevron { color: var(--brand) !important; }
+html body .help-sub, html body .page-sub { color: var(--text-4) !important; }
 
 /* ── Contact page ───────────────────────── */
-html body .contact-card { background: #FFFFFF !important; border: 1px solid #E5E5E5 !important; }
-html body .contact-card-title { color: #111111 !important; }
-html body .contact-card-value { color: #111111 !important; }
-html body .contact-card-sub { color: #666666 !important; }
-html body .info-card { background: #FFFFFF !important; border: 1px solid #E5E5E5 !important; }
-html body .info-card-title { color: #111111 !important; }
-html body .info-card-body { color: #444444 !important; }
-html body .hours-row span { color: #333333 !important; }
-html body .form-title { color: #111111 !important; }
-html body .success-title { color: #111111 !important; }
-html body .success-sub { color: #555555 !important; }
-html body .form-success { background: #F5F5F5 !important; }
+html body .contact-card { background: var(--bg) !important; border: 1px solid var(--line) !important; }
+html body .contact-card-title { color: var(--ink) !important; }
+html body .contact-card-value { color: var(--ink) !important; }
+html body .contact-card-sub { color: var(--muted) !important; }
+html body .info-card { background: var(--bg) !important; border: 1px solid var(--line) !important; }
+html body .info-card-title { color: var(--ink) !important; }
+html body .info-card-body { color: var(--text-3) !important; }
+html body .hours-row span { color: var(--text-2) !important; }
+html body .form-title { color: var(--ink) !important; }
+html body .success-title { color: var(--ink) !important; }
+html body .success-sub { color: var(--text-4) !important; }
+html body .form-success { background: var(--surface-1) !important; }
 
 /* ── About page ─────────────────────────── */
-html body .story-section, html body .mission-section { color: #333333 !important; }
-html body .timeline-year, html body .stat-value { color: #111111 !important; }
-html body .team-card, html body .value-card { background: #FFFFFF !important; color: #333333 !important; }
-html body .cta-box { background: #111111 !important; }
-html body .cta-box .cta-title, html body .cta-title { color: #FFFFFF !important; }
-html body .cta-box .cta-sub, html body .cta-sub { color: rgba(255,255,255,0.75) !important; }
-html body .cta-box a.btn-primary { color: #FFFFFF !important; }
+html body .story-section, html body .mission-section { color: var(--text-2) !important; }
+html body .timeline-year, html body .stat-value { color: var(--ink) !important; }
+html body .team-card, html body .value-card { background: var(--bg) !important; color: var(--text-2) !important; }
+html body .cta-box { background: var(--ink) !important; }
+html body .cta-box .cta-title, html body .cta-title { color: var(--bg) !important; }
+html body .cta-box .cta-sub, html body .cta-sub { color: rgba(var(--white-rgb), 0.75) !important; }
+html body .cta-box a.btn-primary { color: var(--bg) !important; }
 
 /* ── Order tracking ─────────────────────── */
-html body .order-card { background: #FFFFFF !important; border-color: #E5E5E5 !important; }
-html body .order-id-value { color: #111111 !important; }
-html body .order-id-label { color: #666666 !important; }
-html body .step-title { color: #111111 !important; }
-html body .step-title.inactive { color: #999999 !important; }
-html body .step-desc { color: #555555 !important; }
-html body .step-time { color: #5B21B6 !important; }
-html body .info-row span:first-child { color: #666666 !important; }
-html body .info-row span:last-child { color: #111111 !important; }
-html body .customer-info { background: #F9F9F9 !important; border-color: #E5E5E5 !important; }
+html body .order-card { background: var(--bg) !important; border-color: var(--line) !important; }
+html body .order-id-value { color: var(--ink) !important; }
+html body .order-id-label { color: var(--muted) !important; }
+html body .step-title { color: var(--ink) !important; }
+html body .step-title.inactive { color: var(--muted-3) !important; }
+html body .step-desc { color: var(--text-4) !important; }
+html body .step-time { color: var(--brand) !important; }
+html body .info-row span:first-child { color: var(--muted) !important; }
+html body .info-row span:last-child { color: var(--ink) !important; }
+html body .customer-info { background: var(--surface-2) !important; border-color: var(--line) !important; }
 
 /* ── Cart page ──────────────────────────── */
-html body .cart-item { background: #FFFFFF !important; border: 1px solid #E5E5E5 !important; }
-html body .item-name { color: #111111 !important; }
-html body .item-price, html body .item-qty { color: #111111 !important; }
-html body .cart-empty p { color: #555555 !important; }
-html body .summary-row span { color: #333333 !important; }
-html body .summary-total span { color: #111111 !important; font-weight: 700; }
-html body .form-group label { color: #111111 !important; font-weight: 500; }
-html body .form-section h3 { color: #111111 !important; }
-html body .bank-row span:first-child { color: #666666 !important; }
-html body .bank-row span:last-child { color: #111111 !important; }
+html body .cart-item { background: var(--bg) !important; border: 1px solid var(--line) !important; }
+html body .item-name { color: var(--ink) !important; }
+html body .item-price, html body .item-qty { color: var(--ink) !important; }
+html body .cart-empty p { color: var(--text-4) !important; }
+html body .summary-row span { color: var(--text-2) !important; }
+html body .summary-total span { color: var(--ink) !important; font-weight: 700; }
+html body .form-group label { color: var(--ink) !important; font-weight: 500; }
+html body .form-section h3 { color: var(--ink) !important; }
+html body .bank-row span:first-child { color: var(--muted) !important; }
+html body .bank-row span:last-child { color: var(--ink) !important; }
 
 /* ── Product pages ──────────────────────── */
-html body .product-category { color: #6B6560 !important; }
-html body .product-name, html body .product-name * { color: #111111 !important; -webkit-text-fill-color: #111111 !important; }
-html body .product-short-desc { color: #444444 !important; }
-html body .full-desc { color: #333333 !important; }
+html body .product-category { color: var(--muted-warm) !important; }
+html body .product-name, html body .product-name * { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+html body .product-short-desc { color: var(--text-3) !important; }
+html body .full-desc { color: var(--text-2) !important; }
 html body .hero-combined-scroll {
   height: 420px !important;
   max-height: 420px !important;
@@ -515,95 +604,95 @@ html body .hero-features-wrap .hero-features.feature-list {
     max-height: 360px !important;
   }
 }
-html body .meta-pill { color: #444444 !important; background: #F5F5F5 !important; border-color: #E5E5E5 !important; }
-html body .section-heading { color: #111111 !important; border-bottom-color: #E5E5E5 !important; }
-html body .section-block { background: #FFFFFF !important; border-color: #E5E5E5 !important; }
+html body .meta-pill { color: var(--text-3) !important; background: var(--surface-1) !important; border-color: var(--line) !important; }
+html body .section-heading { color: var(--ink) !important; border-bottom-color: var(--line) !important; }
+html body .section-block { background: var(--bg) !important; border-color: var(--line) !important; }
 
 /* ── 404 page ───────────────────────────── */
-html body .wrap .content { color: #111111 !important; }
-html body .loading-state { color: #666666 !important; }
+html body .wrap .content { color: var(--ink) !important; }
+html body .loading-state { color: var(--muted) !important; }
 
 /* ── Section tags / page subtitles ─────── */
-html body .page-title { color: #111111 !important; -webkit-text-fill-color: #111111 !important; }
-html body .page-title span { color: #111111 !important; -webkit-text-fill-color: #111111 !important; }
+html body .page-title { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+html body .page-title span { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
 
 /* ── ERP badge/status fixes ─────────────── */
 /* ERP uses dark theme — these overrides removed to prevent dark-on-dark text */
 /* ERP text colors are handled in app/erp/ERPLayout.tsx directly */
 
 /* ── Admin status badges (correct contrast) */
-html body .status-pending   { background: #FEF3C7 !important; border-color: rgba(234,179,8,0.3) !important; color: #92400E !important; }
-html body .status-confirmed { background: #DCFCE7 !important; border-color: rgba(22,163,74,0.3) !important; color: #166534 !important; }
-html body .status-dispatched{ background: #DBEAFE !important; border-color: rgba(37,99,235,0.3) !important; color: #1E3A8A !important; }
-html body .status-delivered { background: #F0FDF4 !important; border-color: rgba(21,128,61,0.3) !important; color: #15803D !important; }
-html body .status-rejected  { background: #FEE2E2 !important; border-color: rgba(220,38,38,0.3) !important; color: #991B1B !important; }
+html body .status-pending   { background: var(--c-fef3c7) !important; border-color: rgba(var(--rgb-extra-4), 0.3) !important; color: var(--c-92400e) !important; }
+html body .status-confirmed { background: var(--c-dcfce7) !important; border-color: rgba(var(--rgb-extra-2), 0.3) !important; color: var(--c-166534) !important; }
+html body .status-dispatched{ background: var(--c-dbeafe) !important; border-color: rgba(var(--rgb-extra-8), 0.3) !important; color: var(--c-1e3a8a) !important; }
+html body .status-delivered { background: var(--c-f0fdf4) !important; border-color: rgba(var(--rgb-extra-1), 0.3) !important; color: var(--c-15803d) !important; }
+html body .status-rejected  { background: var(--c-fee2e2) !important; border-color: rgba(var(--rgb-extra-3), 0.3) !important; color: var(--c-991b1b) !important; }
 
 /* ── Force white text on purple/dark backgrounds */
 html body [class*="purple-bg"],
-html body .cta-section { color: #FFFFFF !important; }
-html body .cta-section * { color: #FFFFFF !important; }
-html body .cta-section a.btn-secondary { color: #FFFFFF !important; border-color: rgba(255,255,255,0.5) !important; }
+html body .cta-section { color: var(--bg) !important; }
+html body .cta-section * { color: var(--bg) !important; }
+html body .cta-section a.btn-secondary { color: var(--bg) !important; border-color: rgba(var(--white-rgb), 0.5) !important; }
 
 /* ── TOC (Table of Contents) sidebar ────── */
-html body .toc { background: #FFFFFF !important; border: 1px solid #E5E5E5 !important; }
-html body .toc-title { color: #5B21B6 !important; }
-html body .toc-list a { color: #555555 !important; }
-html body .toc-list a:hover { color: #5B21B6 !important; }
+html body .toc { background: var(--bg) !important; border: 1px solid var(--line) !important; }
+html body .toc-title { color: var(--brand) !important; }
+html body .toc-list a { color: var(--text-4) !important; }
+html body .toc-list a:hover { color: var(--brand) !important; }
 
 /* ── Summary cards (policy pages) ──────── */
-html body .summary-card { background: #FFFFFF !important; border-color: #E5E5E5 !important; }
-html body .summary-card-title { color: #111111 !important; }
-html body .summary-card-text { color: #555555 !important; }
-html body .summary-card-icon { color: #5B21B6 !important; }
+html body .summary-card { background: var(--bg) !important; border-color: var(--line) !important; }
+html body .summary-card-title { color: var(--ink) !important; }
+html body .summary-card-text { color: var(--text-4) !important; }
+html body .summary-card-icon { color: var(--brand) !important; }
 
 /* ── Contact page info cards ────────────── */
-html body .info-card-link { color: #5B21B6 !important; }
+html body .info-card-link { color: var(--brand) !important; }
 html body .info-card-header .info-card-icon { font-size: 24px; }
-html body .hours-grid { color: #333333 !important; }
+html body .hours-grid { color: var(--text-2) !important; }
 
 /* ── About page extra ───────────────────── */
-html body .story-section p, html body .mission-section p { color: #333333 !important; }
-html body .founder-quote { color: #444444 !important; border-left-color: #5B21B6 !important; }
+html body .story-section p, html body .mission-section p { color: var(--text-2) !important; }
+html body .founder-quote { color: var(--text-3) !important; border-left-color: var(--brand) !important; }
 
 /* ── Order tracking ─────────────────────── */
-html body .page-header .page-sub { color: #555555 !important; }
-html body .search-box .search-input { background: #FFFFFF !important; border-color: #E5E5E5 !important; color: #111111 !important; }
-html body .search-input::placeholder { color: #999999 !important; }
-html body .search-btn { background: #111111 !important; color: #FFFFFF !important; border-radius: 2px !important; }
-html body .error-msg { color: #DC2626 !important; }
-html body .order-item-name { color: #111111 !important; }
-html body .order-item-price { color: #111111 !important; }
-html body .order-total-row span:first-child { color: #111111 !important; }
-html body .order-total-row span:last-child { color: #111111 !important; }
-html body .step-line { background: #E5E5E5 !important; }
+html body .page-header .page-sub { color: var(--text-4) !important; }
+html body .search-box .search-input { background: var(--bg) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+html body .search-input::placeholder { color: var(--muted-3) !important; }
+html body .search-btn { background: var(--ink) !important; color: var(--bg) !important; border-radius: 2px !important; }
+html body .error-msg { color: var(--danger) !important; }
+html body .order-item-name { color: var(--ink) !important; }
+html body .order-item-price { color: var(--ink) !important; }
+html body .order-total-row span:first-child { color: var(--ink) !important; }
+html body .order-total-row span:last-child { color: var(--ink) !important; }
+html body .step-line { background: var(--line) !important; }
 
 /* ── Not found (404) page ───────────────── */
-html body .code { -webkit-text-fill-color: #5B21B6 !important; color: #5B21B6 !important; }
-html body .title { color: #111111 !important; }
-html body .sub { color: #555555 !important; }
-html body .links a { color: #666666 !important; }
-html body .links a:hover { color: #5B21B6 !important; }
+html body .code { -webkit-text-fill-color: var(--brand) !important; color: var(--brand) !important; }
+html body .title { color: var(--ink) !important; }
+html body .sub { color: var(--text-4) !important; }
+html body .links a { color: var(--muted) !important; }
+html body .links a:hover { color: var(--brand) !important; }
 
 /* ── Generic page elements ──────────────── */
 html body .page-wrapper * { -webkit-font-smoothing: antialiased; }
 html body .section-card *, html body .erp-card * { }
 
 /* ── Remove ALL leftover dark backgrounds ─ */
-html body .page-wrapper { background: #FFFFFF !important; }
+html body .page-wrapper { background: var(--bg) !important; }
 html body .content-layout { background: transparent !important; }
 html body .policy-content { background: transparent !important; }
 
 /* ══════════════════════════════════════════════
    ADMIN SIDEBAR — force white text on dark bg
    ══════════════════════════════════════════════ */
-html body .sidebar { color: #FFFFFF !important; }
-html body .sidebar .nav-item { color: #CCCCCC !important; }
-html body .sidebar .nav-item:hover { color: #FFFFFF !important; }
-html body .sidebar .nav-item.active { color: #FFFFFF !important; background: #5B21B6 !important; }
-html body .sidebar .nav-icon { color: #FFFFFF !important; }
-html body .sidebar .sidebar-logo-text { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
-html body .sidebar .sidebar-label { color: #AAAAAA !important; }
-html body .sidebar .logout-btn { color: #FF9999 !important; }
+html body .sidebar { color: var(--bg) !important; }
+html body .sidebar .nav-item { color: var(--line-3) !important; }
+html body .sidebar .nav-item:hover { color: var(--bg) !important; }
+html body .sidebar .nav-item.active { color: var(--bg) !important; background: var(--brand) !important; }
+html body .sidebar .nav-icon { color: var(--bg) !important; }
+html body .sidebar .sidebar-logo-text { color: var(--bg) !important; -webkit-text-fill-color: var(--bg) !important; }
+html body .sidebar .sidebar-label { color: var(--muted-4) !important; }
+html body .sidebar .logout-btn { color: var(--c-ff9999) !important; }
 
 /* ══════════════════════════════════════════════
    ERP — exclude from light theme overrides
@@ -614,74 +703,74 @@ html body .erp-layout * {
   /* ERP manages its own colors */
 }
 /* ERP LIGHT THEME — override dark theme globals */
-html body .erp-main { background: #F5F5F5 !important; color: #111111 !important; }
-html body .erp-sidebar { background: #111111 !important; color: #FFFFFF !important; }
-html body .erp-card { background: #FFFFFF !important; color: #111111 !important; border-color: #E5E5E5 !important; }
+html body .erp-main { background: var(--surface-1) !important; color: var(--ink) !important; }
+html body .erp-sidebar { background: var(--ink) !important; color: var(--bg) !important; }
+html body .erp-card { background: var(--bg) !important; color: var(--ink) !important; border-color: var(--line) !important; }
 /* Exclude buttons from the wildcard dark-text rule — buttons manage their own colors */
-html body .erp-card *:not(button):not(a) { color: #111111 !important; }
-html body .erp-section-title { color: #111111 !important; }
-html body .erp-page-title { color: #111111 !important; -webkit-text-fill-color: #111111 !important; }
-html body .erp-page-title span { color: #5B21B6 !important; -webkit-text-fill-color: #5B21B6 !important; }
-html body .erp-stat-val { color: #111111 !important; }
-html body .erp-stat-label { color: #666666 !important; }
+html body .erp-card *:not(button):not(a) { color: var(--ink) !important; }
+html body .erp-section-title { color: var(--ink) !important; }
+html body .erp-page-title { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+html body .erp-page-title span { color: var(--brand) !important; -webkit-text-fill-color: var(--brand) !important; }
+html body .erp-stat-val { color: var(--ink) !important; }
+html body .erp-stat-label { color: var(--muted) !important; }
 /* ERP tables — light theme */
-html body .erp-table-wrap th { color: #666666 !important; background: #F9F9F9 !important; border-bottom-color: #E5E5E5 !important; }
-html body .erp-table-wrap td { color: #333333 !important; border-bottom-color: #F0F0F0 !important; }
-html body .erp-table-wrap tr:hover td { background: #FAFAFA !important; }
+html body .erp-table-wrap th { color: var(--muted) !important; background: var(--surface-2) !important; border-bottom-color: var(--line) !important; }
+html body .erp-table-wrap td { color: var(--text-2) !important; border-bottom-color: var(--line-2) !important; }
+html body .erp-table-wrap tr:hover td { background: var(--surface-3) !important; }
 /* ERP form inputs — light theme */
 html body .erp-layout input:not([type="checkbox"]):not([type="radio"]),
 html body .erp-layout textarea,
 html body .erp-layout select {
-  background: #FFFFFF !important;
-  border: 1px solid #E5E5E5 !important;
-  color: #111111 !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
 }
 html body .erp-layout input:focus,
 html body .erp-layout textarea:focus,
 html body .erp-layout select:focus {
-  border-color: #5B21B6 !important;
-  box-shadow: 0 0 0 3px rgba(91,33,182,0.1) !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.1) !important;
 }
 html body .erp-layout input::placeholder,
-html body .erp-layout textarea::placeholder { color: #999999 !important; }
-html body .erp-layout label { color: #666666 !important; }
-html body .erp-layout select option { background: #FFFFFF !important; color: #111111 !important; }
+html body .erp-layout textarea::placeholder { color: var(--muted-3) !important; }
+html body .erp-layout label { color: var(--muted) !important; }
+html body .erp-layout select option { background: var(--bg) !important; color: var(--ink) !important; }
 html body .erp-layout h1,
 html body .erp-layout h2,
 html body .erp-layout h3,
-html body .erp-layout h4 { color: #111111 !important; }
+html body .erp-layout h4 { color: var(--ink) !important; }
 html body .erp-layout ul li,
-html body .erp-layout ol li { color: #333333 !important; }
+html body .erp-layout ol li { color: var(--text-2) !important; }
 /* Sidebar stays dark */
-html body .erp-sidebar * { color: #FFFFFF !important; }
+html body .erp-sidebar * { color: var(--bg) !important; }
 
 /* ── ERP Button Text Contrast Fix ───────────────────────────────────────────
-   html body .erp-card * forces #111111 on ALL card children (wildcard rule).
+   html body .erp-card * forces var(--ink) on ALL card children (wildcard rule).
    The rules below use higher specificity to restore white text on solid buttons.
    ─────────────────────────────────────────────────────────────────────────── */
 html body .erp-btn-primary,
 html body .erp-layout .erp-btn-primary,
 html body .erp-card .erp-btn-primary,
-html body button.erp-btn-primary { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body button.erp-btn-primary { color: var(--bg) !important; -webkit-text-fill-color: var(--bg) !important; }
 
 html body .erp-clock-in,
 html body .erp-clock-out,
 html body .erp-layout .erp-clock-in,
-html body .erp-layout .erp-clock-out { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body .erp-layout .erp-clock-out { color: var(--bg) !important; -webkit-text-fill-color: var(--bg) !important; }
 
 /* Solid inline-styled ERP buttons (payroll generate, vendor tab, etc.) */
-html body .erp-layout button[style*="background:#5B21B6"],
-html body .erp-layout button[style*="background: #5B21B6"],
-html body .erp-layout button[style*="background:#EA580C"],
-html body .erp-layout button[style*="background:#DC2626"],
-html body .erp-layout button[style*="background:#16A34A"],
-html body .erp-layout button[style*="background:#111111"] { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
-/* Fix: general "html body nav" rule sets bg #FFFFFF — override for ERP + Admin sidebar nav */
+html body .erp-layout button[style*="background:var(--brand)"],
+html body .erp-layout button[style*="background: var(--brand)"],
+html body .erp-layout button[style*="background:var(--c-ea580c)"],
+html body .erp-layout button[style*="background:var(--danger)"],
+html body .erp-layout button[style*="background:var(--success)"],
+html body .erp-layout button[style*="background:var(--ink)"] { color: var(--bg) !important; -webkit-text-fill-color: var(--bg) !important; }
+/* Fix: general "html body nav" rule sets bg var(--bg) — override for ERP + Admin sidebar nav */
 html body .erp-sidebar nav { background: transparent !important; }
-html body .erp-nav-item { color: #CCCCCC !important; }
-html body .erp-nav-item:hover { background: rgba(255,255,255,0.08) !important; color: #FFFFFF !important; }
-html body .erp-nav-item.active { background: #5B21B6 !important; color: #FFFFFF !important; }
+html body .erp-nav-item { color: var(--line-3) !important; }
+html body .erp-nav-item:hover { background: rgba(var(--white-rgb), 0.08) !important; color: var(--bg) !important; }
+html body .erp-nav-item.active { background: var(--brand) !important; color: var(--bg) !important; }
 html body .sidebar nav { background: transparent !important; }
-html body .sidebar .nav-item { color: #CCCCCC !important; }
-html body .sidebar .nav-item:hover { background: rgba(255,255,255,0.08) !important; color: #FFFFFF !important; }
-html body .sidebar .nav-item.active { background: #5B21B6 !important; color: #FFFFFF !important; }
+html body .sidebar .nav-item { color: var(--line-3) !important; }
+html body .sidebar .nav-item:hover { background: rgba(var(--white-rgb), 0.08) !important; color: var(--bg) !important; }
+html body .sidebar .nav-item.active { background: var(--brand) !important; color: var(--bg) !important; }

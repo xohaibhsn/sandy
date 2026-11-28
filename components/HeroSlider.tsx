@@ -52,14 +52,14 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
         .hero-slider {
           position: relative;
           width: 100%;
-          background: #111111;
+          background: var(--ink);
         }
         .hero-slider-stage {
           position: relative;
           width: 100%;
           height: 640px;
           overflow: hidden;
-          background: #1a1917;
+          background: var(--c-1a1917);
         }
         .hero-slider-slide {
           position: absolute;
@@ -81,9 +81,9 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
           z-index: 1;
           background: linear-gradient(
             to right,
-            rgba(0,0,0,0.55) 0%,
-            rgba(0,0,0,0.28) 42%,
-            rgba(0,0,0,0.08) 100%
+            rgba(var(--black-rgb), 0.55) 0%,
+            rgba(var(--black-rgb), 0.28) 42%,
+            rgba(var(--black-rgb), 0.08) 100%
           );
           pointer-events: none;
         }
@@ -103,17 +103,17 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
         .hero-slider .hero-slider-content h1,
         .hero-slider .hero-slider-content h1 span,
         .hero-slider .hero-slider-content h1 * {
-          color: #FFFFFF !important;
-          -webkit-text-fill-color: #FFFFFF !important;
+          color: var(--bg) !important;
+          -webkit-text-fill-color: var(--bg) !important;
         }
         .hero-slider .hero-slider-content h1 span {
-          color: #FFFFFF !important;
-          -webkit-text-fill-color: #FFFFFF !important;
+          color: var(--bg) !important;
+          -webkit-text-fill-color: var(--bg) !important;
         }
         .hero-slider .hero-slider-content p,
         .hero-slider .hero-slider-content p * {
-          color: rgba(255,255,255,0.95) !important;
-          -webkit-text-fill-color: rgba(255,255,255,0.95) !important;
+          color: rgba(var(--white-rgb), 0.95) !important;
+          -webkit-text-fill-color: rgba(var(--white-rgb), 0.95) !important;
         }
         /* Desktop: dots overlay bottom of stage */
         .hero-slider-dots {
@@ -131,14 +131,14 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
           width: 10px;
           height: 10px;
           border-radius: 50%;
-          border: 2px solid rgba(255,255,255,0.85);
+          border: 2px solid rgba(var(--white-rgb), 0.85);
           background: transparent;
           padding: 0;
           cursor: pointer;
           transition: background 0.2s, transform 0.2s;
         }
         .hero-slider-dot.active {
-          background: #FFFFFF;
+          background: var(--bg);
         }
         .hero-slider-dot:hover {
           transform: scale(1.15);
@@ -174,7 +174,7 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
             display: flex;
             justify-content: center;
             padding: 12px 0;
-            background: #111111;
+            background: var(--ink);
             gap: 12px;
           }
           .hero-slider-dot {

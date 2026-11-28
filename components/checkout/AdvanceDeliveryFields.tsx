@@ -23,7 +23,7 @@ export default function AdvanceDeliveryFields({
     <>
       <div className="bank-details" data-advance-delivery="1">
         <h4>{CUSTOMER_TEXTS.ADVANCE_REFERENCE_LABEL}</h4>
-        <p style={{ fontSize: 13, color: "#555", lineHeight: 1.6, marginBottom: 10 }}>
+        <p style={{ fontSize: 13, color: "var(--text-4)", lineHeight: 1.6, marginBottom: 10 }}>
           {CUSTOMER_TEXTS.ADVANCE_DELIVERY_HINT}
         </p>
         <div className="bank-row">

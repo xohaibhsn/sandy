@@ -28,11 +28,11 @@ export default function WhatsAppButton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+        boxShadow: "0 4px 12px rgba(var(--black-rgb), 0.15)",
         zIndex: 9999,
         cursor: "pointer",
         overflow: "hidden",
-        background: config.iconUrl ? "transparent" : "#25D366",
+        background: config.iconUrl ? "transparent" : "var(--wa)",
       }}
       title={cmsText(sc, "whatsapp_btn_title", "Chat on WhatsApp")}
     >

@@ -16,7 +16,7 @@ export default function SiteFooter() {
     <>
       <style>{`
         .site-footer {
-          background: #111111;
+          background: var(--ink);
           padding: 50px 60px;
           display: flex;
           justify-content: space-between;
@@ -29,12 +29,12 @@ export default function SiteFooter() {
           font-family: var(--font-display), Georgia, serif;
           font-size: 17px;
           font-weight: 800;
-          color: #FFFFFF;
+          color: var(--bg);
           letter-spacing: 0.04em;
         }
         .site-footer-tag {
           font-size: 12px;
-          color: rgba(255,255,255,0.45);
+          color: rgba(var(--white-rgb), 0.45);
           max-width: 280px;
           line-height: 1.45;
         }
@@ -47,15 +47,15 @@ export default function SiteFooter() {
           flex-wrap: wrap;
         }
         .site-footer-links a {
-          color: rgba(255,255,255,0.6);
+          color: rgba(var(--white-rgb), 0.6);
           text-decoration: none;
           font-size: 13px;
         }
-        .site-footer-links a:hover { color: #FFFFFF; }
-        .site-footer-copy { font-size: 12px; color: rgba(255,255,255,0.4); }
+        .site-footer-links a:hover { color: var(--bg); }
+        .site-footer-copy { font-size: 12px; color: rgba(var(--white-rgb), 0.4); }
         .site-footer-social { display: flex; gap: 14px; align-items: center; }
-        .site-footer-social a { color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; }
-        .site-footer-social a:hover { color: #FFFFFF; }
+        .site-footer-social a { color: rgba(var(--white-rgb), 0.6); font-size: 13px; text-decoration: none; }
+        .site-footer-social a:hover { color: var(--bg); }
         @media (max-width: 768px) {
           .site-footer {
             padding: 36px 24px;

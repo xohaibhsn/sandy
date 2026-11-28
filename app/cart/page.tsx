@@ -200,141 +200,141 @@ function receiptFileSignature(file: File): string {
 
 const navStyles = `
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#FFFFFF; color:#111111; font-family:var(--font-body); overflow-x:hidden; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font-body); overflow-x:hidden; }
 
   nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:18px 60px;
     display:flex; align-items:center; justify-content:space-between;
-    background:#FFFFFF; border-bottom:1px solid #E5E5E5; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
-  .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:#111111; text-decoration:none; letter-spacing:2px; }
+    background:var(--bg); border-bottom:1px solid var(--line); box-shadow:0 1px 4px rgba(var(--black-rgb), 0.06); }
+  .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
   .nav-links { display:flex; gap:36px; list-style:none; }
-  .nav-links a { color:#111111; text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.2s; }
-  .nav-links a:hover { color:#5B21B6; }
-  .nav-cta { background:#5B21B6 !important; color:#FFFFFF !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
-  .nav-cta:hover { background:#4C1D95 !important; }
+  .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--brand); }
+  .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+  .nav-cta:hover { background:var(--brand-dark) !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
-  .hamburger span { display:block; width:25px; height:2px; background:#111111; border-radius:2px; }
+  .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
   @media(max-width:768px){
     nav{padding:16px 24px;}
     .nav-links{display:none;}
-    .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#FFFFFF;align-items:center;justify-content:center;gap:28px;z-index:9999;margin:0;padding:0;}
-    .nav-links.open a{color:#111111;font-size:18px;}
+    .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;width:100vw;height:100vh;background:var(--bg);align-items:center;justify-content:center;gap:28px;z-index:9999;margin:0;padding:0;}
+    .nav-links.open a{color:var(--ink);font-size:18px;}
     .hamburger{display:flex;}
   }
 
-  .page-wrapper { padding-top:100px; min-height:100vh; background:#FFFFFF; }
+  .page-wrapper { padding-top:100px; min-height:100vh; background:var(--bg); }
   .page-header { max-width:1200px; margin:0 auto; padding:50px 60px 30px; }
-  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:#5B21B6; margin-bottom:12px; font-weight:600; }
-  .page-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:#111111; }
-  .page-title span { color:#5B21B6; -webkit-text-fill-color:#5B21B6; }
+  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; font-weight:600; }
+  .page-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:var(--ink); }
+  .page-title span { color:var(--brand); -webkit-text-fill-color:var(--brand); }
 
   /* CART LAYOUT */
   .cart-layout { max-width:1200px; margin:0 auto; padding:0 60px 80px; display:grid; grid-template-columns:1fr 380px; gap:30px; }
   .cart-items { display:flex; flex-direction:column; gap:16px; }
 
   /* CART EMPTY */
-  .cart-empty { text-align:center; padding:70px 40px; background:#F5F5F5; border:1px solid #E5E5E5; border-radius:16px; }
+  .cart-empty { text-align:center; padding:70px 40px; background:var(--surface-1); border:1px solid var(--line); border-radius:16px; }
   .cart-empty-icon { font-size:60px; margin-bottom:20px; display:block; }
-  .cart-empty h3 { font-family:var(--font-display); font-size:22px; color:#111111; margin-bottom:10px; }
-  .cart-empty p { color:#666666; font-size:14px; margin-bottom:28px; }
+  .cart-empty h3 { font-family:var(--font-display); font-size:22px; color:var(--ink); margin-bottom:10px; }
+  .cart-empty p { color:var(--muted); font-size:14px; margin-bottom:28px; }
 
   /* CART ITEM */
-  .cart-item { display:grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; background:#FFFFFF; border:1px solid #E5E5E5; border-radius:14px; padding:20px; transition:all 0.2s; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
-  .cart-item:hover { border-color:#5B21B6; box-shadow:0 4px 14px rgba(91,33,182,0.1); }
-  .cart-item-image { width:100px; height:100px; border-radius:10px; background:#F5F3FF; border:1px solid #DDD6FE; display:flex; align-items:center; justify-content:center; font-size:36px; flex-shrink:0; }
+  .cart-item { display:grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:20px; transition:all 0.2s; box-shadow:0 1px 4px rgba(var(--black-rgb), 0.04); }
+  .cart-item:hover { border-color:var(--brand); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.1); }
+  .cart-item-image { width:100px; height:100px; border-radius:10px; background:var(--brand-50); border:1px solid var(--c-ddd6fe); display:flex; align-items:center; justify-content:center; font-size:36px; flex-shrink:0; }
   .cart-item-details { flex:1; }
-  .cart-item-name { font-family:var(--font-display); font-size:16px; font-weight:700; color:#111111; margin-bottom:6px; }
-  .cart-item-price { font-size:17px; font-weight:700; color:#5B21B6; font-family:var(--font-display); }
+  .cart-item-name { font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .cart-item-price { font-size:17px; font-weight:700; color:var(--brand); font-family:var(--font-display); }
   .cart-item-actions { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
   .qty-control { display:flex; align-items:center; gap:10px; }
-  .qty-btn { width:32px; height:32px; border-radius:50%; border:1px solid #E5E5E5; background:#F5F5F5; color:#111111; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-  .qty-btn:hover { background:#5B21B6; color:#FFFFFF; border-color:#5B21B6; }
-  .qty-num { font-size:16px; font-weight:700; color:#111111; min-width:20px; text-align:center; }
-  .remove-btn { background:none; border:none; color:#CCCCCC; font-size:13px; cursor:pointer; transition:color 0.2s; }
-  .remove-btn:hover { color:#DC2626; }
+  .qty-btn { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--surface-1); color:var(--ink); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+  .qty-btn:hover { background:var(--brand); color:var(--bg); border-color:var(--brand); }
+  .qty-num { font-size:16px; font-weight:700; color:var(--ink); min-width:20px; text-align:center; }
+  .remove-btn { background:none; border:none; color:var(--line-3); font-size:13px; cursor:pointer; transition:color 0.2s; }
+  .remove-btn:hover { color:var(--danger); }
 
   /* ORDER SUMMARY */
-  .order-summary { position:sticky; top:100px; height:fit-content; background:#FFFFFF; border:1px solid #E5E5E5; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.06); }
-  .summary-header { padding:22px 26px; border-bottom:1px solid #F0F0F0; background:#FAFAFA; }
-  .summary-header h3 { font-family:var(--font-display); font-size:17px; font-weight:700; color:#111111; }
+  .order-summary { position:sticky; top:100px; height:fit-content; background:var(--bg); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(var(--black-rgb), 0.06); }
+  .summary-header { padding:22px 26px; border-bottom:1px solid var(--line-2); background:var(--surface-3); }
+  .summary-header h3 { font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--ink); }
   .summary-body { padding:20px 26px; display:flex; flex-direction:column; gap:12px; }
   .summary-row { display:flex; justify-content:space-between; align-items:center; font-size:14px; }
-  .summary-row span:first-child { color:#666666; }
-  .summary-row span:last-child { color:#111111; font-weight:500; }
-  .summary-divider { border:none; border-top:1px solid #F0F0F0; margin:4px 0; }
-  .summary-total span:first-child { color:#111111 !important; font-weight:700; font-family:var(--font-display); font-size:15px; }
-  .summary-total span:last-child { color:#5B21B6 !important; font-weight:700; font-family:var(--font-display); font-size:22px; }
-  .checkout-btn { margin:0 20px 20px; background:#111111; color:#FFFFFF; border:none; padding:15px; border-radius:2px; width:calc(100% - 40px); font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
-  .checkout-btn:hover { background:#333; }
+  .summary-row span:first-child { color:var(--muted); }
+  .summary-row span:last-child { color:var(--ink); font-weight:500; }
+  .summary-divider { border:none; border-top:1px solid var(--line-2); margin:4px 0; }
+  .summary-total span:first-child { color:var(--ink) !important; font-weight:700; font-family:var(--font-display); font-size:15px; }
+  .summary-total span:last-child { color:var(--brand) !important; font-weight:700; font-family:var(--font-display); font-size:22px; }
+  .checkout-btn { margin:0 20px 20px; background:var(--ink); color:var(--bg); border:none; padding:15px; border-radius:2px; width:calc(100% - 40px); font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
+  .checkout-btn:hover { background:var(--text-2); }
   .checkout-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
 
   /* CHECKOUT */
   .checkout-section { max-width:1200px; margin:0 auto; padding:0 60px 80px; }
   .checkout-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  .form-section { background:#FFFFFF; border:1px solid #E5E5E5; border-radius:16px; padding:30px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-  .form-section h3 { font-family:var(--font-display); font-size:17px; font-weight:700; color:#111111; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid #F0F0F0; }
+  .form-section { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:30px; box-shadow:0 2px 8px rgba(var(--black-rgb), 0.05); }
+  .form-section h3 { font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--ink); margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--line-2); }
   .form-group { margin-bottom:16px; }
-  .form-group label { display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#666666; margin-bottom:7px; font-weight:600; }
-  .form-group input, .form-group textarea, .form-group select { width:100%; background:#FFFFFF; border:1px solid #E5E5E5; border-radius:9px; padding:11px 14px; color:#111111; font-family:var(--font-body); font-size:14px; transition:all 0.2s; outline:none; }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#5B21B6; box-shadow:0 0 0 3px rgba(91,33,182,0.1); }
-  .form-group input::placeholder, .form-group textarea::placeholder { color:#AAAAAA; }
+  .form-group label { display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; font-weight:600; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:11px 14px; color:var(--ink); font-family:var(--font-body); font-size:14px; transition:all 0.2s; outline:none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:var(--muted-4); }
   .form-group textarea { resize:vertical; min-height:80px; }
 
   /* PAYMENT */
   .payment-options { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-  .payment-option { display:flex; align-items:center; gap:14px; padding:14px 18px; border:1px solid #E5E5E5; border-radius:10px; cursor:pointer; transition:all 0.2s; background:#FFFFFF; }
-  .payment-option:hover { border-color:#5B21B6; background:#F5F3FF; }
-  .payment-option.selected { border-color:#5B21B6; background:#F5F3FF; }
-  .payment-option input[type="radio"] { accent-color:#5B21B6; width:16px; height:16px; }
-  .payment-option-label { font-size:15px; font-weight:600; color:#111111; }
-  .payment-option-sub { font-size:12px; color:#888888; margin-top:2px; }
+  .payment-option { display:flex; align-items:center; gap:14px; padding:14px 18px; border:1px solid var(--line); border-radius:10px; cursor:pointer; transition:all 0.2s; background:var(--bg); }
+  .payment-option:hover { border-color:var(--brand); background:var(--brand-50); }
+  .payment-option.selected { border-color:var(--brand); background:var(--brand-50); }
+  .payment-option input[type="radio"] { accent-color:var(--brand); width:16px; height:16px; }
+  .payment-option-label { font-size:15px; font-weight:600; color:var(--ink); }
+  .payment-option-sub { font-size:12px; color:var(--muted-2); margin-top:2px; }
 
   /* BANK DETAILS */
-  .bank-details { background:#F9F9F9; border:1px solid #E5E5E5; border-radius:10px; padding:18px; margin-bottom:18px; }
-  .bank-details h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#5B21B6; margin-bottom:12px; font-weight:700; }
-  .bank-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #F0F0F0; font-size:14px; }
+  .bank-details { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px; }
+  .bank-details h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; font-weight:700; }
+  .bank-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line-2); font-size:14px; }
   .bank-row:last-child { border:none; }
-  .bank-row span:first-child { color:#777777; }
-  .bank-row span:last-child { color:#111111; font-weight:600; }
+  .bank-row span:first-child { color:var(--c-777777); }
+  .bank-row span:last-child { color:var(--ink); font-weight:600; }
 
   /* UPLOAD */
-  .upload-area { border:2px dashed #CCCCCC; border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:all 0.2s; position:relative; background:#FAFAFA; }
-  .upload-area:hover { border-color:#5B21B6; background:#F5F3FF; }
-  .upload-area.has-file { border-color:#16A34A; background:#F0FDF4; }
+  .upload-area { border:2px dashed var(--line-3); border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:all 0.2s; position:relative; background:var(--surface-3); }
+  .upload-area:hover { border-color:var(--brand); background:var(--brand-50); }
+  .upload-area.has-file { border-color:var(--success); background:var(--c-f0fdf4); }
   .upload-icon { font-size:32px; margin-bottom:8px; display:block; }
-  .upload-text { font-size:14px; color:#666666; }
-  .upload-text strong { color:#5B21B6; }
+  .upload-text { font-size:14px; color:var(--muted); }
+  .upload-text strong { color:var(--brand); }
   .upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
 
   /* PLACE ORDER */
-  .place-order-btn { width:100%; background:#111111; color:#FFFFFF; border:none; padding:16px; border-radius:2px; font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; margin-top:10px; }
-  .place-order-btn:hover { background:#4C1D95; transform:translateY(-1px); box-shadow:0 4px 14px rgba(91,33,182,0.35); }
+  .place-order-btn { width:100%; background:var(--ink); color:var(--bg); border:none; padding:16px; border-radius:2px; font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; margin-top:10px; }
+  .place-order-btn:hover { background:var(--brand-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.35); }
   .place-order-btn:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
 
   /* SUCCESS */
   .success-screen { max-width:600px; margin:60px auto; padding:0 24px 80px; text-align:center; }
   .success-icon { font-size:80px; margin-bottom:24px; display:block; animation:popIn 0.5s ease; }
   @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
-  .success-title { font-family:var(--font-display); font-size:32px; font-weight:700; color:#111111; margin-bottom:14px; }
-  .success-title span { color:#5B21B6; }
-  .success-sub { color:#555555; font-size:15px; line-height:1.7; margin-bottom:10px; }
-  .order-id-box { font-family:var(--font-display); font-size:17px; color:#5B21B6; background:#F5F3FF; border:1px solid #DDD6FE; border-radius:10px; padding:12px 20px; margin:20px 0; display:inline-block; }
-  .status-box { background:#FFFFFF; border:1px solid #E5E5E5; border-radius:14px; padding:22px; margin:24px 0; text-align:left; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-  .status-step { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid #F5F5F5; }
+  .success-title { font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--ink); margin-bottom:14px; }
+  .success-title span { color:var(--brand); }
+  .success-sub { color:var(--text-4); font-size:15px; line-height:1.7; margin-bottom:10px; }
+  .order-id-box { font-family:var(--font-display); font-size:17px; color:var(--brand); background:var(--brand-50); border:1px solid var(--c-ddd6fe); border-radius:10px; padding:12px 20px; margin:20px 0; display:inline-block; }
+  .status-box { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:22px; margin:24px 0; text-align:left; box-shadow:0 2px 8px rgba(var(--black-rgb), 0.05); }
+  .status-step { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--surface-1); }
   .status-step:last-child { border:none; }
-  .step-dot { width:10px; height:10px; border-radius:50%; background:#CCCCCC; flex-shrink:0; }
-  .step-dot.active { background:#5B21B6; box-shadow:0 0 8px rgba(91,33,182,0.5); }
-  .step-dot.inactive { background:#E5E5E5; }
-  .step-text strong { color:#111111; display:block; margin-bottom:2px; font-size:14px; }
-  .step-text span { color:#888888; font-size:12px; }
-  .btn-primary { background:#111111; color:#FFFFFF; padding:14px 28px; border-radius:2px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; margin-top:10px; }
-  .btn-primary:hover { background:#333; }
+  .step-dot { width:10px; height:10px; border-radius:50%; background:var(--line-3); flex-shrink:0; }
+  .step-dot.active { background:var(--brand); box-shadow:0 0 8px rgba(var(--brand-rgb), 0.5); }
+  .step-dot.inactive { background:var(--line); }
+  .step-text strong { color:var(--ink); display:block; margin-bottom:2px; font-size:14px; }
+  .step-text span { color:var(--muted-2); font-size:12px; }
+  .btn-primary { background:var(--ink); color:var(--bg); padding:14px 28px; border-radius:2px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; margin-top:10px; }
+  .btn-primary:hover { background:var(--text-2); }
 
   /* FOOTER */
-  footer { background:#111111; padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
-  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:#FFFFFF; }
-  .footer-copy { font-size:12px; color:rgba(255,255,255,0.4); }
+  footer { background:var(--ink); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--bg); }
+  .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
 
-  .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#25d366,#128c7e); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(37,211,102,0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }
+  .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }
   .whatsapp-btn:hover { transform:scale(1.1); }
 
   @media(max-width:900px){
@@ -1091,30 +1091,30 @@ export default function CartPage() {
                 {shippingEstimate && <div className="summary-row" data-shipping-estimate="1" style={{fontSize:12,opacity:0.7,marginTop:-4}}><span>{shippingEstimate}</span></div>}
                 {showFreeshipBar && (
                   <div data-freeship-bar="1" style={{margin:"10px 0 4px"}}>
-                    <div style={{fontSize:12,color:freeshipUnlocked?"#16A34A":"#444",marginBottom:6}}>
+                    <div style={{fontSize:12,color:freeshipUnlocked?"var(--success)":"var(--text-3)",marginBottom:6}}>
                       {freeshipUnlocked
                         ? cmsText(sc, "cart_freeship_unlocked", "You have unlocked FREE delivery!")
                         : cmsText(sc, "cart_freeship_progress", "Add {amount} more for FREE delivery").replace("{amount}", formatPrice(freeshipRemaining))}
                     </div>
-                    <div style={{height:4,background:"rgba(91,33,182,0.15)",borderRadius:2,overflow:"hidden"}}>
-                      <div style={{height:"100%",width:`${freeshipProgressPct}%`,background:"#5B21B6",transition:"width 0.25s ease"}} />
+                    <div style={{height:4,background:"rgba(var(--brand-rgb), 0.15)",borderRadius:2,overflow:"hidden"}}>
+                      <div style={{height:"100%",width:`${freeshipProgressPct}%`,background:"var(--brand)",transition:"width 0.25s ease"}} />
                     </div>
                   </div>
                 )}
                 <div className="summary-row"><span>{taxLabelDisplay}</span><span>{taxAmountDisplay}</span></div>
-                {couponApplied && <div className="summary-row" style={{color:"#00c864"}}><span>Discount ({couponApplied.code})</span><span>-{formatPrice(discountAmount)}</span></div>}
+                {couponApplied && <div className="summary-row" style={{color:"var(--c-00c864)"}}><span>Discount ({couponApplied.code})</span><span>-{formatPrice(discountAmount)}</span></div>}
                 <hr className="summary-divider" />
                 <div className="summary-row summary-total"><span>{cmsText(sc, "cart_total", "Total")}</span><span>{grandTotalDisplay}</span></div>
-                {currentQuoteError && <div style={{fontSize:12,color:"#DC2626",marginTop:8}} role="alert">⚠️ {currentQuoteError}</div>}
+                {currentQuoteError && <div style={{fontSize:12,color:"var(--danger)",marginTop:8}} role="alert">⚠️ {currentQuoteError}</div>}
               </div>
               {/* Coupon input */}
               <div style={{padding:"0 20px 16px"}}>
                 <div style={{display:"flex",gap:8,marginBottom:6}}>
-                  <input style={{flex:1,background:"rgba(139,0,255,0.08)",border:"1px solid rgba(139,0,255,0.25)",borderRadius:8,padding:"8px 12px",color:"white",fontSize:13,outline:"none"}} placeholder="Coupon code" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} onKeyDown={e=>e.key==="Enter"&&applyCoupon()} />
-                  <button style={{background:"rgba(139,0,255,0.2)",border:"1px solid rgba(139,0,255,0.4)",color:"#5B21B6",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
+                  <input style={{flex:1,background:"rgba(var(--accent-glow-rgb), 0.08)",border:"1px solid rgba(var(--accent-glow-rgb), 0.25)",borderRadius:8,padding:"8px 12px",color:"white",fontSize:13,outline:"none"}} placeholder="Coupon code" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} onKeyDown={e=>e.key==="Enter"&&applyCoupon()} />
+                  <button style={{background:"rgba(var(--accent-glow-rgb), 0.2)",border:"1px solid rgba(var(--accent-glow-rgb), 0.4)",color:"var(--brand)",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
                 </div>
-                {couponApplied && <div style={{fontSize:12,color:"#00c864"}}>✅ {couponApplied.message} — Save {formatPrice(discountAmount)}</div>}
-                {couponError && <div style={{fontSize:12,color:"#ff6666"}}>❌ {couponError}</div>}
+                {couponApplied && <div style={{fontSize:12,color:"var(--c-00c864)"}}>✅ {couponApplied.message} — Save {formatPrice(discountAmount)}</div>}
+                {couponError && <div style={{fontSize:12,color:"var(--c-ff6666)"}}>❌ {couponError}</div>}
               </div>
               <button className="checkout-btn" disabled={cart.length === 0 || !quoteReady} onClick={() => setStep("checkout")}>
                 {cmsText(sc, "cart_checkout_btn", "Proceed to Checkout →")}
@@ -1163,7 +1163,7 @@ export default function CartPage() {
                           if (fieldErrors[fk]) setFieldErrors((prev) => ({ ...prev, [fk]: undefined }));
                         }} />
                       {fieldErrors[f.key as CheckoutContactField] && (
-                        <div style={{color:"#DC2626",fontSize:12,marginTop:6}} role="alert">{fieldErrors[f.key as CheckoutContactField]}</div>
+                        <div style={{color:"var(--danger)",fontSize:12,marginTop:6}} role="alert">{fieldErrors[f.key as CheckoutContactField]}</div>
                       )}
                     </div>
                   ))}
@@ -1204,7 +1204,7 @@ export default function CartPage() {
                       ))}
                     </select>
                     {fieldErrors.province && (
-                      <div style={{color:"#DC2626",fontSize:12,marginTop:6}} role="alert">{fieldErrors.province}</div>
+                      <div style={{color:"var(--danger)",fontSize:12,marginTop:6}} role="alert">{fieldErrors.province}</div>
                     )}
                   </div>
                   <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:"14px"}}>
@@ -1222,7 +1222,7 @@ export default function CartPage() {
                         }}
                       />
                       {fieldErrors.city && (
-                        <div style={{color:"#DC2626",fontSize:12,marginTop:6}} role="alert">{fieldErrors.city}</div>
+                        <div style={{color:"var(--danger)",fontSize:12,marginTop:6}} role="alert">{fieldErrors.city}</div>
                       )}
                       {areasFlagOn && (
                         <datalist id="cart-city-options">
@@ -1259,7 +1259,7 @@ export default function CartPage() {
                     </>
                   )}
                   {notDeliverable && (
-                    <div data-not-deliverable="1" role="alert" style={{fontSize:13,color:"#B45309",marginBottom:14}}>
+                    <div data-not-deliverable="1" role="alert" style={{fontSize:13,color:"var(--c-b45309)",marginBottom:14}}>
                       {quote?.deliverable_reason || "We don't deliver to this area yet."}
                     </div>
                   )}
@@ -1285,7 +1285,7 @@ export default function CartPage() {
                     ]}
                   />
                   {allowedMethods && !allowedMethods.includes("cod") && (
-                    <div style={{fontSize:12,color:"#B45309",marginBottom:14}} role="status">{CUSTOMER_TEXTS.COD_NOT_AVAILABLE}</div>
+                    <div style={{fontSize:12,color:"var(--c-b45309)",marginBottom:14}} role="status">{CUSTOMER_TEXTS.COD_NOT_AVAILABLE}</div>
                   )}
 
                   {paymentMethod === "cod" && (
@@ -1318,7 +1318,7 @@ export default function CartPage() {
                     <>
                       <div className="bank-details">
                         <h4>{paymentLabel(paymentMethod)} details</h4>
-                        <p style={{fontSize:13,color:"#555",lineHeight:1.6,marginBottom:10}}>
+                        <p style={{fontSize:13,color:"var(--text-4)",lineHeight:1.6,marginBottom:10}}>
                           {cmsText(sc, "cart_prepaid_help", "Account details will be shared after your order. Enter your payment reference below if you have already paid, or wait for our WhatsApp message with the account number.")}
                         </p>
                         <div className="bank-row"><span>Amount</span><span>{grandTotalDisplay}</span></div>
@@ -1345,29 +1345,29 @@ export default function CartPage() {
                     </>
                   )}
 
-                  <div className="summary-body" style={{background:"rgba(139,0,255,0.05)", borderRadius:"12px", marginBottom:"16px"}}>
+                  <div className="summary-body" style={{background:"rgba(var(--accent-glow-rgb), 0.05)", borderRadius:"12px", marginBottom:"16px"}}>
                     <div className="summary-row"><span>{cmsText(sc, "cart_subtotal", "Subtotal")}</span><span>{formatPrice(subtotal)}</span></div>
                     <div className="summary-row"><span>{cmsText(sc, "cart_shipping", "Shipping")}</span><span>{shipping === 0 ? cmsText(sc, "cart_shipping_free", "Free") : formatPrice(shipping)}</span></div>
                 {shippingEstimate && <div className="summary-row" data-shipping-estimate="1" style={{fontSize:12,opacity:0.7,marginTop:-4}}><span>{shippingEstimate}</span></div>}
                     {showFreeshipBar && (
                       <div data-freeship-bar="1" style={{margin:"10px 0 4px"}}>
-                        <div style={{fontSize:12,color:freeshipUnlocked?"#16A34A":"#444",marginBottom:6}}>
+                        <div style={{fontSize:12,color:freeshipUnlocked?"var(--success)":"var(--text-3)",marginBottom:6}}>
                           {freeshipUnlocked
                             ? cmsText(sc, "cart_freeship_unlocked", "You have unlocked FREE delivery!")
                             : cmsText(sc, "cart_freeship_progress", "Add {amount} more for FREE delivery").replace("{amount}", formatPrice(freeshipRemaining))}
                         </div>
-                        <div style={{height:4,background:"rgba(91,33,182,0.15)",borderRadius:2,overflow:"hidden"}}>
-                          <div style={{height:"100%",width:`${freeshipProgressPct}%`,background:"#5B21B6",transition:"width 0.25s ease"}} />
+                        <div style={{height:4,background:"rgba(var(--brand-rgb), 0.15)",borderRadius:2,overflow:"hidden"}}>
+                          <div style={{height:"100%",width:`${freeshipProgressPct}%`,background:"var(--brand)",transition:"width 0.25s ease"}} />
                         </div>
                       </div>
                     )}
                     <div className="summary-row"><span>{taxLabelDisplay}</span><span>{taxAmountDisplay}</span></div>
-                    {couponApplied && <div className="summary-row" style={{color:"#00c864"}}><span>Discount ({couponApplied.code})</span><span>-{formatPrice(discountAmount)}</span></div>}
+                    {couponApplied && <div className="summary-row" style={{color:"var(--c-00c864)"}}><span>Discount ({couponApplied.code})</span><span>-{formatPrice(discountAmount)}</span></div>}
                     <hr className="summary-divider" />
                     <div className="summary-row summary-total"><span>{cmsText(sc, "cart_total", "Total")}</span><span>{grandTotalDisplay}</span></div>
-                {currentQuoteError && <div style={{fontSize:12,color:"#DC2626",marginTop:8}} role="alert">⚠️ {currentQuoteError}</div>}
+                {currentQuoteError && <div style={{fontSize:12,color:"var(--danger)",marginTop:8}} role="alert">⚠️ {currentQuoteError}</div>}
                   </div>
-                  <div style={{background:"rgba(91,33,182,0.08)",border:"1px solid rgba(91,33,182,0.2)",borderRadius:"12px",padding:"12px 14px",fontSize:"13px",lineHeight:1.6,color:"#444444",marginBottom:"16px"}}>
+                  <div style={{background:"rgba(var(--brand-rgb), 0.08)",border:"1px solid rgba(var(--brand-rgb), 0.2)",borderRadius:"12px",padding:"12px 14px",fontSize:"13px",lineHeight:1.6,color:"var(--text-3)",marginBottom:"16px"}}>
                     {cmsText(sc, "cart_delivery_note", "We deliver across Pakistan. You will receive order updates on WhatsApp.")}
                   </div>
 
@@ -1376,26 +1376,26 @@ export default function CartPage() {
                     onClick={handleOrder}>
                     {placing ? cmsText(sc, "cart_placing", "Placing Order...") : cmsText(sc, "cart_place_btn", "Place Order →")}
                   </button>
-                  <p style={{fontSize:12,color:"#666",marginTop:10,lineHeight:1.5,textAlign:"center"}}>
+                  <p style={{fontSize:12,color:"var(--muted)",marginTop:10,lineHeight:1.5,textAlign:"center"}}>
                     {cmsText(sc, "cart_policy_prefix", "By placing your order, you agree to our")}{" "}
-                    <a href="/terms" target="_blank" rel="noopener noreferrer" style={{color:"#5B21B6"}}>{cmsText(sc, "terms_title", "Terms & Conditions")}</a>
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand)"}}>{cmsText(sc, "terms_title", "Terms & Conditions")}</a>
                     {" "}and{" "}
-                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{color:"#5B21B6"}}>{cmsText(sc, "refund_title", "Refund Policy")}</a>.
+                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand)"}}>{cmsText(sc, "refund_title", "Refund Policy")}</a>.
                   </p>
                   {orderError && (
-                    <div style={{marginTop:"14px",background:"rgba(255,68,68,0.1)",border:"1px solid rgba(255,68,68,0.3)",borderRadius:"12px",padding:"14px 16px"}}>
-                      <p style={{color:"#ff8888",fontSize:"13px",marginBottom:"10px"}}>⚠️ {orderError}</p>
+                    <div style={{marginTop:"14px",background:"rgba(var(--rgb-extra-7), 0.1)",border:"1px solid rgba(var(--rgb-extra-7), 0.3)",borderRadius:"12px",padding:"14px 16px"}}>
+                      <p style={{color:"var(--c-ff8888)",fontSize:"13px",marginBottom:"10px"}}>⚠️ {orderError}</p>
                       <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
-                        <button onClick={handleOrder} style={{background:"rgba(255,68,68,0.2)",border:"1px solid rgba(255,68,68,0.4)",color:"#ff8888",padding:"7px 16px",borderRadius:"8px",fontSize:"12px",cursor:"pointer"}}>
+                        <button onClick={handleOrder} style={{background:"rgba(var(--rgb-extra-7), 0.2)",border:"1px solid rgba(var(--rgb-extra-7), 0.4)",color:"var(--c-ff8888)",padding:"7px 16px",borderRadius:"8px",fontSize:"12px",cursor:"pointer"}}>
                           🔄 Retry
                         </button>
-                        <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" style={{background:"rgba(37,211,102,0.15)",border:"1px solid rgba(37,211,102,0.3)",color:"#25d366",padding:"7px 16px",borderRadius:"8px",fontSize:"12px",textDecoration:"none"}}>
+                        <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" style={{background:"rgba(var(--wa-rgb), 0.15)",border:"1px solid rgba(var(--wa-rgb), 0.3)",color:"var(--wa)",padding:"7px 16px",borderRadius:"8px",fontSize:"12px",textDecoration:"none"}}>
                           💬 WhatsApp Us
                         </a>
                       </div>
                     </div>
                   )}
-                  <button onClick={() => setStep("cart")} style={{width:"100%", background:"none", border:"none", color:"rgba(255,255,255,0.4)", fontSize:"13px", marginTop:"12px", cursor:"pointer"}}>
+                  <button onClick={() => setStep("cart")} style={{width:"100%", background:"none", border:"none", color:"rgba(var(--white-rgb), 0.4)", fontSize:"13px", marginTop:"12px", cursor:"pointer"}}>
                     ← Back to Cart
                   </button>
                 </div>
