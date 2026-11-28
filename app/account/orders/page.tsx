@@ -100,7 +100,7 @@ function OrdersList() {
           </div>
           {addedId === o.order_id ? (
             <p className="acc-ok">
-              Added to your cart. <a href="/cart" style={{ color: "var(--brand)" }}>View cart →</a>
+              Added to your cart. <a href="/cart" style={{ color: "var(--brand-ink)" }}>View cart →</a>
             </p>
           ) : null}
         </div>

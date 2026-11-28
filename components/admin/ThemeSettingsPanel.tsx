@@ -5,14 +5,17 @@ import { adminRequest } from "@/lib/adminRequest";
 import {
   THEME_PRESETS,
   buildBrandTokens,
+  buildDarkTokens,
   contrastRatio,
   isValidHex,
+  normalizeDarkMode,
+  type DarkModeSetting,
   type ThemePreset,
 } from "@/lib/theme";
 import AdminBanner from "./AdminBanner";
 
 /**
- * Storefront brand colour (THEME-02) — super_admin only.
+ * Storefront brand colour (THEME-02) + dark mode (THEME-03) — super_admin only.
  * Parent gates rendering; API enforces site_content:write_branding via SUPER_ADMIN_ONLY keys.
  * Load: GET /api/site-content (expectSuccess:false). Save: POST /api/site-content { updates }.
  * Admin / email / print colours are unaffected.
@@ -21,6 +24,7 @@ import AdminBanner from "./AdminBanner";
 type FormState = {
   preset: ThemePreset;
   customHex: string;
+  darkMode: DarkModeSetting;
 };
 
 const PRESET_CARDS: { id: ThemePreset; label: string; swatch: string }[] = [
@@ -52,7 +56,12 @@ export default function ThemeSettingsPanel() {
         ? rawPreset
         : "purple";
     const hex = String(content.theme_brand_hex ?? "").trim().toUpperCase() || "#0E7490";
-    setForm({ preset, customHex: isValidHex(hex) ? hex : "#0E7490" });
+    const darkMode = normalizeDarkMode(content.theme_dark_mode);
+    setForm({
+      preset,
+      customHex: isValidHex(hex) ? hex : "#0E7490",
+      darkMode,
+    });
   }, []);
 
   const load = useCallback(async () => {
@@ -131,6 +140,7 @@ export default function ThemeSettingsPanel() {
         updates: [
           { key: "theme_preset", value: form.preset },
           { key: "theme_brand_hex", value: form.preset === "custom" ? hexValue : "" },
+          { key: "theme_dark_mode", value: form.darkMode },
         ],
       }),
     });
@@ -142,6 +152,11 @@ export default function ThemeSettingsPanel() {
     setNotice("Theme saved. Storefront will use the new brand colour.");
     await load();
   };
+
+  const darkPreview = useMemo(() => {
+    if (!form || !preview) return null;
+    return buildDarkTokens(preview.tokens);
+  }, [form, preview]);
 
   return (
     <div className="section-card" style={{ marginBottom: 20 }} data-theme-settings-panel="1">
@@ -346,6 +361,87 @@ export default function ThemeSettingsPanel() {
               >
                 Light brand background
               </div>
+            </div>
+
+            <div
+              data-theme-dark-mode="1"
+              style={{
+                marginTop: 8,
+                marginBottom: 16,
+                paddingTop: 16,
+                borderTop: "1px solid #E5E5E5",
+              }}
+            >
+              <h4 style={{ fontSize: 14, fontWeight: 700, marginBottom: 8, color: "#111" }}>
+                Dark mode
+              </h4>
+              <p style={{ fontSize: 12, color: "#888", marginBottom: 12, lineHeight: 1.6 }}>
+                Auto follows each visitor&apos;s phone/computer setting and shows a light/dark
+                switch in the header. Admin, emails and invoices stay light.
+              </p>
+              <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 12 }}>
+                {(
+                  [
+                    { id: "off" as const, label: "Off (default)" },
+                    { id: "auto" as const, label: "Auto" },
+                  ] as const
+                ).map((opt) => (
+                  <label
+                    key={opt.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name="theme_dark_mode"
+                      value={opt.id}
+                      checked={form.darkMode === opt.id}
+                      onChange={() =>
+                        setForm((f) => (f ? { ...f, darkMode: opt.id } : f))
+                      }
+                      data-theme-dark-mode-option={opt.id}
+                    />
+                    {opt.label}
+                  </label>
+                ))}
+              </div>
+              {darkPreview && (
+                <div
+                  data-theme-dark-preview="1"
+                  style={{
+                    maxWidth: 280,
+                    padding: 14,
+                    borderRadius: 10,
+                    background: darkPreview.bg,
+                    color: darkPreview.ink,
+                    border: `1px solid ${darkPreview.line}`,
+                    fontSize: 12,
+                  }}
+                >
+                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <span
+                      style={{
+                        display: "inline-block",
+                        width: 28,
+                        height: 28,
+                        borderRadius: 6,
+                        background: darkPreview.brand,
+                      }}
+                    />
+                    <span style={{ color: darkPreview.brandInk, fontWeight: 700 }}>
+                      Dark preview
+                    </span>
+                  </div>
+                  <p style={{ marginTop: 8, color: darkPreview.muted, marginBottom: 0 }}>
+                    Brand fill stays solid; links use brand-ink.
+                  </p>
+                </div>
+              )}
             </div>
 
             <button

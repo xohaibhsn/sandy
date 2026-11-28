@@ -57,18 +57,18 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
         .nav-links{display:flex;gap:28px;list-style:none;}
         .nav-links a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
-        .nav-links a:hover{color:var(--brand);}
+        .nav-links a:hover{color:var(--brand-ink);}
         .nav-cta{background:var(--brand) !important;color:var(--bg) !important;padding:9px 22px !important;border-radius:30px !important;font-weight:600 !important;}
 
         .wrap{padding:110px 24px 80px;max-width:780px;margin:0 auto;}
 
         .breadcrumb{font-size:12px;color:var(--muted-2);margin-bottom:16px;display:flex;gap:8px;align-items:center;}
         .breadcrumb a{color:var(--muted);text-decoration:none;transition:color 0.2s;}
-        .breadcrumb a:hover{color:var(--brand);}
+        .breadcrumb a:hover{color:var(--brand-ink);}
         .breadcrumb span{color:var(--line-3);}
 
         .back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:5px;margin-bottom:24px;transition:color 0.2s;}
-        .back:hover{color:var(--brand);}
+        .back:hover{color:var(--brand-ink);}
 
         .post-badge{display:inline-block;background:var(--brand);color:var(--bg);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
 
@@ -83,14 +83,14 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .post-content{font-size:15px;color:var(--text-2);line-height:1.9;}
         .post-content h1{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--ink);margin:1.5rem 0 1rem;}
         .post-content h2{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--ink);margin:1.5rem 0 1rem;padding-bottom:8px;border-bottom:1px solid var(--line);}
-        .post-content h3{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--brand);margin:1.25rem 0 0.75rem;}
+        .post-content h3{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--brand-ink);margin:1.25rem 0 0.75rem;}
         .post-content h4{font-size:1.1rem;font-weight:600;color:var(--ink);margin:1rem 0 0.5rem;}
         .post-content p{margin:0 0 1rem;line-height:1.85;}
         .post-content ul{list-style:disc;padding-left:1.5rem;margin:1rem 0;}
         .post-content ol{list-style:decimal;padding-left:1.5rem;margin:1rem 0;}
         .post-content li{margin:0.4rem 0;color:var(--text-2);}
         .post-content blockquote{border-left:4px solid var(--brand);padding:1rem 1.5rem;background:var(--brand-50);margin:1.5rem 0;color:var(--text-3);font-style:italic;border-radius:0 8px 8px 0;}
-        .post-content a{color:var(--brand);text-decoration:underline;}
+        .post-content a{color:var(--brand-ink);text-decoration:underline;}
         .post-content strong{font-weight:700;color:var(--ink);}
         .post-content u{text-decoration:underline;}
         .post-content s{text-decoration:line-through;color:var(--muted-2);}
@@ -107,19 +107,19 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .faq-section{margin-top:44px;}
         .faq-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line);}
         .faq-item{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:border-color 0.2s;background:var(--bg);}
-        .faq-item.open{border-color:var(--brand);}
+        .faq-item.open{border-color:var(--brand-ink);}
         .faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;background:var(--surface-3);transition:background 0.2s;}
         .faq-q:hover{background:var(--brand-50);}
         .faq-item.open .faq-q{background:var(--brand-50);}
         .faq-q-text{font-size:15px;font-weight:600;color:var(--ink);flex:1;}
-        .faq-chevron{font-size:13px;color:var(--brand);transition:transform 0.25s;flex-shrink:0;}
+        .faq-chevron{font-size:13px;color:var(--brand-ink);transition:transform 0.25s;flex-shrink:0;}
         .faq-item.open .faq-chevron{transform:rotate(180deg);}
         .faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s;}
         .faq-item.open .faq-a{max-height:400px;padding:0 20px 16px;}
         .faq-a-text{font-size:14px;color:var(--text-4);line-height:1.8;padding-top:12px;border-top:1px solid var(--line-2);}
 
         .loading-state{text-align:center;padding:80px 24px;color:var(--muted-2);}
-        .loading-state a{color:var(--brand);}
+        .loading-state a{color:var(--brand-ink);}
 
         footer{background:var(--ink);padding:50px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:80px;}
         .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }

@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { cookies } from "next/headers";
 import "./globals.css";
 import { CartProvider } from "./lib/cartContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
+import { DarkModeProvider } from "@/components/ThemeToggle";
 import { getContactConfig } from "@/lib/contact-config";
 import { PHONE_DISPLAY, SITE_NAME, SITE_URL } from "@/lib/site";
-import { buildBrandTokens, themeCss } from "@/lib/theme";
+import {
+  COLOR_SCHEME_COOKIE,
+  buildBrandTokens,
+  buildDarkTokens,
+  darkCss,
+  normalizeDarkMode,
+  parseColorSchemeCookie,
+  themeCss,
+} from "@/lib/theme";
 
 const inter = localFont({
   src: "./fonts/Inter-Variable-Latin.woff2",
@@ -44,7 +54,8 @@ async function getSiteSettings(): Promise<Record<string, string>> {
             'whatsapp_icon_url',
             'site_logo_url',
             'theme_preset',
-            'theme_brand_hex'
+            'theme_brand_hex',
+            'theme_dark_mode'
           )`
     );
     const result: Record<string, string> = {};
@@ -167,20 +178,36 @@ export default async function RootLayout({
   };
   const themeBuilt = buildBrandTokens(settings.theme_preset, settings.theme_brand_hex);
   const themeOverride = themeBuilt.tokens ? themeCss(themeBuilt.tokens) : null;
+  const darkMode = normalizeDarkMode(settings.theme_dark_mode);
+  let colorScheme: "light" | "dark" | null = null;
+  if (darkMode === "auto") {
+    // Cookie mode (Phase 0: all storefront routes are ƒ). Only read when auto.
+    const jar = await cookies();
+    colorScheme = parseColorSchemeCookie(jar.get(COLOR_SCHEME_COOKIE)?.value);
+  }
+  const darkTokens = darkMode === "auto" ? buildDarkTokens(themeBuilt.tokens) : null;
+  const darkOverride = darkTokens ? darkCss(darkTokens, "cookie") : null;
 
   return (
     <html
       lang="en"
       className={`${inter.variable} ${jakarta.variable} ${cinzel.variable} h-full antialiased`}
+      {...(darkMode === "auto" ? { "data-dark": "auto" as const } : {})}
+      {...(colorScheme ? { "data-theme": colorScheme } : {})}
     >
       <head>
         {themeOverride ? (
           <style id="sandy-theme" dangerouslySetInnerHTML={{ __html: themeOverride }} />
         ) : null}
+        {darkOverride ? (
+          <style id="sandy-dark" dangerouslySetInnerHTML={{ __html: darkOverride }} />
+        ) : null}
       </head>
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationLd} />
-        <CartProvider>{children}</CartProvider>
+        <DarkModeProvider darkMode={darkMode} initialScheme={colorScheme}>
+          <CartProvider>{children}</CartProvider>
+        </DarkModeProvider>
         <WhatsAppButton />
       </body>
     </html>

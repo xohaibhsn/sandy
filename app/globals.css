@@ -19,6 +19,7 @@ html {
   --brand-50: #F5F3FF;
   --brand-100: #EDE9FE;
   --brand-rgb: 91, 33, 182;
+  --brand-ink: var(--brand);
   --ink: #111111;
   --text-2: #333333;
   --text-3: #444444;
@@ -203,7 +204,7 @@ html body .nav-links.open a {
   font-size: 18px;
 }
 html body .nav-links.open a:hover {
-  color: var(--brand) !important;
+  color: var(--brand-ink) !important;
 }
 
 /* Hamburger */
@@ -346,8 +347,8 @@ html body a.btn-outline {
   color: var(--ink) !important;
 }
 html body .btn-outline:hover {
-  border-color: var(--brand) !important;
-  color: var(--brand) !important;
+  border-color: var(--brand-ink) !important;
+  color: var(--brand-ink) !important;
 }
 
 /* ── Page Wrappers ───────────────────── */
@@ -393,7 +394,7 @@ html body select {
 html body input:focus,
 html body textarea:focus,
 html body select:focus {
-  border-color: var(--brand) !important;
+  border-color: var(--brand-ink) !important;
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.1) !important;
 }
@@ -440,7 +441,7 @@ html body .badge-green  { background: rgba(var(--rgb-extra-2), 0.1)  !important;
 html body .badge-red    { background: rgba(var(--rgb-extra-3), 0.1)  !important; border-color: rgba(var(--rgb-extra-3), 0.25) !important; color: var(--danger) !important; }
 html body .badge-orange { background: rgba(var(--rgb-extra-5), 0.1)  !important; border-color: rgba(var(--rgb-extra-5), 0.25) !important; color: var(--c-ea580c) !important; }
 html body .badge-blue   { background: rgba(var(--rgb-extra-8), 0.1)  !important; border-color: rgba(var(--rgb-extra-8), 0.25) !important; color: var(--c-2563eb) !important; }
-html body .badge-purple { background: rgba(var(--brand-rgb), 0.1)  !important; border-color: rgba(var(--brand-rgb), 0.25) !important; color: var(--brand) !important; }
+html body .badge-purple { background: rgba(var(--brand-rgb), 0.1)  !important; border-color: rgba(var(--brand-rgb), 0.25) !important; color: var(--brand-ink) !important; }
 
 /* ══════════════════════════════════════════════
    CONTRAST FIX — Post-theme-migration
@@ -457,7 +458,7 @@ html body h4, html body h5, html body h6 {
 
 /* ── List items explicit ────────────────── */
 html body ul li, html body ol li { color: var(--ink) !important; }
-html body ul li::marker, html body ol li::marker { color: var(--brand) !important; }
+html body ul li::marker, html body ol li::marker { color: var(--brand-ink) !important; }
 
 /* ── Placeholders ───────────────────────── */
 html body input::placeholder,
@@ -468,7 +469,7 @@ html body .policy-section h2 { color: var(--ink) !important; border-bottom-color
 html body .policy-section p { color: var(--text-2) !important; }
 html body .policy-section ul li,
 html body .policy-section ol li { color: var(--text-2) !important; }
-html body .policy-section ul li::marker { color: var(--brand) !important; }
+html body .policy-section ul li::marker { color: var(--brand-ink) !important; }
 
 html body .highlight-box { background: var(--brand-100) !important; border-color: rgba(var(--brand-rgb), 0.25) !important; }
 html body .highlight-box p, html body .highlight-box { color: var(--c-3b0764) !important; }
@@ -490,7 +491,7 @@ html body .summary-card-text { color: var(--text-4) !important; }
 /* ── Policy content wrapper ─────────────── */
 html body .policy-content, html body .toc { color: var(--ink) !important; background: var(--bg) !important; }
 html body .toc-list a { color: var(--text-4) !important; }
-html body .toc-list a:hover { color: var(--brand) !important; }
+html body .toc-list a:hover { color: var(--brand-ink) !important; }
 html body .last-updated { color: var(--muted) !important; }
 
 /* ── Blog cards ─────────────────────────── */
@@ -508,18 +509,18 @@ html body .post-title { color: var(--ink) !important; }
 html body .post-excerpt { color: var(--text-3) !important; border-bottom-color: var(--line) !important; }
 html body .post-content { color: var(--c-222222) !important; }
 html body .post-content h2 { color: var(--ink) !important; border-bottom-color: var(--line) !important; }
-html body .post-content h3 { color: var(--brand) !important; }
+html body .post-content h3 { color: var(--brand-ink) !important; }
 html body .post-content p { color: var(--c-222222) !important; }
 html body .post-content li { color: var(--c-222222) !important; }
-html body .post-content blockquote { color: var(--text-3) !important; border-left-color: var(--brand) !important; background: var(--c-f9f7ff) !important; }
-html body .post-content a { color: var(--brand) !important; }
+html body .post-content blockquote { color: var(--text-3) !important; border-left-color: var(--brand-ink) !important; background: var(--c-f9f7ff) !important; }
+html body .post-content a { color: var(--brand-ink) !important; }
 html body .post-content strong { color: var(--ink) !important; }
 html body .post-badge { color: var(--bg) !important; }
 
 /* ── Breadcrumb ─────────────────────────── */
 html body .breadcrumb, html body .breadcrumb span { color: var(--muted) !important; }
 html body .breadcrumb a { color: var(--muted) !important; }
-html body .breadcrumb a:hover { color: var(--brand) !important; }
+html body .breadcrumb a:hover { color: var(--brand-ink) !important; }
 
 /* ── FAQ page ───────────────────────────── */
 html body .faq-q-text { color: var(--ink) !important; }
@@ -527,7 +528,7 @@ html body .faq-a-text { color: var(--text-3) !important; }
 html body .faq-item { background: var(--bg) !important; border-color: var(--line) !important; }
 html body .faq-q { background: var(--surface-2) !important; }
 html body .faq-item.open .faq-q { background: var(--surface-1) !important; }
-html body .faq-chevron { color: var(--brand) !important; }
+html body .faq-chevron { color: var(--brand-ink) !important; }
 html body .help-sub, html body .page-sub { color: var(--text-4) !important; }
 
 /* ── Contact page ───────────────────────── */
@@ -560,7 +561,7 @@ html body .order-id-label { color: var(--muted) !important; }
 html body .step-title { color: var(--ink) !important; }
 html body .step-title.inactive { color: var(--muted-3) !important; }
 html body .step-desc { color: var(--text-4) !important; }
-html body .step-time { color: var(--brand) !important; }
+html body .step-time { color: var(--brand-ink) !important; }
 html body .info-row span:first-child { color: var(--muted) !important; }
 html body .info-row span:last-child { color: var(--ink) !important; }
 html body .customer-info { background: var(--surface-2) !important; border-color: var(--line) !important; }
@@ -635,24 +636,24 @@ html body .cta-section a.btn-secondary { color: var(--bg) !important; border-col
 
 /* ── TOC (Table of Contents) sidebar ────── */
 html body .toc { background: var(--bg) !important; border: 1px solid var(--line) !important; }
-html body .toc-title { color: var(--brand) !important; }
+html body .toc-title { color: var(--brand-ink) !important; }
 html body .toc-list a { color: var(--text-4) !important; }
-html body .toc-list a:hover { color: var(--brand) !important; }
+html body .toc-list a:hover { color: var(--brand-ink) !important; }
 
 /* ── Summary cards (policy pages) ──────── */
 html body .summary-card { background: var(--bg) !important; border-color: var(--line) !important; }
 html body .summary-card-title { color: var(--ink) !important; }
 html body .summary-card-text { color: var(--text-4) !important; }
-html body .summary-card-icon { color: var(--brand) !important; }
+html body .summary-card-icon { color: var(--brand-ink) !important; }
 
 /* ── Contact page info cards ────────────── */
-html body .info-card-link { color: var(--brand) !important; }
+html body .info-card-link { color: var(--brand-ink) !important; }
 html body .info-card-header .info-card-icon { font-size: 24px; }
 html body .hours-grid { color: var(--text-2) !important; }
 
 /* ── About page extra ───────────────────── */
 html body .story-section p, html body .mission-section p { color: var(--text-2) !important; }
-html body .founder-quote { color: var(--text-3) !important; border-left-color: var(--brand) !important; }
+html body .founder-quote { color: var(--text-3) !important; border-left-color: var(--brand-ink) !important; }
 
 /* ── Order tracking ─────────────────────── */
 html body .page-header .page-sub { color: var(--text-4) !important; }
@@ -667,11 +668,11 @@ html body .order-total-row span:last-child { color: var(--ink) !important; }
 html body .step-line { background: var(--line) !important; }
 
 /* ── Not found (404) page ───────────────── */
-html body .code { -webkit-text-fill-color: var(--brand) !important; color: var(--brand) !important; }
+html body .code { -webkit-text-fill-color: var(--brand-ink) !important; color: var(--brand-ink) !important; }
 html body .title { color: var(--ink) !important; }
 html body .sub { color: var(--text-4) !important; }
 html body .links a { color: var(--muted) !important; }
-html body .links a:hover { color: var(--brand) !important; }
+html body .links a:hover { color: var(--brand-ink) !important; }
 
 /* ── Generic page elements ──────────────── */
 html body .page-wrapper * { -webkit-font-smoothing: antialiased; }
@@ -710,7 +711,7 @@ html body .erp-card { background: var(--bg) !important; color: var(--ink) !impor
 html body .erp-card *:not(button):not(a) { color: var(--ink) !important; }
 html body .erp-section-title { color: var(--ink) !important; }
 html body .erp-page-title { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
-html body .erp-page-title span { color: var(--brand) !important; -webkit-text-fill-color: var(--brand) !important; }
+html body .erp-page-title span { color: var(--brand-ink) !important; -webkit-text-fill-color: var(--brand-ink) !important; }
 html body .erp-stat-val { color: var(--ink) !important; }
 html body .erp-stat-label { color: var(--muted) !important; }
 /* ERP tables — light theme */
@@ -728,7 +729,7 @@ html body .erp-layout select {
 html body .erp-layout input:focus,
 html body .erp-layout textarea:focus,
 html body .erp-layout select:focus {
-  border-color: var(--brand) !important;
+  border-color: var(--brand-ink) !important;
   box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.1) !important;
 }
 html body .erp-layout input::placeholder,

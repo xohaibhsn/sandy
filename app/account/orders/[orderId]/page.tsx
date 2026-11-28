@@ -59,7 +59,7 @@ function OrderDetailView({ orderId }: { orderId: string }) {
       <div className="acc-center">
         <p>{error}</p>
         <p style={{ marginTop: 12 }}>
-          <Link href="/account/orders" style={{ color: "var(--brand)" }}>← {CUSTOMER_TEXTS.ACCOUNT_ORDERS_TITLE}</Link>
+          <Link href="/account/orders" style={{ color: "var(--brand-ink)" }}>← {CUSTOMER_TEXTS.ACCOUNT_ORDERS_TITLE}</Link>
         </p>
       </div>
     );
@@ -86,7 +86,7 @@ function OrderDetailView({ orderId }: { orderId: string }) {
   return (
     <>
       <p style={{ marginBottom: 16 }}>
-        <Link href="/account/orders" style={{ color: "var(--brand)", textDecoration: "none", fontSize: 14 }}>
+        <Link href="/account/orders" style={{ color: "var(--brand-ink)", textDecoration: "none", fontSize: 14 }}>
           ← {CUSTOMER_TEXTS.ACCOUNT_ORDERS_TITLE}
         </Link>
       </p>
@@ -132,7 +132,7 @@ function OrderDetailView({ orderId }: { orderId: string }) {
         </div>
         {added ? (
           <p className="acc-ok">
-            Added to your cart. <a href="/cart" style={{ color: "var(--brand)" }}>View cart →</a>
+            Added to your cart. <a href="/cart" style={{ color: "var(--brand-ink)" }}>View cart →</a>
           </p>
         ) : null}
       </div>

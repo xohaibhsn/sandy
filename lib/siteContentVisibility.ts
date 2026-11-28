@@ -26,6 +26,7 @@ export const INTERNAL_SITE_CONTENT_KEYS = [
   "wa_dispatch_template",
   "theme_preset",
   "theme_brand_hex",
+  "theme_dark_mode",
 ] as const;
 
 export type InternalSiteContentKey = (typeof INTERNAL_SITE_CONTENT_KEYS)[number];

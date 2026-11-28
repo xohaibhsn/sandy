@@ -13,13 +13,13 @@ export const accountStyles = `
   body { background:var(--bg); color:var(--ink); font-family:var(--font-body); overflow-x:hidden; }
   .acc-wrapper { position:relative; z-index:1; padding-top:100px; min-height:100vh; background:var(--bg); }
   .acc-header { max-width:800px; margin:0 auto; padding:40px 24px 20px; text-align:center; }
-  .acc-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
+  .acc-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand-ink); margin-bottom:12px; }
   .acc-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:var(--ink); margin-bottom:10px; }
   .acc-sub { color:var(--text-4); font-size:15px; line-height:1.7; }
   .acc-tabs { max-width:760px; margin:0 auto; padding:0 24px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
   .acc-tab { padding:9px 18px; border-radius:30px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; background:var(--bg); cursor:pointer; font-family:var(--font-body); }
-  .acc-tab:hover { border-color:var(--brand); color:var(--brand); }
-  .acc-tab.active { background:var(--brand); border-color:var(--brand); color:var(--bg); }
+  .acc-tab:hover { border-color:var(--brand-ink); color:var(--brand-ink); }
+  .acc-tab.active { background:var(--brand); border-color:var(--brand-ink); color:var(--bg); }
   .acc-content { max-width:700px; margin:32px auto 80px; padding:0 24px; }
   .acc-card { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:24px 28px; box-shadow:0 2px 12px rgba(var(--black-rgb), 0.08); margin-bottom:16px; }
   .acc-card h3 { font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:12px; color:var(--ink); }
@@ -27,18 +27,18 @@ export const accountStyles = `
   .acc-center { text-align:center; padding:48px 0; color:var(--muted); font-size:15px; }
   .acc-link-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
   .acc-link-card { display:block; background:var(--c-f9f7ff); border:1px solid var(--line); border-radius:12px; padding:20px; text-decoration:none; color:var(--ink); font-family:var(--font-display); font-weight:700; font-size:15px; transition:all 0.2s; }
-  .acc-link-card:hover { border-color:var(--brand); color:var(--brand); transform:translateY(-1px); }
+  .acc-link-card:hover { border-color:var(--brand-ink); color:var(--brand-ink); transform:translateY(-1px); }
   .acc-label { display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:6px; font-weight:600; }
   .acc-input { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 16px; color:var(--ink); font-family:var(--font-body); font-size:15px; outline:none; transition:all 0.2s; }
   .acc-input::placeholder { color:var(--muted-3); }
-  .acc-input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
+  .acc-input:focus { border-color:var(--brand-ink); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
   .acc-field { margin-bottom:14px; }
   .acc-row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .acc-btn { background:var(--brand); color:var(--bg); border:none; padding:13px 28px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; font-family:var(--font-body); }
   .acc-btn:hover { background:var(--brand-dark); transform:translateY(-1px); }
   .acc-btn:disabled { background:var(--c-a78bca); cursor:not-allowed; transform:none; }
   .acc-btn.small { padding:8px 16px; font-size:12px; }
-  .acc-btn.ghost { background:var(--bg); color:var(--brand); border:1px solid var(--brand); }
+  .acc-btn.ghost { background:var(--bg); color:var(--brand-ink); border:1px solid var(--brand); }
   .acc-btn.ghost:hover { background:var(--c-f9f7ff); }
   .acc-btn.danger { background:var(--danger); }
   .acc-btn.danger:hover { background:var(--c-b91c1c); }
@@ -49,19 +49,19 @@ export const accountStyles = `
   .acc-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
   .acc-badge { padding:6px 14px; border-radius:30px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; display:inline-block; }
   .acc-badge.pending { background:var(--c-fef3c7); border:1px solid rgba(var(--rgb-extra-4), 0.3); color:var(--c-92400e); }
-  .acc-badge.confirmed { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand); }
+  .acc-badge.confirmed { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand-ink); }
   .acc-badge.dispatched { background:var(--c-dbeafe); border:1px solid rgba(var(--rgb-extra-8), 0.3); color:var(--c-1e3a8a); }
   .acc-badge.delivered { background:var(--c-dcfce7); border:1px solid rgba(var(--rgb-extra-2), 0.3); color:var(--c-166534); }
   .acc-badge.cancelled { background:var(--c-fee2e2); border:1px solid rgba(var(--rgb-extra-3), 0.3); color:var(--danger); }
-  .acc-badge.default { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand); margin-left:8px; }
+  .acc-badge.default { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand-ink); margin-left:8px; }
   .acc-list-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
   .acc-order-id { font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--ink); text-decoration:none; }
-  .acc-order-id:hover { color:var(--brand); }
-  .acc-price { color:var(--brand); font-weight:700; font-family:var(--font-display); }
+  .acc-order-id:hover { color:var(--brand-ink); }
+  .acc-price { color:var(--brand-ink); font-weight:700; font-family:var(--font-display); }
   .acc-item-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line-2); font-size:14px; }
   .acc-item-row:last-child { border:none; }
   .acc-total-row { display:flex; justify-content:space-between; padding:14px 0 0; border-top:2px solid var(--line); margin-top:6px; font-family:var(--font-display); font-weight:700; font-size:16px; }
-  .acc-total-row span:last-child { color:var(--brand); font-size:20px; }
+  .acc-total-row span:last-child { color:var(--brand-ink); font-size:20px; }
   .acc-steps { display:flex; flex-direction:column; }
   .acc-step { display:flex; gap:16px; }
   .acc-step-left { display:flex; flex-direction:column; align-items:center; width:32px; flex-shrink:0; }
@@ -158,7 +158,7 @@ export default function AccountShell({
       <div className="acc-center">
         <p>{CUSTOMER_TEXTS.ACCOUNT_GENERIC_ERROR}</p>
         <p style={{ marginTop: 12 }}>
-          <Link href="/account/login" style={{ color: "var(--brand)" }}>
+          <Link href="/account/login" style={{ color: "var(--brand-ink)" }}>
             {CUSTOMER_TEXTS.NAV_LOGIN}
           </Link>
         </p>

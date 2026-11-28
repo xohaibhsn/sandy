@@ -80,7 +80,7 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
         .nav-logo{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:2px;}
         .nav-links{display:flex;gap:36px;list-style:none;}
         .nav-links a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;}
-        .nav-links a:hover{color:var(--brand);}
+        .nav-links a:hover{color:var(--brand-ink);}
         .nav-cta{background:var(--brand) !important;color:var(--bg) !important;padding:10px 24px !important;border-radius:30px !important;font-weight:600 !important;}
         .nav-cta:hover{background:var(--brand-dark) !important;}
         .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;z-index:101;}

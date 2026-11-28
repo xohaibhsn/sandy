@@ -208,7 +208,7 @@ const navStyles = `
   .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.2s; }
-  .nav-links a:hover { color:var(--brand); }
+  .nav-links a:hover { color:var(--brand-ink); }
   .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .nav-cta:hover { background:var(--brand-dark) !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
@@ -223,9 +223,9 @@ const navStyles = `
 
   .page-wrapper { padding-top:100px; min-height:100vh; background:var(--bg); }
   .page-header { max-width:1200px; margin:0 auto; padding:50px 60px 30px; }
-  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; font-weight:600; }
+  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand-ink); margin-bottom:12px; font-weight:600; }
   .page-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:var(--ink); }
-  .page-title span { color:var(--brand); -webkit-text-fill-color:var(--brand); }
+  .page-title span { color:var(--brand-ink); -webkit-text-fill-color:var(--brand-ink); }
 
   /* CART LAYOUT */
   .cart-layout { max-width:1200px; margin:0 auto; padding:0 60px 80px; display:grid; grid-template-columns:1fr 380px; gap:30px; }
@@ -239,15 +239,15 @@ const navStyles = `
 
   /* CART ITEM */
   .cart-item { display:grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:20px; transition:all 0.2s; box-shadow:0 1px 4px rgba(var(--black-rgb), 0.04); }
-  .cart-item:hover { border-color:var(--brand); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.1); }
+  .cart-item:hover { border-color:var(--brand-ink); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.1); }
   .cart-item-image { width:100px; height:100px; border-radius:10px; background:var(--brand-50); border:1px solid var(--c-ddd6fe); display:flex; align-items:center; justify-content:center; font-size:36px; flex-shrink:0; }
   .cart-item-details { flex:1; }
   .cart-item-name { font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
-  .cart-item-price { font-size:17px; font-weight:700; color:var(--brand); font-family:var(--font-display); }
+  .cart-item-price { font-size:17px; font-weight:700; color:var(--brand-ink); font-family:var(--font-display); }
   .cart-item-actions { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
   .qty-control { display:flex; align-items:center; gap:10px; }
   .qty-btn { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--surface-1); color:var(--ink); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-  .qty-btn:hover { background:var(--brand); color:var(--bg); border-color:var(--brand); }
+  .qty-btn:hover { background:var(--brand); color:var(--bg); border-color:var(--brand-ink); }
   .qty-num { font-size:16px; font-weight:700; color:var(--ink); min-width:20px; text-align:center; }
   .remove-btn { background:none; border:none; color:var(--line-3); font-size:13px; cursor:pointer; transition:color 0.2s; }
   .remove-btn:hover { color:var(--danger); }
@@ -262,7 +262,7 @@ const navStyles = `
   .summary-row span:last-child { color:var(--ink); font-weight:500; }
   .summary-divider { border:none; border-top:1px solid var(--line-2); margin:4px 0; }
   .summary-total span:first-child { color:var(--ink) !important; font-weight:700; font-family:var(--font-display); font-size:15px; }
-  .summary-total span:last-child { color:var(--brand) !important; font-weight:700; font-family:var(--font-display); font-size:22px; }
+  .summary-total span:last-child { color:var(--brand-ink) !important; font-weight:700; font-family:var(--font-display); font-size:22px; }
   .checkout-btn { margin:0 20px 20px; background:var(--ink); color:var(--bg); border:none; padding:15px; border-radius:2px; width:calc(100% - 40px); font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
   .checkout-btn:hover { background:var(--text-2); }
   .checkout-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
@@ -275,22 +275,22 @@ const navStyles = `
   .form-group { margin-bottom:16px; }
   .form-group label { display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; font-weight:600; }
   .form-group input, .form-group textarea, .form-group select { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:11px 14px; color:var(--ink); font-family:var(--font-body); font-size:14px; transition:all 0.2s; outline:none; }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--brand-ink); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
   .form-group input::placeholder, .form-group textarea::placeholder { color:var(--muted-4); }
   .form-group textarea { resize:vertical; min-height:80px; }
 
   /* PAYMENT */
   .payment-options { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
   .payment-option { display:flex; align-items:center; gap:14px; padding:14px 18px; border:1px solid var(--line); border-radius:10px; cursor:pointer; transition:all 0.2s; background:var(--bg); }
-  .payment-option:hover { border-color:var(--brand); background:var(--brand-50); }
-  .payment-option.selected { border-color:var(--brand); background:var(--brand-50); }
-  .payment-option input[type="radio"] { accent-color:var(--brand); width:16px; height:16px; }
+  .payment-option:hover { border-color:var(--brand-ink); background:var(--brand-50); }
+  .payment-option.selected { border-color:var(--brand-ink); background:var(--brand-50); }
+  .payment-option input[type="radio"] { accent-color:var(--brand-ink); width:16px; height:16px; }
   .payment-option-label { font-size:15px; font-weight:600; color:var(--ink); }
   .payment-option-sub { font-size:12px; color:var(--muted-2); margin-top:2px; }
 
   /* BANK DETAILS */
   .bank-details { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px; }
-  .bank-details h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; font-weight:700; }
+  .bank-details h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--brand-ink); margin-bottom:12px; font-weight:700; }
   .bank-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line-2); font-size:14px; }
   .bank-row:last-child { border:none; }
   .bank-row span:first-child { color:var(--c-777777); }
@@ -298,11 +298,11 @@ const navStyles = `
 
   /* UPLOAD */
   .upload-area { border:2px dashed var(--line-3); border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:all 0.2s; position:relative; background:var(--surface-3); }
-  .upload-area:hover { border-color:var(--brand); background:var(--brand-50); }
+  .upload-area:hover { border-color:var(--brand-ink); background:var(--brand-50); }
   .upload-area.has-file { border-color:var(--success); background:var(--c-f0fdf4); }
   .upload-icon { font-size:32px; margin-bottom:8px; display:block; }
   .upload-text { font-size:14px; color:var(--muted); }
-  .upload-text strong { color:var(--brand); }
+  .upload-text strong { color:var(--brand-ink); }
   .upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
 
   /* PLACE ORDER */
@@ -315,9 +315,9 @@ const navStyles = `
   .success-icon { font-size:80px; margin-bottom:24px; display:block; animation:popIn 0.5s ease; }
   @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
   .success-title { font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--ink); margin-bottom:14px; }
-  .success-title span { color:var(--brand); }
+  .success-title span { color:var(--brand-ink); }
   .success-sub { color:var(--text-4); font-size:15px; line-height:1.7; margin-bottom:10px; }
-  .order-id-box { font-family:var(--font-display); font-size:17px; color:var(--brand); background:var(--brand-50); border:1px solid var(--c-ddd6fe); border-radius:10px; padding:12px 20px; margin:20px 0; display:inline-block; }
+  .order-id-box { font-family:var(--font-display); font-size:17px; color:var(--brand-ink); background:var(--brand-50); border:1px solid var(--c-ddd6fe); border-radius:10px; padding:12px 20px; margin:20px 0; display:inline-block; }
   .status-box { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:22px; margin:24px 0; text-align:left; box-shadow:0 2px 8px rgba(var(--black-rgb), 0.05); }
   .status-step { display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--surface-1); }
   .status-step:last-child { border:none; }
@@ -1111,7 +1111,7 @@ export default function CartPage() {
               <div style={{padding:"0 20px 16px"}}>
                 <div style={{display:"flex",gap:8,marginBottom:6}}>
                   <input style={{flex:1,background:"rgba(var(--accent-glow-rgb), 0.08)",border:"1px solid rgba(var(--accent-glow-rgb), 0.25)",borderRadius:8,padding:"8px 12px",color:"white",fontSize:13,outline:"none"}} placeholder="Coupon code" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} onKeyDown={e=>e.key==="Enter"&&applyCoupon()} />
-                  <button style={{background:"rgba(var(--accent-glow-rgb), 0.2)",border:"1px solid rgba(var(--accent-glow-rgb), 0.4)",color:"var(--brand)",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
+                  <button style={{background:"rgba(var(--accent-glow-rgb), 0.2)",border:"1px solid rgba(var(--accent-glow-rgb), 0.4)",color:"var(--brand-ink)",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
                 </div>
                 {couponApplied && <div style={{fontSize:12,color:"var(--c-00c864)"}}>✅ {couponApplied.message} — Save {formatPrice(discountAmount)}</div>}
                 {couponError && <div style={{fontSize:12,color:"var(--c-ff6666)"}}>❌ {couponError}</div>}
@@ -1378,9 +1378,9 @@ export default function CartPage() {
                   </button>
                   <p style={{fontSize:12,color:"var(--muted)",marginTop:10,lineHeight:1.5,textAlign:"center"}}>
                     {cmsText(sc, "cart_policy_prefix", "By placing your order, you agree to our")}{" "}
-                    <a href="/terms" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand)"}}>{cmsText(sc, "terms_title", "Terms & Conditions")}</a>
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand-ink)"}}>{cmsText(sc, "terms_title", "Terms & Conditions")}</a>
                     {" "}and{" "}
-                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand)"}}>{cmsText(sc, "refund_title", "Refund Policy")}</a>.
+                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{color:"var(--brand-ink)"}}>{cmsText(sc, "refund_title", "Refund Policy")}</a>.
                   </p>
                   {orderError && (
                     <div style={{marginTop:"14px",background:"rgba(var(--rgb-extra-7), 0.1)",border:"1px solid rgba(var(--rgb-extra-7), 0.3)",borderRadius:"12px",padding:"14px 16px"}}>

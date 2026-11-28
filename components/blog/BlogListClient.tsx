@@ -20,7 +20,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
-  .nav-links a:hover { color:var(--brand); }
+  .nav-links a:hover { color:var(--brand-ink); }
   .nav-cta { background:var(--brand) !important; color:white !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:5px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); }
@@ -34,9 +34,9 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .page-wrapper { position:relative; z-index:1; padding-top:100px; min-height:100vh; }
 
   .page-header { max-width:900px; margin:0 auto; padding:50px 24px 40px; text-align:center; }
-  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
+  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand-ink); margin-bottom:12px; }
   .page-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:var(--ink); margin-bottom:14px; }
-  .page-title span { color:var(--brand); -webkit-text-fill-color:var(--brand); }
+  .page-title span { color:var(--brand-ink); -webkit-text-fill-color:var(--brand-ink); }
   .page-sub { color:var(--text-4); font-size:15px; line-height:1.7; }
 
   /* CATEGORIES */
@@ -45,7 +45,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .cat-btn { padding:8px 22px; border-radius:30px; font-size:13px; font-weight:500;
     cursor:pointer; transition:all 0.3s; border:1px solid var(--line);
     background:var(--surface-1); color:var(--ink); letter-spacing:0.5px; }
-  .cat-btn:hover { border-color:var(--brand); color:var(--brand); background:var(--bg); }
+  .cat-btn:hover { border-color:var(--brand-ink); color:var(--brand-ink); background:var(--bg); }
   .cat-btn.active { background:var(--brand); color:var(--bg) !important;
     border-color:transparent; box-shadow:0 2px 8px rgba(var(--brand-rgb), 0.3); }
 
@@ -81,7 +81,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
     border:1px solid var(--line); border-radius:16px; overflow:hidden;
     transition:all 0.3s; cursor:pointer; box-shadow:0 2px 8px rgba(var(--black-rgb), 0.06);
     text-decoration:none; color:inherit; display:block; }
-  .blog-card:hover { transform:translateY(-4px); border-color:var(--brand); box-shadow:0 8px 24px rgba(var(--black-rgb), 0.12); }
+  .blog-card:hover { transform:translateY(-4px); border-color:var(--brand-ink); box-shadow:0 8px 24px rgba(var(--black-rgb), 0.12); }
   .card-image { height:160px; display:flex; align-items:center; justify-content:center;
     font-size:52px; background:var(--surface-1);
     border-bottom:1px solid var(--line); overflow:hidden; position:relative; }
@@ -110,7 +110,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
   .footer-links { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
   .footer-links a { color:rgba(var(--white-rgb), 0.65); text-decoration:none; font-size:13px; transition:color 0.3s; }
-  .footer-links a:hover { color:var(--brand); }
+  .footer-links a:hover { color:var(--brand-ink); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.55); }
 
   .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px;

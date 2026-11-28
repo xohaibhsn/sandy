@@ -15,7 +15,7 @@ const styles = `
   .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
-  .nav-links a:hover { color:var(--brand); }
+  .nav-links a:hover { color:var(--brand-ink); }
   .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
@@ -28,15 +28,15 @@ const styles = `
   }
   .page-wrapper { position:relative; z-index:1; padding-top:100px; min-height:100vh; background:var(--bg); }
   .page-header { max-width:800px; margin:0 auto; padding:50px 24px 30px; text-align:center; }
-  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
+  .section-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--brand-ink); margin-bottom:12px; }
   .page-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.03em; color:var(--ink); margin-bottom:14px; }
-  .page-title span { color:var(--brand); }
+  .page-title span { color:var(--brand-ink); }
   .page-sub { color:var(--text-4); font-size:15px; line-height:1.7; }
   .search-section { max-width:600px; margin:0 auto; padding:30px 24px 0; }
   .search-box { display:flex; gap:12px; }
   .search-input { flex:1; background:var(--bg); border:1px solid var(--line); border-radius:50px; padding:16px 24px; color:var(--ink); font-family:var(--font-body); font-size:15px; outline:none; transition:all 0.2s; }
   .search-input::placeholder { color:var(--muted-3); }
-  .search-input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
+  .search-input:focus { border-color:var(--brand-ink); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
   .search-btn { background:var(--brand); color:var(--bg); border:none; padding:16px 32px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
   .search-btn:hover { background:var(--brand-dark); transform:translateY(-1px); }
   .error-msg { text-align:center; margin-top:20px; color:var(--danger); font-size:14px; }
@@ -48,7 +48,7 @@ const styles = `
   .order-id-value { font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--ink); }
   .order-status-badge { padding:8px 18px; border-radius:30px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
   .status-pending { background:var(--c-fef3c7); border:1px solid rgba(var(--rgb-extra-4), 0.3); color:var(--c-92400e); }
-  .status-confirmed { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand); }
+  .status-confirmed { background:var(--brand-100); border:1px solid rgba(var(--brand-rgb), 0.3); color:var(--brand-ink); }
   .status-dispatched { background:var(--c-dbeafe); border:1px solid rgba(var(--rgb-extra-8), 0.3); color:var(--c-1e3a8a); }
   .status-delivered { background:var(--c-dcfce7); border:1px solid rgba(var(--rgb-extra-2), 0.3); color:var(--c-166534); }
   .status-cancelled { background:var(--c-fee2e2); border:1px solid rgba(var(--rgb-extra-3), 0.3); color:var(--danger); }
@@ -58,10 +58,10 @@ const styles = `
   .order-item-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line-2); font-size:14px; }
   .order-item-row:last-child { border:none; }
   .order-item-name { color:var(--ink); font-weight:500; }
-  .order-item-price { color:var(--brand); font-weight:700; font-family:var(--font-display); }
+  .order-item-price { color:var(--brand-ink); font-weight:700; font-family:var(--font-display); }
   .order-total-row { display:flex; justify-content:space-between; padding:14px 0; border-top:2px solid var(--line); font-size:16px; }
   .order-total-row span:first-child { font-family:var(--font-display); font-weight:700; color:var(--ink); }
-  .order-total-row span:last-child { font-family:var(--font-display); font-weight:700; color:var(--brand); font-size:20px; }
+  .order-total-row span:last-child { font-family:var(--font-display); font-weight:700; color:var(--brand-ink); font-size:20px; }
   .progress-section { margin-top:24px; }
   .progress-section h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:20px; font-weight:600; }
   .steps { display:flex; flex-direction:column; gap:0; }
@@ -79,7 +79,7 @@ const styles = `
   .step-title { font-size:15px; font-weight:600; color:var(--ink); margin-bottom:4px; }
   .step-title.inactive { color:var(--muted-4); }
   .step-desc { font-size:13px; color:var(--muted); line-height:1.5; }
-  .step-time { font-size:11px; color:var(--brand); margin-top:4px; }
+  .step-time { font-size:11px; color:var(--brand-ink); margin-top:4px; }
   .customer-info { background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:20px; }
   .customer-info h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:14px; font-weight:600; }
   .info-row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line-2); font-size:13px; }
@@ -386,7 +386,7 @@ export default function OrderTrackingPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             data-tracking-link="1"
-                            style={{ color: "var(--brand)", fontWeight: 600 }}
+                            style={{ color: "var(--brand-ink)", fontWeight: 600 }}
                           >
                             Track shipment
                           </a>
@@ -411,7 +411,7 @@ export default function OrderTrackingPage() {
                       <div className="info-row">
                         <span>Map</span>
                         <span>
-                          <a href={result.pickupPoint.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand)", fontWeight: 600 }}>
+                          <a href={result.pickupPoint.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-ink)", fontWeight: 600 }}>
                             Open map
                           </a>
                         </span>

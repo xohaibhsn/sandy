@@ -32,7 +32,7 @@ const styles = `
 
   .order-id-box { background:var(--brand-50); border:1px solid var(--c-ddd6fe); border-radius:12px; padding:14px 20px; text-align:center; margin-bottom:24px; }
   .order-id-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--c-7c3aed); margin-bottom:4px; font-weight:700; }
-  .order-id-value { font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--brand); }
+  .order-id-value { font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--brand-ink); }
 
   .card { background:var(--bg); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:16px; box-shadow:0 2px 8px rgba(var(--black-rgb), 0.04); }
   .card-header { padding:12px 18px; background:var(--surface-3); border-bottom:1px solid var(--line-2); font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:700; color:var(--text-4); }
@@ -42,7 +42,7 @@ const styles = `
   .items-table th { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted-2); font-weight:700; padding:0 0 10px; text-align:left; }
   .items-table th:last-child { text-align:right; }
   .items-table td { padding:9px 0; border-top:1px solid var(--surface-1); font-size:14px; color:var(--ink); vertical-align:middle; }
-  .items-table td:last-child { text-align:right; font-weight:600; color:var(--brand); white-space:nowrap; }
+  .items-table td:last-child { text-align:right; font-weight:600; color:var(--brand-ink); white-space:nowrap; }
   .item-name { font-weight:600; }
   .item-qty { font-size:12px; color:var(--muted-3); margin-top:2px; }
 
@@ -53,7 +53,7 @@ const styles = `
   .breakdown-discount { color:var(--success) !important; }
   .breakdown-total { padding-top:12px !important; border-top:2px solid var(--line) !important; border-bottom:none !important; margin-top:4px; }
   .breakdown-total .breakdown-label { color:var(--ink); font-weight:700; font-size:15px; }
-  .breakdown-total .breakdown-value { color:var(--brand) !important; font-size:21px; font-family:var(--font-display); }
+  .breakdown-total .breakdown-value { color:var(--brand-ink) !important; font-size:21px; font-family:var(--font-display); }
 
   .wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--bg) !important; text-decoration:none; padding:15px 28px; border-radius:50px; font-size:14px; font-weight:700; letter-spacing:0.3px; box-shadow:0 4px 20px rgba(var(--wa-rgb), 0.4); transition:all 0.2s; margin-bottom:10px; text-align:center; line-height:1.4; }
   .wa-btn:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(var(--wa-rgb), 0.5); }

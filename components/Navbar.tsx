@@ -6,6 +6,7 @@ import SmartImage from "@/components/SmartImage";
 import { cmsText, useSiteContent } from "@/hooks/useSiteContent";
 import { SITE_NAME, SITE_NAME_CAPS } from "@/lib/site";
 import { CUSTOMER_TEXTS } from "@/lib/customerTexts";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export interface NavbarProps {
   logoUrl?: string;
@@ -241,6 +242,7 @@ export default function Navbar({
         </ul>
         <div className="nav-end">
           {children}
+          <ThemeToggle />
           <button
             className="hamburger"
             onClick={() => setMenuOpen(!menuOpen)}

@@ -138,7 +138,7 @@ export default function ProductsClient({
         .nav-logo { font-family:var(--font-logo); font-size:20px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:2px; }
         .nav-links { display:flex; gap:36px; list-style:none; }
         .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
-        .nav-links a:hover { color:var(--brand); }
+        .nav-links a:hover { color:var(--brand-ink); }
         .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
         .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:5px; z-index:101; }
         .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
@@ -234,7 +234,7 @@ export default function ProductsClient({
                   </div>
                 </a>
               ))}
-              <a href={`/products?q=${encodeURIComponent(searchQ)}`} style={{display:"block",padding:"10px 16px",fontSize:12,color:"var(--brand)",textDecoration:"none",textAlign:"center",background:"var(--brand-50)"}}>View all results for &quot;{searchQ}&quot; →</a>
+              <a href={`/products?q=${encodeURIComponent(searchQ)}`} style={{display:"block",padding:"10px 16px",fontSize:12,color:"var(--brand-ink)",textDecoration:"none",textAlign:"center",background:"var(--brand-50)"}}>View all results for &quot;{searchQ}&quot; →</a>
             </div>
           )}
           {searchOpen && searchQ.length >= 2 && searchResults.length === 0 && (
