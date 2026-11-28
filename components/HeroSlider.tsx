@@ -52,7 +52,7 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
         .hero-slider {
           position: relative;
           width: 100%;
-          background: var(--ink);
+          background: var(--inverse-bg);
         }
         .hero-slider-stage {
           position: relative;
@@ -103,12 +103,12 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
         .hero-slider .hero-slider-content h1,
         .hero-slider .hero-slider-content h1 span,
         .hero-slider .hero-slider-content h1 * {
-          color: var(--bg) !important;
-          -webkit-text-fill-color: var(--bg) !important;
+          color: var(--inverse-fg) !important;
+          -webkit-text-fill-color: var(--inverse-fg) !important;
         }
         .hero-slider .hero-slider-content h1 span {
-          color: var(--bg) !important;
-          -webkit-text-fill-color: var(--bg) !important;
+          color: var(--inverse-fg) !important;
+          -webkit-text-fill-color: var(--inverse-fg) !important;
         }
         .hero-slider .hero-slider-content p,
         .hero-slider .hero-slider-content p * {
@@ -138,7 +138,7 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
           transition: background 0.2s, transform 0.2s;
         }
         .hero-slider-dot.active {
-          background: var(--bg);
+          background: var(--inverse-fg);
         }
         .hero-slider-dot:hover {
           transform: scale(1.15);
@@ -174,7 +174,7 @@ export default function HeroSlider({ slides, children }: HeroSliderProps) {
             display: flex;
             justify-content: center;
             padding: 12px 0;
-            background: var(--ink);
+            background: var(--inverse-bg);
             gap: 12px;
           }
           .hero-slider-dot {

@@ -16,7 +16,7 @@ const styles = `
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.2s; }
   .nav-links a:hover { color:var(--brand-ink); }
-  .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+  .nav-cta { background:var(--brand) !important; color:var(--inverse-fg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .nav-cta:hover { background:var(--brand-dark) !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
@@ -79,7 +79,7 @@ const styles = `
   .form-group textarea { resize:vertical; min-height:120px; }
   .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .hp-field { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
-  .submit-btn { width:100%; background:var(--brand); color:var(--bg); border:none; padding:15px;
+  .submit-btn { width:100%; background:var(--brand); color:var(--inverse-fg); border:none; padding:15px;
     border-radius:9px; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; margin-top:6px; }
   .submit-btn:hover { background:var(--brand-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.35); }
   .submit-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
@@ -125,11 +125,11 @@ const styles = `
   .faq-answer { padding:14px 20px 18px; font-size:14px; color:var(--text-4); line-height:1.7;
     border-top:1px solid var(--line-2); }
 
-  footer { background:var(--ink); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
-  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--bg); }
+  footer { background:var(--inverse-bg); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--inverse-fg); }
   .footer-links { display:flex; gap:24px; list-style:none; flex-wrap:wrap; }
   .footer-links a { color:rgba(var(--white-rgb), 0.6); text-decoration:none; font-size:13px; transition:color 0.2s; }
-  .footer-links a:hover { color:var(--bg); }
+  .footer-links a:hover { color:var(--inverse-fg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
 
   .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px;

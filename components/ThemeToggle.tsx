@@ -4,7 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -58,9 +58,26 @@ function readDeviceScheme(): ColorSchemePreference {
   }
 }
 
-function effectiveScheme(fallback: ColorSchemePreference): ColorSchemePreference {
-  if (typeof document === "undefined") return fallback;
+/** Client snapshot: html data-theme wins, else device preference (F83). */
+function getClientScheme(): ColorSchemePreference {
   return readHtmlTheme() ?? readDeviceScheme();
+}
+
+function subscribeScheme(onStoreChange: () => void) {
+  const root = document.documentElement;
+  const obs = new MutationObserver(onStoreChange);
+  obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  let mq: MediaQueryList | null = null;
+  try {
+    mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", onStoreChange);
+  } catch {
+    mq = null;
+  }
+  return () => {
+    obs.disconnect();
+    if (mq) mq.removeEventListener("change", onStoreChange);
+  };
 }
 
 function SunIcon() {
@@ -92,21 +109,25 @@ function MoonIcon() {
 
 /**
  * Header sun/moon toggle — renders only when darkMode === "auto".
- * Cookie mode: updates data-theme + sandy_color_scheme (no reload).
- * Initial scheme comes from the server (layout cookie read) — no effect setState.
+ * Scheme from useSyncExternalStore (data-theme MutationObserver + prefers-color-scheme).
+ * Server snapshot = initialScheme ?? "light". No setState in an effect (F83).
  */
 export default function ThemeToggle() {
   const { darkMode, initialScheme } = useContext(DarkModeCtx);
-  const [scheme, setScheme] = useState<ColorSchemePreference>(initialScheme ?? "light");
+  const serverSnapshot = initialScheme ?? "light";
+  const scheme = useSyncExternalStore(
+    subscribeScheme,
+    getClientScheme,
+    () => serverSnapshot
+  );
 
   const toggle = useCallback(() => {
     if (darkMode !== "auto") return;
-    const cur = effectiveScheme(scheme);
+    const cur = getClientScheme();
     const next: ColorSchemePreference = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     writeCookie(next);
-    setScheme(next);
-  }, [darkMode, scheme]);
+  }, [darkMode]);
 
   if (darkMode !== "auto") return null;
 

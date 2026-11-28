@@ -16,7 +16,7 @@ export default function SiteFooter() {
     <>
       <style>{`
         .site-footer {
-          background: var(--ink);
+          background: var(--inverse-bg);
           padding: 50px 60px;
           display: flex;
           justify-content: space-between;
@@ -29,7 +29,7 @@ export default function SiteFooter() {
           font-family: var(--font-display), Georgia, serif;
           font-size: 17px;
           font-weight: 800;
-          color: var(--bg);
+          color: var(--inverse-fg);
           letter-spacing: 0.04em;
         }
         .site-footer-tag {
@@ -51,11 +51,11 @@ export default function SiteFooter() {
           text-decoration: none;
           font-size: 13px;
         }
-        .site-footer-links a:hover { color: var(--bg); }
+        .site-footer-links a:hover { color: var(--inverse-fg); }
         .site-footer-copy { font-size: 12px; color: rgba(var(--white-rgb), 0.4); }
         .site-footer-social { display: flex; gap: 14px; align-items: center; }
         .site-footer-social a { color: rgba(var(--white-rgb), 0.6); font-size: 13px; text-decoration: none; }
-        .site-footer-social a:hover { color: var(--bg); }
+        .site-footer-social a:hover { color: var(--inverse-fg); }
         @media (max-width: 768px) {
           .site-footer {
             padding: 36px 24px;

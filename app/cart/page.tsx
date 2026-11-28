@@ -263,7 +263,7 @@ const navStyles = `
   .summary-divider { border:none; border-top:1px solid var(--line-2); margin:4px 0; }
   .summary-total span:first-child { color:var(--ink) !important; font-weight:700; font-family:var(--font-display); font-size:15px; }
   .summary-total span:last-child { color:var(--brand-ink) !important; font-weight:700; font-family:var(--font-display); font-size:22px; }
-  .checkout-btn { margin:0 20px 20px; background:var(--ink); color:var(--bg); border:none; padding:15px; border-radius:2px; width:calc(100% - 40px); font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
+  .checkout-btn { margin:0 20px 20px; background:var(--inverse-bg); color:var(--inverse-fg); border:none; padding:15px; border-radius:2px; width:calc(100% - 40px); font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
   .checkout-btn:hover { background:var(--text-2); }
   .checkout-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
 
@@ -306,7 +306,7 @@ const navStyles = `
   .upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
 
   /* PLACE ORDER */
-  .place-order-btn { width:100%; background:var(--ink); color:var(--bg); border:none; padding:16px; border-radius:2px; font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; margin-top:10px; }
+  .place-order-btn { width:100%; background:var(--inverse-bg); color:var(--inverse-fg); border:none; padding:16px; border-radius:2px; font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; margin-top:10px; }
   .place-order-btn:hover { background:var(--brand-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(var(--brand-rgb), 0.35); }
   .place-order-btn:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
 
@@ -326,11 +326,11 @@ const navStyles = `
   .step-dot.inactive { background:var(--line); }
   .step-text strong { color:var(--ink); display:block; margin-bottom:2px; font-size:14px; }
   .step-text span { color:var(--muted-2); font-size:12px; }
-  .btn-primary { background:var(--ink); color:var(--bg); padding:14px 28px; border-radius:2px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; margin-top:10px; }
+  .btn-primary { background:var(--inverse-bg); color:var(--inverse-fg); padding:14px 28px; border-radius:2px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; margin-top:10px; }
   .btn-primary:hover { background:var(--text-2); }
 
   /* FOOTER */
-  footer { background:var(--ink); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  footer { background:var(--inverse-bg); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
   .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--bg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
 
@@ -1110,8 +1110,8 @@ export default function CartPage() {
               {/* Coupon input */}
               <div style={{padding:"0 20px 16px"}}>
                 <div style={{display:"flex",gap:8,marginBottom:6}}>
-                  <input style={{flex:1,background:"rgba(var(--accent-glow-rgb), 0.08)",border:"1px solid rgba(var(--accent-glow-rgb), 0.25)",borderRadius:8,padding:"8px 12px",color:"white",fontSize:13,outline:"none"}} placeholder="Coupon code" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} onKeyDown={e=>e.key==="Enter"&&applyCoupon()} />
-                  <button style={{background:"rgba(var(--accent-glow-rgb), 0.2)",border:"1px solid rgba(var(--accent-glow-rgb), 0.4)",color:"var(--brand-ink)",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
+                  <input className="cart-coupon-input" style={{flex:1,background:"rgba(var(--accent-glow-rgb), 0.08)",border:"1px solid rgba(var(--accent-glow-rgb), 0.25)",borderRadius:8,padding:"8px 12px",color:"white",fontSize:13,outline:"none"}} placeholder="Coupon code" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} onKeyDown={e=>e.key==="Enter"&&applyCoupon()} />
+                  <button className="cart-coupon-apply" style={{background:"rgba(var(--accent-glow-rgb), 0.2)",border:"1px solid rgba(var(--accent-glow-rgb), 0.4)",color:"var(--brand-ink)",padding:"8px 16px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,whiteSpace:"nowrap"}} onClick={applyCoupon} disabled={couponChecking}>{couponChecking?"...":"Apply"}</button>
                 </div>
                 {couponApplied && <div style={{fontSize:12,color:"var(--c-00c864)"}}>✅ {couponApplied.message} — Save {formatPrice(discountAmount)}</div>}
                 {couponError && <div style={{fontSize:12,color:"var(--c-ff6666)"}}>❌ {couponError}</div>}

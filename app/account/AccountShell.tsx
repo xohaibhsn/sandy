@@ -19,7 +19,7 @@ export const accountStyles = `
   .acc-tabs { max-width:760px; margin:0 auto; padding:0 24px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
   .acc-tab { padding:9px 18px; border-radius:30px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; background:var(--bg); cursor:pointer; font-family:var(--font-body); }
   .acc-tab:hover { border-color:var(--brand-ink); color:var(--brand-ink); }
-  .acc-tab.active { background:var(--brand); border-color:var(--brand-ink); color:var(--bg); }
+  .acc-tab.active { background:var(--brand); border-color:var(--brand-ink); color:var(--inverse-fg); }
   .acc-content { max-width:700px; margin:32px auto 80px; padding:0 24px; }
   .acc-card { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:24px 28px; box-shadow:0 2px 12px rgba(var(--black-rgb), 0.08); margin-bottom:16px; }
   .acc-card h3 { font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:12px; color:var(--ink); }
@@ -34,7 +34,7 @@ export const accountStyles = `
   .acc-input:focus { border-color:var(--brand-ink); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
   .acc-field { margin-bottom:14px; }
   .acc-row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .acc-btn { background:var(--brand); color:var(--bg); border:none; padding:13px 28px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; font-family:var(--font-body); }
+  .acc-btn { background:var(--brand); color:var(--inverse-fg); border:none; padding:13px 28px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; font-family:var(--font-body); }
   .acc-btn:hover { background:var(--brand-dark); transform:translateY(-1px); }
   .acc-btn:disabled { background:var(--c-a78bca); cursor:not-allowed; transform:none; }
   .acc-btn.small { padding:8px 16px; font-size:12px; }

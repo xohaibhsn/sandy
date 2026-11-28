@@ -24,7 +24,7 @@ export default function RelatedProducts({
         .related-img{position:relative;aspect-ratio:1;background:var(--surface-warm);overflow:hidden;margin-bottom:12px;}
         .related-img img{object-fit:cover;}
         .related-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--gray-400);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
-        .related-badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--ink);color:var(--bg);font-size:10px;font-weight:600;padding:4px 8px;letter-spacing:0.08em;}
+        .related-badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--inverse-bg);color:var(--inverse-fg);font-size:10px;font-weight:600;padding:4px 8px;letter-spacing:0.08em;}
         .related-name{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink);line-height:1.35;margin:0 0 6px;}
         .related-price{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ink);margin:0;}
         .related-oos{font-size:12px;color:var(--muted-warm);margin-top:4px;letter-spacing:0.04em;}

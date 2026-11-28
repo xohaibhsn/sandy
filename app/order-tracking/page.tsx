@@ -16,7 +16,7 @@ const styles = `
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
   .nav-links a:hover { color:var(--brand-ink); }
-  .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+  .nav-cta { background:var(--brand) !important; color:var(--inverse-fg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
   @media(max-width:768px){
@@ -37,7 +37,7 @@ const styles = `
   .search-input { flex:1; background:var(--bg); border:1px solid var(--line); border-radius:50px; padding:16px 24px; color:var(--ink); font-family:var(--font-body); font-size:15px; outline:none; transition:all 0.2s; }
   .search-input::placeholder { color:var(--muted-3); }
   .search-input:focus { border-color:var(--brand-ink); box-shadow:0 0 0 3px rgba(var(--brand-rgb), 0.1); }
-  .search-btn { background:var(--brand); color:var(--bg); border:none; padding:16px 32px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+  .search-btn { background:var(--brand); color:var(--inverse-fg); border:none; padding:16px 32px; border-radius:50px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
   .search-btn:hover { background:var(--brand-dark); transform:translateY(-1px); }
   .error-msg { text-align:center; margin-top:20px; color:var(--danger); font-size:14px; }
   .result-section { max-width:700px; margin:40px auto; padding:0 24px; }
@@ -87,16 +87,16 @@ const styles = `
   .info-row span:first-child { color:var(--muted); }
   .info-row span:last-child { color:var(--ink); font-weight:500; }
   .help-section { max-width:700px; margin:0 auto 80px; padding:0 24px; }
-  .help-card { background:var(--ink); border-radius:16px; padding:28px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .help-text h4 { font-family:var(--font-display); font-size:16px; margin-bottom:6px; color:var(--bg); }
+  .help-card { background:var(--inverse-bg); border-radius:16px; padding:28px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .help-text h4 { font-family:var(--font-display); font-size:16px; margin-bottom:6px; color:var(--inverse-fg); }
   .help-text p { font-size:13px; color:rgba(var(--white-rgb), 0.7); }
-  .wa-btn { background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--bg); padding:12px 28px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
+  .wa-btn { background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--inverse-fg); padding:12px 28px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
   .wa-btn:hover { transform:translateY(-1px); }
-  footer { background:var(--ink); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
+  footer { background:var(--inverse-bg); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--inverse-fg); }
   .footer-links { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
   .footer-links a { color:rgba(var(--white-rgb), 0.6); text-decoration:none; font-size:13px; transition:color 0.2s; }
-  .footer-links a:hover { color:var(--bg); }
+  .footer-links a:hover { color:var(--inverse-fg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
   .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }
   .whatsapp-btn:hover { transform:scale(1.1); }

@@ -55,17 +55,17 @@ const styles = `
   .breakdown-total .breakdown-label { color:var(--ink); font-weight:700; font-size:15px; }
   .breakdown-total .breakdown-value { color:var(--brand-ink) !important; font-size:21px; font-family:var(--font-display); }
 
-  .wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--bg) !important; text-decoration:none; padding:15px 28px; border-radius:50px; font-size:14px; font-weight:700; letter-spacing:0.3px; box-shadow:0 4px 20px rgba(var(--wa-rgb), 0.4); transition:all 0.2s; margin-bottom:10px; text-align:center; line-height:1.4; }
+  .wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--inverse-fg) !important; text-decoration:none; padding:15px 28px; border-radius:50px; font-size:14px; font-weight:700; letter-spacing:0.3px; box-shadow:0 4px 20px rgba(var(--wa-rgb), 0.4); transition:all 0.2s; margin-bottom:10px; text-align:center; line-height:1.4; }
   .wa-btn:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(var(--wa-rgb), 0.5); }
-  .telegram-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--c-229ed9); color:var(--bg) !important; text-decoration:none; padding:14px 28px; border-radius:50px; font-size:14px; font-weight:700; letter-spacing:0.3px; transition:all 0.2s; margin-bottom:10px; text-align:center; line-height:1.4; }
+  .telegram-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--c-229ed9); color:var(--inverse-fg) !important; text-decoration:none; padding:14px 28px; border-radius:50px; font-size:14px; font-weight:700; letter-spacing:0.3px; transition:all 0.2s; margin-bottom:10px; text-align:center; line-height:1.4; }
   .telegram-btn:hover { transform:translateY(-2px); }
   .wa-optional { font-size:11px; color:var(--muted-3); text-align:center; margin-bottom:24px; line-height:1.5; }
 
-  .track-btn { display:block; text-align:center; background:var(--ink); color:var(--bg) !important; text-decoration:none; padding:14px 28px; border-radius:9px; font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; transition:all 0.2s; }
+  .track-btn { display:block; text-align:center; background:var(--inverse-bg); color:var(--inverse-fg) !important; text-decoration:none; padding:14px 28px; border-radius:9px; font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; transition:all 0.2s; }
   .track-btn:hover { background:var(--brand); transform:translateY(-1px); }
 
-  footer { background:var(--ink); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
+  footer { background:var(--inverse-bg); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--inverse-fg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
   @media(max-width:768px){ footer{padding:32px 24px;flex-direction:column;text-align:center;} }
 `;

@@ -81,7 +81,7 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
         .nav-links{display:flex;gap:36px;list-style:none;}
         .nav-links a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;}
         .nav-links a:hover{color:var(--brand-ink);}
-        .nav-cta{background:var(--brand) !important;color:var(--bg) !important;padding:10px 24px !important;border-radius:30px !important;font-weight:600 !important;}
+        .nav-cta{background:var(--brand) !important;color:var(--inverse-fg) !important;padding:10px 24px !important;border-radius:30px !important;font-weight:600 !important;}
         .nav-cta:hover{background:var(--brand-dark) !important;}
         .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;z-index:101;}
         .hamburger span{display:block;width:25px;height:2px;background:var(--ink);border-radius:2px;}
@@ -115,8 +115,8 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
         .product-description blockquote,.product-full-description blockquote{border-left:3px solid var(--ink);padding:1rem 1.5rem;background:var(--surface-warm);margin:1.25rem 0;color:var(--text-3);font-style:italic;}
         .product-description img,.product-full-description img{max-width:100%;border-radius:0;margin:1.25rem 0;display:block;}
         .product-price{font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);-webkit-text-fill-color:var(--ink);margin:18px 0 22px;}
-        .badge-tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;padding:4px 10px;border-radius:0;letter-spacing:0.08em;margin-bottom:14px;}
-        .add-btn{width:100%;background:var(--ink);color:var(--bg);border:none;padding:18px;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+        .badge-tag{display:inline-block;background:var(--inverse-bg);color:var(--inverse-fg);font-size:11px;font-weight:600;padding:4px 10px;border-radius:0;letter-spacing:0.08em;margin-bottom:14px;}
+        .add-btn{width:100%;background:var(--inverse-bg);color:var(--inverse-fg);border:none;padding:18px;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
         .add-btn:hover{background:var(--text-2);}
         .add-btn.added{background:var(--success);}
         .add-btn:disabled{background:var(--gray-400);cursor:not-allowed;opacity:0.85;}
@@ -133,8 +133,8 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
         .feature-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
         .feature-list li{display:flex;align-items:center;gap:12px;color:var(--text-3);font-size:15px;}
         .feature-list li::before{content:"✅";flex-shrink:0;}
-        footer{background:var(--ink);padding:40px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-        .footer-logo{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--bg);}
+        footer{background:var(--inverse-bg);padding:40px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+        .footer-logo{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--inverse-fg);}
         .footer-copy{font-size:12px;color:rgba(var(--white-rgb), 0.4);}
         .whatsapp-btn{position:fixed;bottom:30px;right:30px;z-index:999;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--wa),var(--wa-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5);text-decoration:none;font-size:26px;transition:all 0.3s;}
         .whatsapp-btn:hover{transform:scale(1.1);}
@@ -204,7 +204,12 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
                       ? "var(--gray-400)"
                       : isInCart
                         ? (hovering ? "var(--danger)" : "var(--success)")
-                        : "var(--ink)",
+                        : "var(--inverse-bg)",
+                    color: !canPurchase && !isInCart
+                      ? undefined
+                      : isInCart
+                        ? undefined
+                        : "var(--inverse-fg)",
                     cursor: !canPurchase && !isInCart
                       ? "not-allowed"
                       : isInCart && !hovering

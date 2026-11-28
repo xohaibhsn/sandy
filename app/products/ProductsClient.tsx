@@ -139,7 +139,7 @@ export default function ProductsClient({
         .nav-links { display:flex; gap:36px; list-style:none; }
         .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
         .nav-links a:hover { color:var(--brand-ink); }
-        .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+        .nav-cta { background:var(--brand) !important; color:var(--inverse-fg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
         .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:5px; z-index:101; }
         .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
         .page-wrapper { position:relative; z-index:1; padding-top:100px; background:var(--bg); }
@@ -152,7 +152,7 @@ export default function ProductsClient({
         .filters { max-width:1300px; margin:0 auto; padding:0 48px 30px; display:flex; gap:8px; flex-wrap:wrap; }
         .filter-btn { padding:8px 16px; border-radius:2px; border:1px solid var(--line-warm); background:var(--bg); color:var(--ink); font-size:12px; letter-spacing:0.06em; cursor:pointer; transition:all 0.2s; }
         .filter-btn:hover { border-color:var(--ink); }
-        .filter-btn.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+        .filter-btn.active { background:var(--inverse-bg); color:var(--inverse-fg); border-color:var(--ink); }
         .products-grid { max-width:1300px; margin:0 auto; padding:0 48px 80px; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:28px; }
         .product-card { background:var(--bg); border:none; border-radius:0; overflow:hidden; transition:opacity 0.3s; position:relative; box-shadow:none; min-width:0; }
         @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
@@ -162,10 +162,10 @@ export default function ProductsClient({
         .image-placeholder { display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--line-3); }
         .image-placeholder svg { width:48px; height:48px; opacity:0.4; }
         .image-placeholder span { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted-4); }
-        .badge { position:absolute; top:12px; left:12px; z-index:2; background:var(--ink); color:var(--bg); font-size:10px; font-weight:600; padding:5px 10px; border-radius:0; letter-spacing:0.08em; }
-        .badge.gold { background:var(--ink); color:var(--bg); }
-        .badge.new { background:var(--ink); color:var(--bg); }
-        .badge.bundle { background:var(--ink); color:var(--bg); }
+        .badge { position:absolute; top:12px; left:12px; z-index:2; background:var(--inverse-bg); color:var(--inverse-fg); font-size:10px; font-weight:600; padding:5px 10px; border-radius:0; letter-spacing:0.08em; }
+        .badge.gold { background:var(--inverse-bg); color:var(--inverse-fg); }
+        .badge.new { background:var(--inverse-bg); color:var(--inverse-fg); }
+        .badge.bundle { background:var(--inverse-bg); color:var(--inverse-fg); }
         .product-info { padding:16px 4px 8px; }
         .product-name { font-family:var(--font-display); font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); margin-bottom:6px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-word; text-decoration:none; }
         .product-name:hover { color:var(--ink); }
@@ -176,17 +176,17 @@ export default function ProductsClient({
         .product-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
         .product-availability { font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted-warm); margin-bottom:10px; }
         .product-price { font-size:1.05rem; font-weight:600; letter-spacing:-0.02em; color:var(--ink); font-family:var(--font-display); white-space:nowrap; }
-        .add-btn { font-family:var(--font-body); background:var(--ink); color:var(--bg); border:none; padding:9px 16px; border-radius:2px; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+        .add-btn { font-family:var(--font-body); background:var(--inverse-bg); color:var(--inverse-fg); border:none; padding:9px 16px; border-radius:2px; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
         .add-btn:hover { background:var(--text-2); }
         .add-btn.added { background:var(--success); }
         .add-btn:disabled { background:var(--gray-400); cursor:not-allowed; opacity:0.85; }
         .add-btn:disabled:hover { background:var(--gray-400); }
         .loading { text-align:center; padding:60px; color:var(--muted); font-size:18px; }
-        footer { background:var(--ink); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
-        .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--bg); }
+        footer { background:var(--inverse-bg); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+        .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--inverse-fg); }
         .footer-links { display:flex; gap:24px; list-style:none; flex-wrap:wrap; }
         .footer-links a { color:rgba(var(--white-rgb), 0.6); text-decoration:none; font-size:13px; transition:color 0.2s; }
-        .footer-links a:hover { color:var(--bg); }
+        .footer-links a:hover { color:var(--inverse-fg); }
         .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
         .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }
         .whatsapp-btn:hover { transform:scale(1.1); }
@@ -266,7 +266,7 @@ export default function ProductsClient({
             <input type="number" style={{width:80,background:"var(--bg)",border:"1px solid var(--line-warm)",borderRadius:2,padding:"7px 10px",color:"var(--ink)",fontSize:13,outline:"none"}} placeholder={cmsText(sc, "products_min", "Min Rs.")} value={minPrice} onChange={e=>setMinPrice(e.target.value)} />
             <span style={{color:"var(--muted-warm)",fontSize:13}}>—</span>
             <input type="number" style={{width:80,background:"var(--bg)",border:"1px solid var(--line-warm)",borderRadius:2,padding:"7px 10px",color:"var(--ink)",fontSize:13,outline:"none"}} placeholder={cmsText(sc, "products_max", "Max Rs.")} value={maxPrice} onChange={e=>setMaxPrice(e.target.value)} />
-            <button style={{background:"var(--ink)",border:"none",color:"var(--bg)",padding:"7px 14px",borderRadius:2,cursor:"pointer",fontSize:12,fontWeight:600,letterSpacing:"0.06em"}} onClick={applyPrice}>{cmsText(sc, "products_apply", "Apply")}</button>
+            <button style={{background:"var(--inverse-bg)",border:"none",color:"var(--inverse-fg)",padding:"7px 14px",borderRadius:2,cursor:"pointer",fontSize:12,fontWeight:600,letterSpacing:"0.06em"}} onClick={applyPrice}>{cmsText(sc, "products_apply", "Apply")}</button>
             <select style={{background:"var(--bg)",border:"1px solid var(--line-warm)",borderRadius:2,padding:"7px 10px",color:"var(--ink)",fontSize:13,outline:"none",cursor:"pointer"}} value={sort} onChange={e=>applySort(e.target.value)}>
               <option value="featured">Featured</option>
               <option value="price_asc">Price: Low → High</option>
@@ -350,7 +350,12 @@ export default function ProductsClient({
                                 ? "var(--gray-400)"
                                 : inCart
                                   ? (hovering ? "var(--danger)" : "var(--success)")
-                                  : "var(--ink)",
+                                  : "var(--inverse-bg)",
+                              color: !canPurchase && !inCart
+                                ? undefined
+                                : inCart
+                                  ? undefined
+                                  : "var(--inverse-fg)",
                               cursor: !canPurchase && !inCart
                                 ? "not-allowed"
                                 : inCart && !hovering

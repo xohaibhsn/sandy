@@ -58,7 +58,7 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .nav-links{display:flex;gap:28px;list-style:none;}
         .nav-links a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
         .nav-links a:hover{color:var(--brand-ink);}
-        .nav-cta{background:var(--brand) !important;color:var(--bg) !important;padding:9px 22px !important;border-radius:30px !important;font-weight:600 !important;}
+        .nav-cta{background:var(--brand) !important;color:var(--inverse-fg) !important;padding:9px 22px !important;border-radius:30px !important;font-weight:600 !important;}
 
         .wrap{padding:110px 24px 80px;max-width:780px;margin:0 auto;}
 
@@ -70,7 +70,7 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:5px;margin-bottom:24px;transition:color 0.2s;}
         .back:hover{color:var(--brand-ink);}
 
-        .post-badge{display:inline-block;background:var(--brand);color:var(--bg);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+        .post-badge{display:inline-block;background:var(--brand);color:var(--inverse-fg);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
 
         .post-title{font-family:var(--font-display);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:16px;}
 
@@ -98,10 +98,10 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .post-content hr{border:none;border-top:2px solid var(--line);margin:2rem 0;}
         .post-content pre{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:14px;}
 
-        .cta-box{margin-top:48px;background:var(--ink);border-radius:16px;padding:36px;text-align:center;}
-        .cta-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--bg);margin-bottom:10px;}
+        .cta-box{margin-top:48px;background:var(--inverse-bg);border-radius:16px;padding:36px;text-align:center;}
+        .cta-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--inverse-fg);margin-bottom:10px;}
         .cta-sub{color:rgba(var(--white-rgb), 0.65);font-size:14px;margin-bottom:22px;}
-        .btn-primary{background:var(--brand);color:var(--bg);padding:13px 30px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;display:inline-block;transition:all 0.2s;}
+        .btn-primary{background:var(--brand);color:var(--inverse-fg);padding:13px 30px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;display:inline-block;transition:all 0.2s;}
         .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);}
 
         .faq-section{margin-top:44px;}
@@ -121,11 +121,11 @@ export default function BlogPostClient({ post }: { post: Post | null }) {
         .loading-state{text-align:center;padding:80px 24px;color:var(--muted-2);}
         .loading-state a{color:var(--brand-ink);}
 
-        footer{background:var(--ink);padding:50px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:80px;}
-        .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
+        footer{background:var(--inverse-bg);padding:50px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:80px;}
+        .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--inverse-fg); }
         .footer-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap;}
         .footer-links a{color:rgba(var(--white-rgb), 0.6);text-decoration:none;font-size:13px;transition:color 0.2s;}
-        .footer-links a:hover{color:var(--bg);}
+        .footer-links a:hover{color:var(--inverse-fg);}
         .footer-copy{font-size:12px;color:rgba(var(--white-rgb), 0.4);}
 
         @media(max-width:768px){

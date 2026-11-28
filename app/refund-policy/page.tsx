@@ -78,7 +78,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .btn-contact:hover { background:rgba(var(--accent-glow-rgb), 0.15); transform:translateY(-2px); }
 
   footer { position:relative; z-index:1; padding:40px 60px; border-top:1px solid rgba(var(--accent-glow-rgb), 0.15); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
+  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--inverse-fg); }
   .footer-links { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
   .footer-links a { color:rgba(var(--white-rgb), 0.6); text-decoration:none; font-size:13px; transition:color 0.3s; }
   .footer-links a:hover { color:var(--brand-ink); }

@@ -31,6 +31,9 @@ html {
   --muted-warm: #6B6560;
   --gray-400: #9CA3AF;
   --bg: #FFFFFF;
+  /* THEME-03b inverse panel aliases (light = ink/bg; darkDecls overrides) */
+  --inverse-bg: var(--ink);
+  --inverse-fg: var(--bg);
   --surface-1: #F5F5F5;
   --surface-2: #F9F9F9;
   --surface-3: #FAFAFA;
@@ -187,8 +190,8 @@ html body .nav-links a:hover {
 }
 html body .nav-cta,
 html body .nav-cta:not([class*="hover"]) {
-  background: var(--ink) !important;
-  color: var(--bg) !important;
+  background: var(--inverse-bg) !important;
+  color: var(--inverse-fg) !important;
   border-radius: 2px !important;
 }
 html body .nav-cta:hover {
@@ -224,13 +227,13 @@ html body .hero-slider h1,
 html body .hero-slider h1 *,
 html body .hero-slider .slider-hero-inner h1,
 html body .hero-slider .slider-hero-inner h1 * {
-  color: var(--bg) !important;
-  -webkit-text-fill-color: var(--bg) !important;
+  color: var(--inverse-fg) !important;
+  -webkit-text-fill-color: var(--inverse-fg) !important;
 }
 html body .hero-slider h1 span,
 html body .hero-slider .slider-hero-inner h1 span {
-  color: var(--bg) !important;
-  -webkit-text-fill-color: var(--bg) !important;
+  color: var(--inverse-fg) !important;
+  -webkit-text-fill-color: var(--inverse-fg) !important;
 }
 html body .hero-slider p,
 html body .hero-slider .slider-hero-inner p {
@@ -314,8 +317,8 @@ html body .page-heading span {
 html body .btn-primary,
 html body button.btn-primary,
 html body a.btn-primary {
-  background: var(--ink) !important;
-  color: var(--bg) !important;
+  background: var(--inverse-bg) !important;
+  color: var(--inverse-fg) !important;
   border: none !important;
   border-radius: 2px !important;
 }
@@ -331,7 +334,7 @@ html body .btn-secondary,
 html body button.btn-secondary,
 html body a.btn-secondary {
   background: var(--c-1a1a1a) !important;
-  color: var(--bg) !important;
+  color: var(--inverse-fg) !important;
   border: none !important;
   border-radius: 8px !important;
 }
@@ -412,20 +415,20 @@ html body select option {
 
 /* ── Footer ──────────────────────────── */
 html body footer {
-  background: var(--ink) !important;
+  background: var(--inverse-bg) !important;
   border-top: 1px solid rgba(var(--white-rgb), 0.1) !important;
 }
 html body .footer-logo {
   background: none !important;
   -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: var(--bg) !important;
-  color: var(--bg) !important;
+  -webkit-text-fill-color: var(--inverse-fg) !important;
+  color: var(--inverse-fg) !important;
 }
 html body .footer-links a {
   color: rgba(var(--white-rgb), 0.7) !important;
 }
 html body .footer-links a:hover {
-  color: var(--bg) !important;
+  color: var(--inverse-fg) !important;
 }
 html body .footer-copy {
   color: rgba(var(--white-rgb), 0.5) !important;
@@ -500,7 +503,7 @@ html body .card-title { color: var(--ink) !important; }
 html body .card-excerpt { color: var(--text-4) !important; }
 html body .card-meta { color: var(--muted) !important; }
 /* Featured card has DARK bg — force WHITE text */
-html body .featured-title { color: var(--bg) !important; }
+html body .featured-title { color: var(--inverse-fg) !important; }
 html body .featured-excerpt { color: var(--c-dddddd) !important; }
 html body .post-meta { color: var(--c-bbbbbb) !important; }
 
@@ -515,7 +518,7 @@ html body .post-content li { color: var(--c-222222) !important; }
 html body .post-content blockquote { color: var(--text-3) !important; border-left-color: var(--brand-ink) !important; background: var(--c-f9f7ff) !important; }
 html body .post-content a { color: var(--brand-ink) !important; }
 html body .post-content strong { color: var(--ink) !important; }
-html body .post-badge { color: var(--bg) !important; }
+html body .post-badge { color: var(--inverse-fg) !important; }
 
 /* ── Breadcrumb ─────────────────────────── */
 html body .breadcrumb, html body .breadcrumb span { color: var(--muted) !important; }
@@ -549,10 +552,10 @@ html body .form-success { background: var(--surface-1) !important; }
 html body .story-section, html body .mission-section { color: var(--text-2) !important; }
 html body .timeline-year, html body .stat-value { color: var(--ink) !important; }
 html body .team-card, html body .value-card { background: var(--bg) !important; color: var(--text-2) !important; }
-html body .cta-box { background: var(--ink) !important; }
-html body .cta-box .cta-title, html body .cta-title { color: var(--bg) !important; }
+html body .cta-box { background: var(--inverse-bg) !important; }
+html body .cta-box .cta-title, html body .cta-title { color: var(--inverse-fg) !important; }
 html body .cta-box .cta-sub, html body .cta-sub { color: rgba(var(--white-rgb), 0.75) !important; }
-html body .cta-box a.btn-primary { color: var(--bg) !important; }
+html body .cta-box a.btn-primary { color: var(--inverse-fg) !important; }
 
 /* ── Order tracking ─────────────────────── */
 html body .order-card { background: var(--bg) !important; border-color: var(--line) !important; }
@@ -630,9 +633,9 @@ html body .status-rejected  { background: var(--c-fee2e2) !important; border-col
 
 /* ── Force white text on purple/dark backgrounds */
 html body [class*="purple-bg"],
-html body .cta-section { color: var(--bg) !important; }
-html body .cta-section * { color: var(--bg) !important; }
-html body .cta-section a.btn-secondary { color: var(--bg) !important; border-color: rgba(var(--white-rgb), 0.5) !important; }
+html body .cta-section { color: var(--inverse-fg) !important; }
+html body .cta-section * { color: var(--inverse-fg) !important; }
+html body .cta-section a.btn-secondary { color: var(--inverse-fg) !important; border-color: rgba(var(--white-rgb), 0.5) !important; }
 
 /* ── TOC (Table of Contents) sidebar ────── */
 html body .toc { background: var(--bg) !important; border: 1px solid var(--line) !important; }
@@ -659,7 +662,7 @@ html body .founder-quote { color: var(--text-3) !important; border-left-color: v
 html body .page-header .page-sub { color: var(--text-4) !important; }
 html body .search-box .search-input { background: var(--bg) !important; border-color: var(--line) !important; color: var(--ink) !important; }
 html body .search-input::placeholder { color: var(--muted-3) !important; }
-html body .search-btn { background: var(--ink) !important; color: var(--bg) !important; border-radius: 2px !important; }
+html body .search-btn { background: var(--inverse-bg) !important; color: var(--inverse-fg) !important; border-radius: 2px !important; }
 html body .error-msg { color: var(--danger) !important; }
 html body .order-item-name { color: var(--ink) !important; }
 html body .order-item-price { color: var(--ink) !important; }

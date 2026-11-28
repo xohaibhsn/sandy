@@ -24,6 +24,8 @@ const {
   parseColorSchemeCookie,
   isThemeContentKey,
   themeCss,
+  deriveColorScheme,
+  DARK_NEUTRALS,
 } = await import("../lib/theme.ts");
 
 const { SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS } = await import("../lib/adminPermissions.ts");
@@ -174,5 +176,58 @@ describe("layout emits sandy-dark / data-dark only when auto", () => {
     assert.ok(tog.includes("Switch to dark mode"));
     assert.ok(tog.includes("Switch to light mode"));
     assert.ok(tog.includes("aria-pressed"));
+  });
+});
+
+describe("THEME-03b inverse tokens + toggle derivation", () => {
+  it("light :root defaults reference --ink/--bg", () => {
+    const css = fs.readFileSync(path.join(root, "app/globals.css"), "utf8");
+    assert.ok(css.includes("--inverse-bg: var(--ink);"));
+    assert.ok(css.includes("--inverse-fg: var(--bg);"));
+  });
+
+  it("darkCss emits inverse-bg surface and inverse-fg ink", () => {
+    const tokens = buildDarkTokens(THEME_PRESETS.purple);
+    const css = darkCss(tokens, "cookie");
+    assert.ok(css.includes(`--inverse-bg:${DARK_NEUTRALS.surface}`));
+    assert.ok(css.includes(`--inverse-fg:${DARK_NEUTRALS.ink}`));
+    assert.equal(DARK_NEUTRALS.surface, "#15151C");
+    assert.equal(DARK_NEUTRALS.ink, "#F4F4F5");
+  });
+
+  it("inverse-fg/inverse-bg contrast ≥ 4.5 for presets + customs", () => {
+    const customs = ["#0E7490", "#7C2D12"];
+    const cases = [
+      buildDarkTokens(THEME_PRESETS.purple),
+      buildDarkTokens(THEME_PRESETS.green),
+      buildDarkTokens(THEME_PRESETS.navy),
+      ...customs.map((hex) => {
+        const built = buildBrandTokens("custom", hex);
+        assert.ok(built.tokens);
+        return buildDarkTokens(built.tokens);
+      }),
+    ];
+    for (const t of cases) {
+      const r = contrastRatio(t.ink, t.surface);
+      assert.ok(r >= 4.5, `inverse pair ${r}`);
+    }
+  });
+
+  it("deriveColorScheme: device dark + no cookie → dark; cookie wins", () => {
+    assert.equal(deriveColorScheme({ deviceDark: true, cookie: null }), "dark");
+    assert.equal(deriveColorScheme({ deviceDark: true, cookie: undefined }), "dark");
+    assert.equal(deriveColorScheme({ deviceDark: true, cookie: "light" }), "light");
+    assert.equal(deriveColorScheme({ deviceDark: false, cookie: "dark" }), "dark");
+    assert.equal(deriveColorScheme({ deviceDark: true, dataTheme: "light" }), "light");
+    assert.equal(deriveColorScheme({ deviceDark: false, dataTheme: "dark" }), "dark");
+  });
+
+  it("ThemeToggle uses useSyncExternalStore (no effect setState)", () => {
+    const tog = fs.readFileSync(path.join(root, "components/ThemeToggle.tsx"), "utf8");
+    assert.ok(tog.includes("useSyncExternalStore"));
+    assert.ok(tog.includes("MutationObserver"));
+    assert.ok(tog.includes("prefers-color-scheme"));
+    assert.equal(tog.includes("useState"), false);
+    assert.equal(/useEffect\s*\(/.test(tog), false);
   });
 });

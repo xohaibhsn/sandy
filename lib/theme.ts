@@ -348,8 +348,23 @@ export function buildDarkTokens(brandTokens: BrandTokens | null | undefined): Da
   const bg = DARK_NEUTRALS.bg;
   const surface = DARK_NEUTRALS.surface;
   const brandInk = brandInkForDark(brand.brand, bg);
-  const brand50 = mix(brand.brand, bg, 85);
-  const brand100 = mix(brand.brand, bg, 75);
+  // Tint surfaces: keep dark enough that brand-ink/ink contrast ≥ 4.5 (DM-B2).
+  let brand50 = mix(brand.brand, bg, 85);
+  let brand100 = mix(brand.brand, bg, 75);
+  for (let pct = 85; pct <= 100; pct += 5) {
+    const c = mix(brand.brand, bg, pct);
+    if (contrastRatio(brandInk, c) >= MIN_CONTRAST && contrastRatio(DARK_NEUTRALS.ink, c) >= MIN_CONTRAST) {
+      brand50 = c;
+      break;
+    }
+  }
+  for (let pct = 75; pct <= 100; pct += 5) {
+    const c = mix(brand.brand, bg, pct);
+    if (contrastRatio(brandInk, c) >= MIN_CONTRAST && contrastRatio(DARK_NEUTRALS.ink, c) >= MIN_CONTRAST) {
+      brand100 = c;
+      break;
+    }
+  }
   return {
     bg,
     surface,
@@ -410,6 +425,8 @@ function darkDecls(t: DarkTokens): string {
     `--color-purple-dark:${t.brandDark};` +
     `--color-bg:${t.bg};` +
     `--color-white:${t.bg};` +
+    `--inverse-bg:${t.surface};` +
+    `--inverse-fg:${t.ink};` +
     `--success:${t.success};` +
     `--danger:${t.danger};` +
     `--wa:${t.wa};` +
@@ -451,9 +468,44 @@ function darkCompanionRules(prefix: string, t: DarkTokens): string {
     `${p} .site-nav{background:${t.surface} !important;border-bottom-color:${t.line} !important;}`;
   // Brand-fill controls that set color:var(--bg) need real white once --bg is dark.
   const brandFillText =
-    `${p} .newsletter-btn` +
+    `${p} .newsletter-btn,${p} .cat-btn.active,${p} .add-btn.added` +
     `{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;}`;
-  return panels + footerText + nav + brandFillText;
+  // Badges on chroma fills: solid dark-enough brand/success + white text (≥4.5).
+  const badges =
+    `${p} .post-badge,${p} .post-badge.guide,${p} .post-badge.news,${p} .post-badge.tips` +
+    `{background:${t.brand} !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;}` +
+    `${p} .post-badge.guide{background:#166534 !important;}` +
+    `${p} .post-badge.news{background:#9A3412 !important;}` +
+    `${p} .post-badge.tips{background:#1D4ED8 !important;}`;
+  // Hero photo overlay: keep light text readable over slides (DM-B4).
+  const heroOverlay =
+    `${p} .hero-slider-overlay` +
+    `{background:linear-gradient(to right,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.55) 42%,rgba(0,0,0,0.35) 100%) !important;}` +
+    `${p} .slider-hero-inner h1,${p} .slider-hero-inner p,${p} .slider-btn-secondary` +
+    `{text-shadow:0 2px 12px rgba(0,0,0,0.85) !important;}`;
+  // Cart Apply + brand-tint controls (token colours only).
+  const tintControls =
+    `${p} .cart-coupon-apply` +
+    `{background:${t.brand} !important;border-color:${t.brandDark} !important;` +
+    `color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;}` +
+    `${p} .cart-coupon-input` +
+    `{color:${t.ink} !important;background:${t.surface} !important;border-color:${t.line} !important;}` +
+    `${p} .order-summary,${p} .summary-body,${p} .summary-header` +
+    `{background:${t.surface} !important;}` +
+    `${p} .summary-row span,${p} .summary-row span:last-child` +
+    `{color:${t.ink} !important;}` +
+    `${p} .summary-row span:first-child{color:${t.muted} !important;}` +
+    `${p} .contact-card-featured,${p} .contact-card-featured .contact-card-title,` +
+    `${p} .contact-card-featured .contact-card-value` +
+    `{color:${t.ink} !important;}` +
+    `${p} a.blog-card .card-title,${p} a.blog-card .card-excerpt,${p} a.blog-card` +
+    `{color:${t.ink} !important;}`;
+  // Mobile hero: denser scrim under copy (DM-B4 @390).
+  const heroMobile =
+    `@media (max-width:640px){${p} .hero-slider-overlay` +
+    `{background:rgba(0,0,0,0.72) !important;}` +
+    `${p} .hero-slider-content{background:rgba(0,0,0,0.35) !important;border-radius:8px;}}`;
+  return panels + footerText + nav + brandFillText + badges + heroOverlay + tintControls + heroMobile;
 }
 
 function logoBacking(): string {
@@ -510,5 +562,23 @@ export function darkContrastPairs(tokens: DarkTokens): Array<[string, string, st
     ["white/brand", WHITE, tokens.brand],
     ["ink/brand-50", tokens.ink, tokens.brand50],
     ["ink/brand-100", tokens.ink, tokens.brand100],
+    ["brand-ink/brand-50", tokens.brandInk, tokens.brand50],
+    ["brand-ink/brand-100", tokens.brandInk, tokens.brand100],
+    // THEME-03b inverse panel pair (darkDecls: inverse-fg on inverse-bg)
+    ["inverse-fg/inverse-bg", tokens.ink, tokens.surface],
   ];
+}
+
+/**
+ * Pure scheme derivation for ThemeToggle tests (cookie + device).
+ * data-theme (when set) wins; else cookie; else device preference.
+ */
+export function deriveColorScheme(input: {
+  dataTheme?: ColorSchemePreference | null;
+  cookie?: ColorSchemePreference | null;
+  deviceDark: boolean;
+}): ColorSchemePreference {
+  if (input.dataTheme === "light" || input.dataTheme === "dark") return input.dataTheme;
+  if (input.cookie === "light" || input.cookie === "dark") return input.cookie;
+  return input.deviceDark ? "dark" : "light";
 }

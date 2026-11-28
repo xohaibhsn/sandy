@@ -133,7 +133,7 @@ export default function Navbar({
         }
         .site-nav .nav-links a:hover { color: var(--ink); opacity: 0.7; }
         .site-nav .nav-cta {
-          background: var(--ink) !important; color: var(--bg) !important;
+          background: var(--inverse-bg) !important; color: var(--inverse-fg) !important;
           padding: 9px 18px !important; border-radius: 2px !important; font-weight: 600 !important;
           font-family: var(--font-body), 'Inter', system-ui, sans-serif !important;
           letter-spacing: 0.08em !important; font-size: 11px !important; text-transform: uppercase !important;

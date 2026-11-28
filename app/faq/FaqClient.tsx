@@ -13,7 +13,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
   .nav-links a:hover { color:var(--brand-ink); }
-  .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+  .nav-cta { background:var(--brand) !important; color:var(--inverse-fg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:5px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
   @media(max-width:768px){
@@ -31,7 +31,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .faq-categories { max-width:900px; margin:0 auto; padding:0 24px 40px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
   .cat-btn { padding:8px 22px; border-radius:30px; font-size:13px; font-weight:500; cursor:pointer; transition:all 0.2s; border:1px solid var(--line); background:var(--surface-1); color:var(--ink); }
   .cat-btn:hover { border-color:var(--brand-ink); color:var(--brand-ink); }
-  .cat-btn.active { background:var(--brand); color:var(--bg) !important; border-color:transparent; }
+  .cat-btn.active { background:var(--brand); color:var(--inverse-fg) !important; border-color:transparent; }
   .faq-section { max-width:800px; margin:0 auto; padding:0 24px; }
   .faq-group { margin-bottom:40px; }
   .faq-group-title { font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--ink); margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid var(--line); }
@@ -48,19 +48,19 @@ body { background:var(--bg); color:var(--ink); font-family:var(--font-body); ove
   .faq-item.open .faq-answer { max-height:400px; padding:0 22px 18px; }
   .faq-answer-text { font-size:14px; color:var(--text-3); line-height:1.8; padding-top:12px; border-top:1px solid var(--line); }
   .help-section { max-width:800px; margin:50px auto 80px; padding:0 24px; }
-  .help-box { background:var(--ink); border-radius:16px; padding:50px 40px; text-align:center; }
-  .help-title { font-family:var(--font-display); font-size:clamp(20px,3vw,28px); font-weight:700; color:var(--bg); margin-bottom:12px; }
+  .help-box { background:var(--inverse-bg); border-radius:16px; padding:50px 40px; text-align:center; }
+  .help-title { font-family:var(--font-display); font-size:clamp(20px,3vw,28px); font-weight:700; color:var(--inverse-fg); margin-bottom:12px; }
   .help-sub { color:rgba(var(--white-rgb), 0.7); font-size:15px; margin-bottom:30px; }
   .help-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
-  .btn-whatsapp { background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--bg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
-  .btn-telegram { background:var(--c-229ed9); color:var(--bg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
-  .btn-contact { background:transparent; color:var(--bg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; border:2px solid rgba(var(--white-rgb), 0.4); transition:all 0.2s; }
-  .btn-contact:hover { border-color:var(--bg); }
-  footer { background:var(--ink); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--bg); }
+  .btn-whatsapp { background:linear-gradient(135deg,var(--wa),var(--wa-dark)); color:var(--inverse-fg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
+  .btn-telegram { background:var(--c-229ed9); color:var(--inverse-fg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.2s; }
+  .btn-contact { background:transparent; color:var(--inverse-fg); padding:14px 32px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; border:2px solid rgba(var(--white-rgb), 0.4); transition:all 0.2s; }
+  .btn-contact:hover { border-color:var(--inverse-fg); }
+  footer { background:var(--inverse-bg); padding:40px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-logo { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--inverse-fg); }
   .footer-links { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
   .footer-links a { color:rgba(var(--white-rgb), 0.6); text-decoration:none; font-size:13px; transition:color 0.2s; }
-  .footer-links a:hover { color:var(--bg); }
+  .footer-links a:hover { color:var(--inverse-fg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
   .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }
   .loading-state { text-align:center; padding:60px 24px; color:var(--muted); }
