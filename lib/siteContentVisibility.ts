@@ -13,6 +13,7 @@ export const INTERNAL_SITE_CONTENT_KEYS = [
   "cod_protection_enabled",
   "cod_risk_threshold",
   "cod_risky_mode",
+  "digital_cod_enabled",
   "customer_email_confirmed_enabled",
   "customer_email_received_enabled",
   "invoice_business_address",

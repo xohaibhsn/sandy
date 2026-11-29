@@ -51,6 +51,14 @@ import {
 import { loadShippingAreas } from '../../lib/shippingAreas';
 import { loadActivePickupPoint, parseDeliveryOpsInput } from '../../lib/deliveryOpsInput';
 import { nextOrderId } from '../../lib/orderId';
+import {
+  cartTypeSummary,
+  codAllowedForTypes,
+  hasOrderItemProductTypeColumn,
+  hasProductTypeColumn,
+  normalizeProductType,
+  type ProductType,
+} from '../../lib/productTypes';
 
 const ALLOWED_PAYMENT_METHODS = new Set(['cod', 'jazzcash', 'easypaisa', 'bank']);
 
@@ -284,7 +292,11 @@ type ProductRow = RowDataPacket & {
   /** Present only when shipping_enabled = 1 (selected conditionally). */
   stock?: unknown;
   requires_shipping?: unknown;
+  /** Present only when migration 0013 is applied (probe-gated SELECT). */
+  product_type?: unknown;
 };
+
+type AuthoritativeLine = TaxedPricedLineItem & { product_type: ProductType };
 
 type CouponRow = RowDataPacket & {
   code: string;
@@ -494,6 +506,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Committed checkout UI requires these contact/address fields (postal code + notes optional).
     // readStringField already trims, so empty / whitespace-only values are rejected here.
     // Shipping flags are read here (cached) because a pickup order does not need an address.
+    // Street is NOT required yet: an all-digital cart (PRODUCT-TYPES-01) may omit it; we only
+    // know that after products load. City is still required for non-pickup (incl. all-digital).
     const shippingSettings = await loadShippingSettings();
     const shippingOn = shippingSettings.shipping_enabled;
     // Delivery ops (BATCH-17). Every flag needs shipping_enabled; with all of them off the parser
@@ -504,12 +518,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const ops = parseDeliveryOpsInput(body, { areasOn, pickupOn });
     if (!ops) return res.status(400).json({ error: 'Invalid request' });
     const isPickup = pickupOn && ops.fulfilment === 'pickup';
-    if (
-      !customer_name.value ||
-      !customer_email.value ||
-      !customer_phone.value ||
-      (!isPickup && (!delivery_address.value || !city.value || !postcode.value))
-    ) {
+    if (!customer_name.value || !customer_email.value || !customer_phone.value) {
+      return res.status(400).json({ error: 'Invalid request' });
+    }
+    if (!isPickup && !city.value) {
       return res.status(400).json({ error: 'Invalid request' });
     }
 
@@ -568,13 +580,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       shippingProvince = provinceRaw.value;
     }
 
-    // D66: PK mobile + email (+ address/city/province for delivery) before any order write.
+    // D66 contact check runs after products load when street may be omitted for all-digital carts.
+    // Placeholder address for the early path so empty street does not 400 before we know cart types.
+    const streetForEarlyContact =
+      isPickup || !delivery_address.value ? '—' : delivery_address.value;
     {
       const contactCheck = validateCheckoutContact({
         name: customer_name.value,
         phone: customer_phone.value,
         email: customer_email.value,
-        address: isPickup ? '—' : delivery_address.value,
+        address: streetForEarlyContact,
         city: isPickup ? '—' : city.value,
         province: !shippingOn || isPickup ? 'Punjab' : shippingProvince,
       });
@@ -696,7 +711,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     let order_id = '';
     let createdNewOrder = false;
 
-    let authoritativeItems: TaxedPricedLineItem[] = [];
+    let authoritativeItems: AuthoritativeLine[] = [];
     let subtotal = 0;
     let taxLabel = '';
     let taxLines: Array<{
@@ -771,12 +786,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       const ids = normalizedItems.items.map((item) => item.id);
       const placeholders = ids.map(() => '?').join(',');
+      const productTypeOn = await hasProductTypeColumn(connection);
       let productRows: ProductRow[];
       try {
         [productRows] = await connection.query<ProductRow[]>(
           `SELECT id, name, price, active, track_inventory, stock_quantity, tax_class_id${
             shippingOn ? ', stock, requires_shipping' : ''
-          }
+          }${productTypeOn ? ', product_type' : ''}
            FROM products
            WHERE id IN (${placeholders})
            ORDER BY id ASC
@@ -850,7 +866,33 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           price,
           quantity: reqItem.qty,
           tax_class_id: parseTaxClassId(product.tax_class_id),
+          product_type: normalizeProductType(productTypeOn ? product.product_type : undefined),
         });
+      }
+
+      const typeSummary = cartTypeSummary(authoritativeItems);
+      const allDigital = typeSummary.allDigital;
+      // Street + postcode required for physical/service delivery; all-digital uses "—" for street.
+      if (!isPickup && !allDigital) {
+        if (!delivery_address.value || !postcode.value) {
+          throw new OrderHttpError(400, 'Invalid request');
+        }
+      }
+      const storedAddress = isPickup || allDigital ? '—' : delivery_address.value;
+
+      // Re-check contact with the final street (all-digital / pickup → "—").
+      {
+        const contactCheck = validateCheckoutContact({
+          name: customer_name.value,
+          phone: customer_phone.value,
+          email: customer_email.value,
+          address: storedAddress,
+          city: isPickup ? '—' : city.value,
+          province: !shippingOn || isPickup ? 'Punjab' : shippingProvince,
+        });
+        if (!contactCheck.ok) {
+          throw new OrderHttpError(400, checkoutErrorMessage(contactCheck.code));
+        }
       }
 
       const subtotalResult = calculateSubtotal(authoritativeItems);
@@ -1025,6 +1067,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       let advanceReference: string | null = null;
       let advanceReceiptPath: string | null = null;
 
+      // PRODUCT-TYPES-01: COD blocked when any line is digital unless digital_cod_enabled=1.
+      if (
+        payment_method === 'cod' &&
+        !codAllowedForTypes(typeSummary, protectionSettings.digital_cod_enabled)
+      ) {
+        throw new OrderHttpError(
+          409,
+          CUSTOMER_TEXTS.COD_NOT_AVAILABLE,
+          'COD_NOT_AVAILABLE'
+        );
+      }
+
       if (protectionOn) {
         const eval_ = await evaluateCheckoutProtection(connection, {
           phone: customer_phone.value,
@@ -1125,7 +1179,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 customer_name.value,
                 customer_email.value,
                 customer_phone.value,
-                delivery_address.value,
+                storedAddress,
                 city.value,
                 postcode.value,
                 notes.value,
@@ -1163,7 +1217,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 customer_name.value,
                 customer_email.value,
                 customer_phone.value,
-                delivery_address.value,
+                storedAddress,
                 city.value,
                 postcode.value,
                 notes.value,
@@ -1214,11 +1268,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         }
       }
 
+      const orderItemTypeOn = await hasOrderItemProductTypeColumn(connection);
       for (const item of authoritativeItems) {
-        await connection.query(
-          'INSERT INTO order_items (order_id,product_id,product_name,price,quantity) VALUES (?,?,?,?,?)',
-          [order_id, item.product_id, item.product_name, item.price, item.quantity]
-        );
+        if (orderItemTypeOn) {
+          await connection.query(
+            'INSERT INTO order_items (order_id,product_id,product_name,price,quantity,product_type) VALUES (?,?,?,?,?,?)',
+            [order_id, item.product_id, item.product_name, item.price, item.quantity, item.product_type]
+          );
+        } else {
+          await connection.query(
+            'INSERT INTO order_items (order_id,product_id,product_name,price,quantity) VALUES (?,?,?,?,?)',
+            [order_id, item.product_id, item.product_name, item.price, item.quantity]
+          );
+        }
       }
 
       // Immutable per-order tax snapshot (rates/rules/label as applied). Same transaction as the order:

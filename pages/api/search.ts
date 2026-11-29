@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import type { RowDataPacket } from 'mysql2/promise';
 import { RL_SEARCH, getClientIp } from '../../lib/rateLimit';
 import pool from '../../lib/db';
+import { hasProductTypeColumn } from '../../lib/productTypes';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
@@ -14,8 +15,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     const term = `%${q}%`;
+    const typeOn = await hasProductTypeColumn(pool);
     const [rows] = await pool.query<RowDataPacket[]>(
-      `SELECT id, name, price, image, category, badge,
+      `SELECT id, name, price, image, category, badge${typeOn ? ', product_type' : ''},
         COALESCE(NULLIF(slug, ''), LOWER(REPLACE(REPLACE(name, ' ', '-'), '/', ''))) as slug
        FROM products
        WHERE (active = 1 OR active IS NULL)

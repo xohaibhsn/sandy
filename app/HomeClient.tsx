@@ -11,6 +11,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SmartImage from "@/components/SmartImage";
 import { cmsText, loadSiteContent, useSiteContent } from "@/hooks/useSiteContent";
 import { formatPrice } from "@/lib/site";
+import { CMS_PRODUCT_TYPE_DEFAULTS, normalizeProductType } from "@/lib/productTypes";
 
 const cardDescXss = {
   whiteList: {
@@ -45,6 +46,7 @@ interface Product {
   price: number;
   badge: string | null;
   image: string | null;
+  product_type?: string | null;
 }
 
 interface SectionItem {
@@ -233,7 +235,13 @@ export default function HomeClient({
   }, []);
 
   const handleAddToCart = (p: Product) => {
-    addToCart({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
+    addToCart({
+      id: p.id,
+      name: p.name,
+      price: Number(p.price),
+      qty: 1,
+      product_type: normalizeProductType(p.product_type),
+    });
     setAdded(p.id);
     setTimeout(() => setAdded(null), 1500);
   };
@@ -693,6 +701,14 @@ export default function HomeClient({
                       {p.badge}
                     </span>
                   )}
+                  {(() => {
+                    const t = normalizeProductType(p.product_type);
+                    if (t === "physical") return null;
+                    const label = t === "digital"
+                      ? CMS_PRODUCT_TYPE_DEFAULTS.product_type_digital_label
+                      : CMS_PRODUCT_TYPE_DEFAULTS.product_type_service_label;
+                    return <span className="badge" data-product-type={t} style={{ top: p.badge ? 40 : 12 }}>{label}</span>;
+                  })()}
                   {p.image ? (
                     <SmartImage
                       src={p.image}

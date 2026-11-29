@@ -14,6 +14,7 @@ export const ORDER_PROTECTION_KEYS = [
   "cod_advance_delivery_charge",
   "cod_risk_threshold",
   "advance_methods",
+  "digital_cod_enabled",
 ] as const;
 
 export type OrderProtectionKey = (typeof ORDER_PROTECTION_KEYS)[number];
@@ -30,6 +31,8 @@ export type OrderProtectionSettings = {
   cod_advance_delivery_charge: number;
   cod_risk_threshold: number;
   advance_methods: AdvanceMethod[];
+  /** PRODUCT-TYPES-01: when false, COD is blocked if the cart has any digital line. */
+  digital_cod_enabled: boolean;
 };
 
 export const ORDER_PROTECTION_DEFAULTS: OrderProtectionSettings = {
@@ -41,6 +44,7 @@ export const ORDER_PROTECTION_DEFAULTS: OrderProtectionSettings = {
   cod_advance_delivery_charge: 0,
   cod_risk_threshold: 50,
   advance_methods: ["jazzcash", "easypaisa", "bank"],
+  digital_cod_enabled: false,
 };
 
 const ALL_ADVANCE: readonly AdvanceMethod[] = ["jazzcash", "easypaisa", "bank"];
@@ -107,6 +111,7 @@ export function parseOrderProtectionMap(
     ),
     cod_risk_threshold: parseNonNegInt(map.cod_risk_threshold, d.cod_risk_threshold, 100),
     advance_methods: parseAdvanceMethods(map.advance_methods, d.advance_methods),
+    digital_cod_enabled: parseBool01(map.digital_cod_enabled, d.digital_cod_enabled),
   };
 }
 
@@ -122,9 +127,9 @@ export function validateOrderProtectionSetting(
   switch (key) {
     case "cod_protection_enabled":
     case "cod_otp_enabled":
+    case "digital_cod_enabled":
       if (s !== "0" && s !== "1") return { ok: false, error: "Invalid flag (use 0 or 1)" };
-      return { ok: true, value: s };
-    case "cod_new_customer_cap":
+      return { ok: true, value: s };    case "cod_new_customer_cap":
     case "cod_advance_delivery_charge": {
       if (!/^\d+$/.test(s)) return { ok: false, error: "Invalid amount" };
       const n = Number(s);

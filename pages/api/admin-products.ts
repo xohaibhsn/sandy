@@ -7,6 +7,13 @@ import { sanitizeRichHtml } from '../../lib/richHtmlSanitizer';
 import { assertSafeImageUrl, UrlValidationError } from '../../lib/urlValidation';
 import { TAX_CONFIG_UNAVAILABLE_MESSAGE, toTaxUnavailable } from '../../lib/taxStore';
 import { hasRequiresShippingColumn } from '../../lib/shippingSchema';
+import {
+  defaultsForType,
+  hasProductTypeColumn,
+  isValidProductType,
+  normalizeProductType,
+  type ProductType,
+} from '../../lib/productTypes';
 import type { AdminSession } from '../../lib/adminAuth';
 import { auditFieldDiff, recordAudit } from '../../lib/auditLog';
 
@@ -80,6 +87,32 @@ async function writeRequiresShipping(productId: number, value: 0 | 1): Promise<b
   if (!(await hasRequiresShippingColumn(pool))) return false;
   try {
     await pool.query('UPDATE products SET requires_shipping = ? WHERE id = ?', [value, productId]);
+    return true;
+  } catch (err) {
+    const e = err as { errno?: number; code?: string };
+    if (e?.errno === 1054 || e?.code === 'ER_BAD_FIELD_ERROR') return false;
+    throw err;
+  }
+}
+
+/**
+ * Optional products.product_type (PRODUCT-TYPES-01 / migration 0013).
+ *  - undefined/null/'' => not sent: leave as-is (column default physical on create)
+ *  - physical|digital|service => write when the column exists
+ */
+function readProductTypeInput(
+  raw: unknown
+): { ok: true; provided: false } | { ok: true; provided: true; value: ProductType } | { ok: false; error: string } {
+  if (raw === undefined || raw === null || raw === '') return { ok: true, provided: false };
+  if (!isValidProductType(raw)) return { ok: false, error: 'Product type must be physical, digital, or service' };
+  return { ok: true, provided: true, value: raw };
+}
+
+/** Separate UPDATE so products keep saving before migration 0013 is applied. */
+async function writeProductType(productId: number, value: ProductType): Promise<boolean> {
+  if (!(await hasProductTypeColumn(pool))) return false;
+  try {
+    await pool.query('UPDATE products SET product_type = ? WHERE id = ?', [value, productId]);
     return true;
   } catch (err) {
     const e = err as { errno?: number; code?: string };
@@ -247,7 +280,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (req.method === 'POST') {
       const { name, description, price, category, badge, image, slug, track_inventory, stock_quantity,
         short_description, full_description, seo_title, meta_description, focus_keyword, features, og_image,
-        tax_class_id, requires_shipping } = req.body;
+        tax_class_id, requires_shipping, product_type } = req.body;
 
       const finalSlug = toSlug(slug || name);
       if (!name || !finalSlug) {
@@ -259,13 +292,32 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.status(taxInput.status).json({ error: taxInput.error });
       }
 
+      const typeInput = readProductTypeInput(product_type);
+      if (!typeInput.ok) {
+        return res.status(400).json({ error: typeInput.error });
+      }
+      const resolvedType = typeInput.provided ? typeInput.value : normalizeProductType(undefined);
+      const typeDefaults = defaultsForType(resolvedType);
+
       const shipInput = readRequiresShippingInput(requires_shipping);
       if (!shipInput.ok) {
         return res.status(400).json({ error: shipInput.error });
       }
+      // Digital / service always force requires_shipping = 0 (even if the form sent 1).
+      const effectiveShip: 0 | 1 =
+        resolvedType === 'digital' || resolvedType === 'service'
+          ? 0
+          : shipInput.provided
+            ? shipInput.value
+            : typeDefaults.requires_shipping;
 
+      // New digital/service default track_inventory=0 when type is set; physical keeps form/default 1.
+      const trackDefault =
+        typeInput.provided && (resolvedType === 'digital' || resolvedType === 'service')
+          ? typeDefaults.track_inventory
+          : 1;
       const trackResult = normalizeTrackInventory(
-        track_inventory === undefined || track_inventory === null ? 1 : track_inventory
+        track_inventory === undefined || track_inventory === null ? trackDefault : track_inventory
       );
       if (!trackResult.ok) {
         return res.status(400).json({ error: trackResult.error });
@@ -334,7 +386,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             stock_quantity: stockQuantity,
             description: safeDescription,
             tax_class_id: taxInput.provided ? taxInput.value : undefined,
-            requires_shipping: shipInput.provided ? shipInput.value : undefined,
+            requires_shipping: effectiveShip,
+            product_type: typeInput.provided ? typeInput.value : undefined,
           },
           req,
         });
@@ -349,8 +402,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             });
           }
         }
-        // Default is 1 (ships); only write when the form sent a value (and the column exists).
-        if (shipInput.provided && shipInput.value === 0) {
+        if (typeInput.provided) {
+          await writeProductType(Number(result.insertId), typeInput.value);
+        }
+        // Default is 1 (ships); write 0 for digital/service or when the form sent 0.
+        if (effectiveShip === 0) {
           await writeRequiresShipping(Number(result.insertId), 0);
         }
         return res.status(200).json({ success: true, id: result.insertId, slug: finalSlug });
@@ -365,7 +421,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (req.method === 'PUT') {
       const { id, name, description, price, category, badge, image, active, slug, track_inventory, stock_quantity,
         short_description, full_description, seo_title, meta_description, focus_keyword, features, og_image,
-        tax_class_id, requires_shipping } = req.body;
+        tax_class_id, requires_shipping, product_type } = req.body;
 
       const finalSlug = toSlug(slug || name);
       if (!id || !name || !finalSlug) {
@@ -377,10 +433,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.status(taxInput.status).json({ error: taxInput.error });
       }
 
+      const typeInput = readProductTypeInput(product_type);
+      if (!typeInput.ok) {
+        return res.status(400).json({ error: typeInput.error });
+      }
+
       const shipInput = readRequiresShippingInput(requires_shipping);
       if (!shipInput.ok) {
         return res.status(400).json({ error: shipInput.error });
       }
+      // Digital / service always force requires_shipping = 0 when type is being set.
+      const forceNoShip =
+        typeInput.provided && (typeInput.value === 'digital' || typeInput.value === 'service');
 
       const numericPrice = parsePrice(price);
       const [existingRows] = await pool.query<ProductInventoryRow[]>(
@@ -515,7 +579,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             ),
             requested: {
               tax_class_id: taxInput.provided ? taxInput.value : undefined,
-              requires_shipping: shipInput.provided ? shipInput.value : undefined,
+              requires_shipping: forceNoShip ? 0 : shipInput.provided ? shipInput.value : undefined,
+              product_type: typeInput.provided ? typeInput.value : undefined,
             },
           },
           req,
@@ -530,7 +595,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             });
           }
         }
-        if (shipInput.provided) {
+        if (typeInput.provided) {
+          await writeProductType(Number(id), typeInput.value);
+        }
+        if (forceNoShip) {
+          await writeRequiresShipping(Number(id), 0);
+        } else if (shipInput.provided) {
           await writeRequiresShipping(Number(id), shipInput.value);
         }
         return res.status(200).json({ success: true, slug: finalSlug });

@@ -12,6 +12,7 @@ import SiteFooter from "@/components/SiteFooter";
 import WishlistButton from "@/components/WishlistButton";
 import { cmsFill, cmsText, useSiteContent } from "@/hooks/useSiteContent";
 import { getPublicAvailability } from "@/lib/inventoryAvailability";
+import { CMS_PRODUCT_TYPE_DEFAULTS, normalizeProductType } from "@/lib/productTypes";
 
 const xssOptions = {
   whiteList: {
@@ -35,6 +36,7 @@ interface Product {
   price: number; badge: string | null; image: string | null; category: string; stock: string;
   track_inventory?: number | string | null;
   stock_quantity?: number | string | null;
+  product_type?: string | null;
   short_description: string | null; full_description: string | null;
   features: string | null; seo_title: string | null; og_image: string | null;
 }
@@ -62,10 +64,30 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
 
   const handleAdd = () => {
     if (!product || isInCart || !canPurchase) return;
-    addToCart({ id: product.id, name: product.name, price: Number(product.price), qty: 1 });
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      qty: 1,
+      product_type: normalizeProductType(product.product_type),
+    });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
+
+  const productType = product ? normalizeProductType(product.product_type) : "physical";
+  const typeNote =
+    productType === "digital"
+      ? cmsText(sc, "pdp_digital_note", CMS_PRODUCT_TYPE_DEFAULTS.pdp_digital_note)
+      : productType === "service"
+        ? cmsText(sc, "pdp_service_note", CMS_PRODUCT_TYPE_DEFAULTS.pdp_service_note)
+        : null;
+  const typeLabel =
+    productType === "digital"
+      ? cmsText(sc, "product_type_digital_label", CMS_PRODUCT_TYPE_DEFAULTS.product_type_digital_label)
+      : productType === "service"
+        ? cmsText(sc, "product_type_service_label", CMS_PRODUCT_TYPE_DEFAULTS.product_type_service_label)
+        : null;
 
   const featureList = product?.features
     ? product.features.split('\n').map(f => f.trim()).filter(Boolean)
@@ -177,6 +199,7 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
                   <div className="product-category">{product.category}</div>
                 )}
                 {product.badge && <div className="badge-tag">{product.badge}</div>}
+                {typeLabel ? <div className="badge-tag" data-product-type={productType}>{typeLabel}</div> : null}
                 <h1 className="product-name">{product.name}</h1>
                 {product.short_description && (
                   <div
@@ -196,6 +219,9 @@ export default function ProductDetail({ slug, initialProduct, categorySlug = nul
                 <div className="activation-note">
                   {cmsFill(cmsText(sc, "pdp_help", "We deliver across Pakistan. Need help? WhatsApp {phone}."), { phone: contact.phone })}
                 </div>
+                {typeNote ? (
+                  <div className="activation-note" data-product-type-note={productType}>{typeNote}</div>
+                ) : null}
                 <button
                   className="add-btn"
                   disabled={!canPurchase && !isInCart}

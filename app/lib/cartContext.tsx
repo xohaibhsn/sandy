@@ -7,6 +7,8 @@ interface CartItem {
   price: number;
   qty: number;
   image?: string;
+  /** PRODUCT-TYPES-01; absent → treated as physical. */
+  product_type?: string;
 }
 
 interface CartContextType {

@@ -33,6 +33,7 @@ import { loadShippingSettings } from "../../lib/shippingSettings";
 import { hasDeliveryOpsOrderColumns, hasShippingOrderColumns } from "../../lib/shippingSchema";
 import { TRACKING_NUMBER_RE, buildTrackingUrl } from "../../lib/shipping";
 import { assertStatusTransition, isPickupOrder } from "../../lib/shippingStatus";
+import { hasOrderItemProductTypeColumn } from "../../lib/productTypes";
 
 const ALLOWED_STATUSES = ORDER_STATUSES;
 
@@ -345,12 +346,19 @@ async function handleDetail(res: NextApiResponse, orderId: string) {
     return res.status(404).json({ error: "Not found" });
   }
 
+  const typeOn = await hasOrderItemProductTypeColumn(pool);
   const [itemRows] = await pool.query<RowDataPacket[]>(
-    `SELECT id, product_id, product_name, price, quantity,
-            (price * quantity) AS line_total
-     FROM order_items
-     WHERE order_id = ?
-     ORDER BY id ASC`,
+    typeOn
+      ? `SELECT id, product_id, product_name, price, quantity, product_type,
+                (price * quantity) AS line_total
+         FROM order_items
+         WHERE order_id = ?
+         ORDER BY id ASC`
+      : `SELECT id, product_id, product_name, price, quantity,
+                (price * quantity) AS line_total
+         FROM order_items
+         WHERE order_id = ?
+         ORDER BY id ASC`,
     [orderId]
   );
   const items = Array.isArray(itemRows) ? itemRows : [];

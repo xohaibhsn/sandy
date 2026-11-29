@@ -1,5 +1,6 @@
 import pool from "@/lib/db";
 import { getPublicAvailability } from "@/lib/inventoryAvailability";
+import { hasProductTypeColumn, normalizeProductType } from "@/lib/productTypes";
 
 export type RelatedProductRow = {
   id: number;
@@ -12,6 +13,7 @@ export type RelatedProductRow = {
   track_inventory?: number | string | null;
   stock_quantity?: number | string | null;
   created_at?: string | Date | null;
+  product_type?: string | null;
 };
 
 export type RelatedProductCard = {
@@ -22,6 +24,7 @@ export type RelatedProductCard = {
   image: string | null;
   badge: string | null;
   outOfStock: boolean;
+  product_type?: string;
 };
 
 export type RelatedSelectOpts = {
@@ -60,6 +63,7 @@ function toCard(p: RelatedProductRow): RelatedProductCard | null {
     image: p.image ? String(p.image) : null,
     badge: p.badge ? String(p.badge) : null,
     outOfStock: availability.label === "Out of stock",
+    product_type: normalizeProductType(p.product_type),
   };
 }
 
@@ -143,9 +147,10 @@ export async function getRelatedProducts(
   try {
     const id = Number(current.id);
     if (!Number.isFinite(id) || id <= 0) return [];
+    const typeOn = await hasProductTypeColumn(pool);
     const [rows] = await pool.query(
       `SELECT id, name, slug, price, image, category, badge,
-              track_inventory, stock_quantity, created_at
+              track_inventory, stock_quantity, created_at${typeOn ? ", product_type" : ""}
        FROM products
        WHERE (active = 1 OR active IS NULL) AND id <> ?
        ORDER BY id DESC

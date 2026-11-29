@@ -89,6 +89,7 @@ type DetailItem = {
   price?: number | string;
   quantity?: number | string;
   line_total?: number | string;
+  product_type?: string | null;
 };
 
 type DetailTax = {
@@ -609,14 +610,34 @@ export default function OrderDetailDrawer({
                       </td>
                     </tr>
                   ) : (
-                    items.map((it, i) => (
+                    items.map((it, i) => {
+                      const t = String(it.product_type || "physical").toLowerCase();
+                      const typeBadge =
+                        t === "digital" || t === "service" ? (
+                          <span
+                            data-product-type-badge={t}
+                            style={{
+                              marginLeft: 8,
+                              fontSize: 10,
+                              letterSpacing: "0.06em",
+                              textTransform: "uppercase",
+                              color: "#666",
+                              border: "1px solid #ddd",
+                              padding: "1px 6px",
+                            }}
+                          >
+                            {t}
+                          </span>
+                        ) : null;
+                      return (
                       <tr key={it.id ?? i}>
-                        <td>{text(it.product_name)}</td>
+                        <td>{text(it.product_name)}{typeBadge}</td>
                         <td>{money(it.price)}</td>
                         <td>{text(it.quantity)}</td>
                         <td>{money(it.line_total ?? Number(it.price || 0) * Number(it.quantity || 0))}</td>
                       </tr>
-                    ))
+                      );
+                    })
                   )}
                 </tbody>
               </table>

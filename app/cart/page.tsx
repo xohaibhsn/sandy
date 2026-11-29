@@ -23,6 +23,10 @@ import {
   validateCheckoutContact,
   type CheckoutContactField,
 } from "@/lib/checkoutValidation";
+import {
+  CMS_PRODUCT_TYPE_DEFAULTS,
+  cartTypeSummary,
+} from "@/lib/productTypes";
 
 type PaymentMethod = "cod" | "jazzcash" | "easypaisa" | "bank";
 
@@ -33,6 +37,7 @@ type Eligibility = {
   allowedMethods: PaymentMethod[];
   otpRequired: boolean;
   advanceDeliveryCharge: number;
+  addressRequired: boolean;
 };
 
 function parseEligibility(data: Record<string, unknown>): Eligibility | null {
@@ -44,6 +49,7 @@ function parseEligibility(data: Record<string, unknown>): Eligibility | null {
     allowedMethods: allowed,
     otpRequired: data.otpRequired === true,
     advanceDeliveryCharge: Number.isFinite(charge) && charge > 0 ? charge : 0,
+    addressRequired: data.addressRequired !== false,
   };
 }
 
@@ -538,6 +544,9 @@ export default function CartPage() {
 
   const pickupPoints = locations?.points ?? [];
   const isPickupSel = pickupFlagOn && fulfilment === "pickup";
+  const cartTypes = cartTypeSummary(cart);
+  const streetRequired =
+    elig != null ? elig.addressRequired : !isPickupSel && !cartTypes.allDigital;
   const cityAreas =
     areasFlagOn && locations && !isPickupSel
       ? locations.areas.filter((a) => normaliseText(a.city) === normaliseText(form.city))
@@ -801,7 +810,7 @@ export default function CartPage() {
       name: form.name,
       phone: form.phone,
       email: form.email,
-      address: isPickupSel ? "—" : form.address,
+      address: streetRequired ? form.address : "—",
       city: isPickupSel ? "—" : form.city,
       province: !shippingFlagOn || isPickupSel ? "Punjab" : form.province,
     });
@@ -1055,6 +1064,11 @@ export default function CartPage() {
 
         {step === "cart" && (
           <div className="cart-layout">
+            {cartTypes.anyDigital ? (
+              <p data-cart-digital-note="1" style={{ fontSize: 13, color: "var(--muted-warm)", marginBottom: 14, lineHeight: 1.5 }}>
+                {cmsText(sc, "cart_digital_note", CMS_PRODUCT_TYPE_DEFAULTS.cart_digital_note)}
+              </p>
+            ) : null}
             <div className="cart-items">
               {cart.length === 0 ? (
                 <div className="cart-empty">
@@ -1151,7 +1165,7 @@ export default function CartPage() {
                     {label:"WhatsApp / Phone", key:"phone", type:"tel", placeholder:"03XX XXXXXXX"},
                     {label:"House / Street Address", key:"address", type:"text", placeholder:"House 12, Street 5"},
                     {label:"Area / Locality", key:"area", type:"text", placeholder:"DHA Phase 5"},
-                  ].filter(f => !(isPickupSel && (f.key === "address" || f.key === "area"))).map(f => (
+                  ].filter(f => !( (!streetRequired || isPickupSel) && (f.key === "address" || f.key === "area"))).map(f => (
 
                     <div className="form-group" key={f.key}>
                       <label>{f.label}</label>

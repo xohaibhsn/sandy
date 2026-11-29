@@ -30,6 +30,7 @@ import OrderProtectionSettingsPanel from "../../components/admin/OrderProtection
 import CustomerEmailSettingsPanel from "../../components/admin/CustomerEmailSettingsPanel";
 import OrderToolsSettingsPanel from "../../components/admin/OrderToolsSettingsPanel";
 import ThemeSettingsPanel from "../../components/admin/ThemeSettingsPanel";
+import ProductTypeField from "../../components/admin/ProductTypeField";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
 import BlacklistPanel, { CustomerBlockButton } from "../../components/admin/BlacklistPanel";
 import DashboardCards from "../../components/admin/DashboardCards";
@@ -358,7 +359,7 @@ export default function AdminPage() {
   const [receiptModal, setReceiptModal] = useState<{ id: string; url: string }|null>(null);
   const [detailOrderId, setDetailOrderId] = useState<string|null>(null);
   const [productModal, setProductModal] = useState<any|null|"new">(null);
-  const [editProduct, setEditProduct] = useState({ name:"", slug:"", category:"", price:"", track_inventory:1 as number, stock_quantity:0 as number | null, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1 as number, tax_class_id:"" as string, requires_shipping:1 as number });
+  const [editProduct, setEditProduct] = useState({ name:"", slug:"", category:"", price:"", track_inventory:1 as number, stock_quantity:0 as number | null, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1 as number, tax_class_id:"" as string, requires_shipping:1 as number, product_type:"physical" as string });
   const [taxClassOptions, setTaxClassOptions] = useState<Array<{ id:number; name:string; active:number|boolean }>>([]);
   const [taxClassOptionsError, setTaxClassOptionsError] = useState("");
   const [categories, setCategories] = useState<StoreCategory[]>([]);
@@ -1171,6 +1172,7 @@ export default function AdminPage() {
         : {}),
       // Only sent while shipping is enabled (the checkbox is only shown then); otherwise the payload is unchanged.
       ...(shippingEnabled ? { requires_shipping: editProduct.requires_shipping === 0 ? 0 : 1 } : {}),
+      product_type: editProduct.product_type || "physical",
     };
     setAdminBanner("");
     if (productModal === "new") {
@@ -1197,13 +1199,13 @@ export default function AdminPage() {
     const tracked = !(p.track_inventory === 0 || p.track_inventory === false || p.track_inventory === "0");
     const qtyRaw = p.stock_quantity;
     const qtyNum = qtyRaw === null || qtyRaw === undefined || qtyRaw === "" ? 0 : Number(qtyRaw);
-    setEditProduct({ name:p.name||"", slug:p.slug||toSlug(p.name||""), category:p.category||defaultProductCategory(), price:rawPrice, track_inventory: tracked ? 1 : 0, stock_quantity: tracked ? (Number.isFinite(qtyNum) ? qtyNum : 0) : null, image:p.image||"", short_description:p.short_description||"", full_description:p.full_description||"", features:p.features||"", seo_title:p.seo_title||"", meta_description:p.meta_description||"", focus_keyword:p.focus_keyword||"", active: (p.active === 0 || p.active === false || p.active === "0") ? 0 : 1, tax_class_id: p.tax_class_id != null && Number(p.tax_class_id) > 0 ? String(p.tax_class_id) : "", requires_shipping: (p.requires_shipping === 0 || p.requires_shipping === false || p.requires_shipping === "0") ? 0 : 1 });
+    setEditProduct({ name:p.name||"", slug:p.slug||toSlug(p.name||""), category:p.category||defaultProductCategory(), price:rawPrice, track_inventory: tracked ? 1 : 0, stock_quantity: tracked ? (Number.isFinite(qtyNum) ? qtyNum : 0) : null, image:p.image||"", short_description:p.short_description||"", full_description:p.full_description||"", features:p.features||"", seo_title:p.seo_title||"", meta_description:p.meta_description||"", focus_keyword:p.focus_keyword||"", active: (p.active === 0 || p.active === false || p.active === "0") ? 0 : 1, tax_class_id: p.tax_class_id != null && Number(p.tax_class_id) > 0 ? String(p.tax_class_id) : "", requires_shipping: (p.requires_shipping === 0 || p.requires_shipping === false || p.requires_shipping === "0") ? 0 : 1, product_type: (p.product_type === "digital" || p.product_type === "service") ? p.product_type : "physical" });
     void loadTaxClassOptions();
     setProductModal(p);
   };
 
   const openNewProduct = () => {
-    setEditProduct({ name:"", slug:"", category:defaultProductCategory(), price:"", track_inventory:1, stock_quantity:0, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1, tax_class_id:"", requires_shipping:1 });
+    setEditProduct({ name:"", slug:"", category:defaultProductCategory(), price:"", track_inventory:1, stock_quantity:0, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1, tax_class_id:"", requires_shipping:1, product_type:"physical" });
     void loadTaxClassOptions();
     setProductModal("new");
   };
@@ -1490,7 +1492,8 @@ export default function AdminPage() {
                 Track inventory
               </label>
             </div>
-            {shippingEnabled ? (
+            <ProductTypeField value={editProduct.product_type} schemaReady={!products.length || Object.prototype.hasOwnProperty.call(products[0], "product_type")} onChange={(product_type) => setEditProduct({ ...editProduct, product_type, ...(product_type === "physical" ? {} : { requires_shipping: 0, track_inventory: 0, stock_quantity: null }) })} />
+            {shippingEnabled && editProduct.product_type === "physical" ? (
               <div className="modal-field" data-product-requires-shipping="1">
                 <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
                   <input
@@ -2097,7 +2100,7 @@ export default function AdminPage() {
                               : (p.emoji || "📦")}
                           </div>
                         </td>
-                        <td style={{fontWeight:600}}>{p.name}</td>
+                        <td style={{fontWeight:600}}>{p.name}{(p.product_type==="digital"||p.product_type==="service")?<span data-product-type-badge={p.product_type} style={{marginLeft:8,fontSize:11,opacity:0.75}}>{p.product_type==="digital"?"Digital":"Service"}</span>:null}</td>
                         <td><span style={{background:"rgba(139,0,255,0.1)",border:"1px solid rgba(139,0,255,0.2)",padding:"3px 10px",borderRadius:"10px",fontSize:"12px"}}>{p.category}</span></td>
                         <td style={{fontWeight:700,color:"#5B21B6"}}>{formatPrice(parsePrice(p.price))}</td>
                         <td>{(p.track_inventory === 0 || p.track_inventory === false || p.track_inventory === "0") ? "Inventory: Not tracked" : ("Stock: " + String(p.stock_quantity ?? 0))}</td>

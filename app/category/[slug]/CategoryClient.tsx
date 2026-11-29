@@ -7,6 +7,7 @@ import SmartImage from "@/components/SmartImage";
 import { useCart } from "../../lib/cartContext";
 import { formatPrice } from "@/lib/site";
 import { getPublicAvailability } from "@/lib/inventoryAvailability";
+import { CMS_PRODUCT_TYPE_DEFAULTS, normalizeProductType } from "@/lib/productTypes";
 
 type Category = {
   id: number;
@@ -28,6 +29,7 @@ type Product = {
   badge?: string | null;
   track_inventory?: number | string | null;
   stock_quantity?: number | string | null;
+  product_type?: string | null;
 };
 
 function productHref(p: Product): string {
@@ -97,6 +99,18 @@ export default function CategoryClient({
               >
                 <div className="product-image">
                   {p.badge ? <div className="product-badge">{p.badge}</div> : null}
+                  {(() => {
+                    const t = normalizeProductType(p.product_type);
+                    if (t === "physical") return null;
+                    const label = t === "digital"
+                      ? CMS_PRODUCT_TYPE_DEFAULTS.product_type_digital_label
+                      : CMS_PRODUCT_TYPE_DEFAULTS.product_type_service_label;
+                    return (
+                      <div className="product-badge" data-product-type={t} style={{ top: p.badge ? 40 : 12 }}>
+                        {label}
+                      </div>
+                    );
+                  })()}
                   {p.image ? (
                     <SmartImage
                       src={p.image}
@@ -134,6 +148,7 @@ export default function CategoryClient({
                                 name: p.name,
                                 price: Number(p.price),
                                 qty: 1,
+                                product_type: normalizeProductType(p.product_type),
                               });
                               setAdded(p.id);
                               setTimeout(() => setAdded(null), 1200);

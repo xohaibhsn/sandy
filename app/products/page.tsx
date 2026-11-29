@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import type { RowDataPacket } from "mysql2";
 import pool, { isDatabaseConfigured } from "@/lib/db";
 import { parsePrice } from "@/lib/site";
+import { hasProductTypeColumn, normalizeProductType } from "@/lib/productTypes";
 import ProductsClient, { type Product } from "./ProductsClient";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ type ProductRow = RowDataPacket & {
   category: string | null;
   track_inventory: number | string | null;
   stock_quantity: number | string | null;
+  product_type?: string | null;
 };
 
 function serializeProduct(row: ProductRow): Product {
@@ -34,6 +36,7 @@ function serializeProduct(row: ProductRow): Product {
     category: row.category == null ? "" : String(row.category),
     track_inventory: row.track_inventory ?? null,
     stock_quantity: row.stock_quantity ?? null,
+    product_type: row.product_type != null ? normalizeProductType(row.product_type) : undefined,
   };
 }
 
@@ -45,9 +48,10 @@ async function listInitialProducts(): Promise<Product[] | null> {
   await connection();
   if (!isDatabaseConfigured()) return null;
   try {
+    const typeOn = await hasProductTypeColumn(pool);
     const [rows] = await pool.query<ProductRow[]>(
       `SELECT id, name, description, short_description, slug, price, badge, image, category,
-              track_inventory, stock_quantity
+              track_inventory, stock_quantity${typeOn ? ", product_type" : ""}
        FROM products
        WHERE (active = 1 OR active IS NULL)
        ORDER BY id ASC`

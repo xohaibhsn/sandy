@@ -10,8 +10,8 @@ const {
 } = await import("../lib/siteContentVisibility.ts");
 
 describe("INTERNAL_SITE_CONTENT_KEYS filter", () => {
-  it("has 24 keys (incl. order-tools + theme + dark mode)", () => {
-    assert.equal(INTERNAL_SITE_CONTENT_KEYS.length, 24);
+  it("has 25 keys (incl. order-tools + theme + dark mode + digital_cod)", () => {
+    assert.equal(INTERNAL_SITE_CONTENT_KEYS.length, 25);
     assert.equal(isInternalSiteContentKey("cod_otp_enabled"), true);
     assert.equal(isInternalSiteContentKey("shipping_enabled"), false);
     assert.equal(isInternalSiteContentKey("invoice_business_name"), true);
@@ -20,6 +20,7 @@ describe("INTERNAL_SITE_CONTENT_KEYS filter", () => {
     assert.equal(isInternalSiteContentKey("theme_preset"), true);
     assert.equal(isInternalSiteContentKey("theme_brand_hex"), true);
     assert.equal(isInternalSiteContentKey("theme_dark_mode"), true);
+    assert.equal(isInternalSiteContentKey("digital_cod_enabled"), true);
   });
 
   it("anonymous drops internal keys; staff keeps all", () => {

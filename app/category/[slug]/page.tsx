@@ -4,6 +4,7 @@ import type { RowDataPacket } from "mysql2";
 import pool, { isDatabaseConfigured } from "@/lib/db";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { hasProductTypeColumn } from "@/lib/productTypes";
 import CategoryClient from "./CategoryClient";
 
 type CategoryRow = RowDataPacket & {
@@ -26,6 +27,7 @@ type ProductRow = RowDataPacket & {
   badge: string | null;
   track_inventory: number | null;
   stock_quantity: number | null;
+  product_type?: string | null;
 };
 
 async function getActiveCategory(slug: string): Promise<CategoryRow | null> {
@@ -46,9 +48,10 @@ async function getActiveCategory(slug: string): Promise<CategoryRow | null> {
 
 async function getCategoryProducts(categoryName: string): Promise<ProductRow[]> {
   try {
+    const typeOn = await hasProductTypeColumn(pool);
     const [rows] = await pool.query<ProductRow[]>(
       `SELECT id, name, slug, price, image, category, short_description, description, badge,
-              track_inventory, stock_quantity
+              track_inventory, stock_quantity${typeOn ? ", product_type" : ""}
        FROM products
        WHERE (active = 1 OR active IS NULL) AND category = ?
        ORDER BY id DESC`,

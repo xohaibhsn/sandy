@@ -22,6 +22,7 @@ const ADVANCE_OPTIONS: { val: AdvanceMethod; label: string }[] = [
 type FormState = {
   cod_protection_enabled: boolean;
   cod_otp_enabled: boolean;
+  digital_cod_enabled: boolean;
   cod_new_customer_cap: string;
   cod_max_open_per_phone: string;
   cod_risky_mode: "advance_only" | "advance_delivery_charge";
@@ -34,6 +35,7 @@ type LoadResponse = {
   settings?: Partial<{
     cod_protection_enabled: boolean;
     cod_otp_enabled: boolean;
+    digital_cod_enabled: boolean;
     cod_new_customer_cap: number;
     cod_max_open_per_phone: number;
     cod_risky_mode: string;
@@ -60,6 +62,7 @@ function toForm(s: NonNullable<LoadResponse["settings"]>): FormState {
   return {
     cod_protection_enabled: s.cod_protection_enabled === true,
     cod_otp_enabled: s.cod_otp_enabled === true,
+    digital_cod_enabled: s.digital_cod_enabled === true,
     cod_new_customer_cap: String(s.cod_new_customer_cap ?? 5000),
     cod_max_open_per_phone: String(s.cod_max_open_per_phone ?? 1),
     cod_risky_mode: s.cod_risky_mode === "advance_delivery_charge" ? "advance_delivery_charge" : "advance_only",
@@ -160,6 +163,7 @@ export default function OrderProtectionSettingsPanel({
         updates: [
           { key: "cod_protection_enabled", value: form.cod_protection_enabled ? "1" : "0" },
           { key: "cod_otp_enabled", value: form.cod_otp_enabled ? "1" : "0" },
+          { key: "digital_cod_enabled", value: form.digital_cod_enabled ? "1" : "0" },
           { key: "cod_new_customer_cap", value: form.cod_new_customer_cap.trim() },
           { key: "cod_max_open_per_phone", value: form.cod_max_open_per_phone.trim() },
           { key: "cod_risky_mode", value: form.cod_risky_mode },
@@ -265,7 +269,17 @@ export default function OrderProtectionSettingsPanel({
                   onChange={(e) => set("cod_otp_enabled", e.target.checked)} />
                 {CUSTOMER_TEXTS.ADMIN_OTP_COD_LABEL}
               </label>
+              <label style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "center" }} data-digital-cod-enabled="1">
+                <input type="checkbox" checked={form.digital_cod_enabled}
+                  onChange={(e) => set("digital_cod_enabled", e.target.checked)} />
+                Allow COD for digital products
+              </label>
             </div>
+            {form.digital_cod_enabled ? (
+              <p data-digital-cod-warning="1" style={{ fontSize: 12, color: "#B45309", margin: "0 0 14px", lineHeight: 1.5 }}>
+                Warning: digital items cannot be returned if the customer refuses the COD delivery. Prefer advance payment for digital goods unless you accept that risk.
+              </p>
+            ) : null}
             {providerConfigured === false && (
               <p data-otp-hostinger-hint="1" style={{ fontSize: 12, color: "#888", margin: "0 0 14px", lineHeight: 1.5 }}>
                 {CUSTOMER_TEXTS.ADMIN_OTP_HOSTINGER_HINT}

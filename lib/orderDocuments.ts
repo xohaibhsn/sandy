@@ -5,12 +5,15 @@
 import { canonicalPkMobile, digitsOnly } from "./customerIdentity";
 import { escapeHtml } from "./contentHtml";
 import { formatPrice } from "./site";
+import { normalizeProductType } from "./productTypes";
 
 export type OrderDocItem = {
   product_name?: string | null;
   quantity?: number | string | null;
   price?: number | string | null;
   line_total?: number | string | null;
+  /** Snapshot from order_items.product_type (PRODUCT-TYPES-01); missing → physical. */
+  product_type?: string | null;
 };
 
 export type OrderDocTaxLine = {
@@ -345,7 +348,10 @@ export function buildPackingSlipHtml(order: OrderDocOrder, settings: OrderDocSet
   const orderId = str(order.order_id);
   const date = formatOrderDatePkt(order.created_at_pkt);
   const items = Array.isArray(order.items) ? order.items : [];
-  const itemRows = items
+  // Packing slip: physical lines only (digital/service are not shipped).
+  const physical = items.filter((it) => normalizeProductType(it.product_type) === "physical");
+  const omitted = items.length - physical.length;
+  const itemRows = physical
     .map((it) => {
       const qty = Number(it.quantity || 0);
       return `<tr>
@@ -354,6 +360,10 @@ export function buildPackingSlipHtml(order: OrderDocOrder, settings: OrderDocSet
       </tr>`;
     })
     .join("");
+  const omittedNote =
+    omitted > 0
+      ? `<p data-non-shipping-note="1" class="muted">${escapeHtml(String(omitted))} non-shipping item(s) not included</p>`
+      : "";
 
   const shipTo = [
     str(order.customer_name) ? `<div><strong>${escapeHtml(str(order.customer_name))}</strong></div>` : "",
@@ -395,6 +405,7 @@ export function buildPackingSlipHtml(order: OrderDocOrder, settings: OrderDocSet
     <thead><tr><th>Item</th><th class="num">Qty</th></tr></thead>
     <tbody>${itemRows || `<tr><td colspan="2">No items</td></tr>`}</tbody>
   </table>
+  ${omittedNote}
   <div class="block" data-payment-line="1"><strong>${paymentLine}</strong></div>
   ${courier ? `<div>Courier: ${escapeHtml(courier)}</div>` : ""}
   ${tracking ? `<div>Tracking: ${escapeHtml(tracking)}</div>` : ""}

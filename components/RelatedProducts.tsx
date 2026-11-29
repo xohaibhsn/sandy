@@ -3,6 +3,7 @@ import SmartImage from "@/components/SmartImage";
 import { formatPrice } from "@/lib/site";
 import { imageMode } from "@/lib/imageLoader";
 import type { RelatedProductCard } from "@/lib/relatedProducts";
+import { CMS_PRODUCT_TYPE_DEFAULTS, normalizeProductType } from "@/lib/productTypes";
 
 export default function RelatedProducts({
   title,
@@ -38,6 +39,22 @@ export default function RelatedProducts({
             <Link key={p.id} href={`/products/${p.slug}`} className="related-card">
               <div className="related-img">
                 {p.badge ? <span className="related-badge">{p.badge}</span> : null}
+                {(() => {
+                  const t = normalizeProductType(p.product_type);
+                  if (t === "physical") return null;
+                  const label = t === "digital"
+                    ? CMS_PRODUCT_TYPE_DEFAULTS.product_type_digital_label
+                    : CMS_PRODUCT_TYPE_DEFAULTS.product_type_service_label;
+                  return (
+                    <span
+                      className="related-badge"
+                      data-product-type={t}
+                      style={{ top: p.badge ? 36 : 10 }}
+                    >
+                      {label}
+                    </span>
+                  );
+                })()}
                 {mode === "empty" ? (
                   <div className="related-placeholder">Product</div>
                 ) : (

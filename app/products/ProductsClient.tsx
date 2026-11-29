@@ -11,6 +11,7 @@ import { SITE_URL, formatPrice } from "@/lib/site";
 import SiteFooter from "@/components/SiteFooter";
 import { cmsFill, cmsText, useSiteContent } from "@/hooks/useSiteContent";
 import { getPublicAvailability } from "@/lib/inventoryAvailability";
+import { CMS_PRODUCT_TYPE_DEFAULTS, normalizeProductType } from "@/lib/productTypes";
 
 const cardDescXss = {
   whiteList: {
@@ -33,6 +34,7 @@ export interface Product {
   category: string;
   track_inventory?: number | string | null;
   stock_quantity?: number | string | null;
+  product_type?: string | null;
 }
 
 interface SearchResult {
@@ -297,6 +299,14 @@ export default function ProductsClient({
                       {p.badge}
                     </span>
                   )}
+                  {(() => {
+                    const t = normalizeProductType(p.product_type);
+                    if (t === "physical") return null;
+                    const label = t === "digital"
+                      ? cmsText(sc, "product_type_digital_label", CMS_PRODUCT_TYPE_DEFAULTS.product_type_digital_label)
+                      : cmsText(sc, "product_type_service_label", CMS_PRODUCT_TYPE_DEFAULTS.product_type_service_label);
+                    return <span className="badge" data-product-type={t} style={{ top: p.badge ? 40 : 12 }}>{label}</span>;
+                  })()}
                   {p.image ? (
                     <SmartImage
                       src={p.image}

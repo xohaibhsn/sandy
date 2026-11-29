@@ -30,6 +30,14 @@ import {
 } from "../../../lib/shipping";
 import { loadShippingAreas } from "../../../lib/shippingAreas";
 import { parseDeliveryOpsInput } from "../../../lib/deliveryOpsInput";
+import {
+  addressRequired,
+  cartTypeSummary,
+  codAllowedForTypes,
+  hasProductTypeColumn,
+  normalizeProductType,
+} from "../../../lib/productTypes";
+import { loadOrderProtectionSettings } from "../../../lib/orderProtectionSettings";
 
 const ELIG_LIMIT = 30;
 const ELIG_WINDOW_MS = 15 * 60 * 1000;
@@ -120,10 +128,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const ids = normalized.items.map((i) => i.id);
     const placeholders = ids.map(() => "?").join(",");
+    const productTypeOn = await hasProductTypeColumn(pool);
     const [productRows] = await pool.query<RowDataPacket[]>(
       `SELECT id, name, price, active, tax_class_id${
         shippingOn ? ", stock, track_inventory, requires_shipping" : ""
-      } FROM products WHERE id IN (${placeholders})`,
+      }${productTypeOn ? ", product_type" : ""} FROM products WHERE id IN (${placeholders})`,
       ids
     );
     const byId = new Map<number, RowDataPacket>();
@@ -133,6 +142,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const items: TaxedPricedLineItem[] = [];
+    const typedLines: { product_type: string }[] = [];
     for (const reqItem of normalized.items) {
       const p = byId.get(reqItem.id);
       if (!p || (p.active !== null && p.active !== undefined && Number(p.active) !== 1)) {
@@ -147,7 +157,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         quantity: reqItem.qty,
         tax_class_id: parseTaxClassId(p.tax_class_id),
       });
+      typedLines.push({
+        product_type: normalizeProductType(productTypeOn ? p.product_type : undefined),
+      });
     }
+    const typeSummary = cartTypeSummary(typedLines);
+    const isPickup = pickupOn && ops.fulfilment === "pickup";
+    const addrRequired = addressRequired(typeSummary, isPickup);
 
     let shipping = 0;
     const goodsSubtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
@@ -192,7 +208,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         areasOn || restrictOn || pickupOn
           ? enrichZonesWithDeliveryOps(baseZones, await loadZoneDeliveryMethods(pool))
           : baseZones;
-      const isPickup = pickupOn && ops.fulfilment === "pickup";
       let areas: ShippingArea[] | undefined;
       if (!isPickup) {
         if (areasOn) areas = await loadShippingAreas(pool);
@@ -237,15 +252,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       clientIp: ip,
     });
 
+    const protectionSettings = await loadOrderProtectionSettings();
+    let codAllowed = eval_.risk.codAllowed;
+    codAllowed = codAllowed && codAllowedForTypes(typeSummary, protectionSettings.digital_cod_enabled);
+    const allowedMethods = codAllowed
+      ? eval_.risk.allowedMethods
+      : eval_.risk.allowedMethods.filter((m) => m !== "cod");
+
     return res.status(200).json({
-      allowedMethods: eval_.risk.allowedMethods,
-      codAllowed: eval_.risk.codAllowed,
+      allowedMethods,
+      codAllowed,
       otpRequired: eval_.risk.otpRequired,
       advanceDeliveryCharge: eval_.risk.advanceDeliveryChargeRequired
         ? eval_.risk.advanceDeliveryCharge
         : undefined,
-      messageKey: eval_.risk.codAllowed ? undefined : "ELIGIBILITY_GENERIC",
-      message: eval_.risk.codAllowed ? undefined : CUSTOMER_TEXTS.ELIGIBILITY_GENERIC,
+      addressRequired: addrRequired,
+      messageKey: codAllowed ? undefined : "ELIGIBILITY_GENERIC",
+      message: codAllowed ? undefined : CUSTOMER_TEXTS.ELIGIBILITY_GENERIC,
     });
   } catch (err) {
     if (isTaxConfigUnavailableError(err)) {
