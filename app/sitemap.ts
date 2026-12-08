@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
+import type { RowDataPacket } from "mysql2/promise";
 import pool, { isDatabaseConfigured } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
+
+type SitemapRow = RowDataPacket & {
+  slug: string;
+  created_at?: string | Date;
+  updated_at?: string | Date;
+};
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (isDatabaseConfigured()) {
     try {
       // Prefer stored slug column; fall back to name-derived slug for older rows
-      const [products]: any = await pool.query(
+      const [products] = await pool.query<SitemapRow[]>(
         `SELECT
            COALESCE(
              NULLIF(slug, ''),
@@ -52,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     try {
-      const [cats]: any = await pool.query(
+      const [cats] = await pool.query<SitemapRow[]>(
         `SELECT slug, updated_at, created_at
          FROM categories
          WHERE active = 1 AND slug IS NOT NULL AND slug != ''`
@@ -74,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     try {
-      const [posts]: any = await pool.query(
+      const [posts] = await pool.query<SitemapRow[]>(
         `SELECT slug, created_at
          FROM blog_posts
          WHERE status = 'published' AND active = 1

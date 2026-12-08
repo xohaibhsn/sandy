@@ -5,6 +5,7 @@ import { toEditorHtml } from "@/lib/contentHtml";
 import { LEGAL_DEFAULT_HTML } from "@/lib/legalContent";
 import { CLOUDINARY_FOLDER, SITE_NAME, SITE_NAME_CAPS, SITE_URL, formatPrice, parsePrice } from "@/lib/site";
 import { adminFetchList, adminRequest } from "@/lib/adminRequest";
+import { buildProductCategoryOptions } from "@/lib/adminCategoryOptions";
 import AdminBanner from "../../components/admin/AdminBanner";
 import AdminSidebarNav from "../../components/admin/AdminSidebarNav";
 import CancelOrderDialog from "../../components/admin/CancelOrderDialog";
@@ -1201,12 +1202,14 @@ export default function AdminPage() {
     const qtyNum = qtyRaw === null || qtyRaw === undefined || qtyRaw === "" ? 0 : Number(qtyRaw);
     setEditProduct({ name:p.name||"", slug:p.slug||toSlug(p.name||""), category:p.category||defaultProductCategory(), price:rawPrice, track_inventory: tracked ? 1 : 0, stock_quantity: tracked ? (Number.isFinite(qtyNum) ? qtyNum : 0) : null, image:p.image||"", short_description:p.short_description||"", full_description:p.full_description||"", features:p.features||"", seo_title:p.seo_title||"", meta_description:p.meta_description||"", focus_keyword:p.focus_keyword||"", active: (p.active === 0 || p.active === false || p.active === "0") ? 0 : 1, tax_class_id: p.tax_class_id != null && Number(p.tax_class_id) > 0 ? String(p.tax_class_id) : "", requires_shipping: (p.requires_shipping === 0 || p.requires_shipping === false || p.requires_shipping === "0") ? 0 : 1, product_type: (p.product_type === "digital" || p.product_type === "service") ? p.product_type : "physical" });
     void loadTaxClassOptions();
+    if (categories.length === 0) void loadCategories();
     setProductModal(p);
   };
 
   const openNewProduct = () => {
     setEditProduct({ name:"", slug:"", category:defaultProductCategory(), price:"", track_inventory:1, stock_quantity:0, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1, tax_class_id:"", requires_shipping:1, product_type:"physical" });
     void loadTaxClassOptions();
+    if (categories.length === 0) void loadCategories();
     setProductModal("new");
   };
 
@@ -1228,18 +1231,8 @@ export default function AdminPage() {
   };
 
 
-  const productCategoryOptions = (currentName: string) => {
-    const active = categories.filter(c => Number(c.active) !== 0);
-    const current = String(currentName || "").trim();
-    const hasCurrent = current && categories.some(c => c.name === current);
-    const currentInactive = hasCurrent && !active.some(c => c.name === current);
-    const opts = [...active];
-    if (currentInactive) {
-      const row = categories.find(c => c.name === current);
-      if (row) opts.unshift(row);
-    }
-    return opts;
-  };
+  const productCategoryOptions = (currentName: string) =>
+    buildProductCategoryOptions(categories, currentName);
 
   const defaultProductCategory = () =>
     categories.find(c => Number(c.active) !== 0)?.name || "";
@@ -1431,13 +1424,15 @@ export default function AdminPage() {
               <div className="modal-field">
                 <label>Category</label>
                 <select value={editProduct.category} onChange={e => setEditProduct({...editProduct,category:e.target.value})}>
-                  {!editProduct.category && <option value="">Select a category</option>}
                   {productCategoryOptions(editProduct.category).map(c => (
-                    <option key={c.id} value={c.name}>
-                      {c.name}{Number(c.active) === 0 ? " (Inactive)" : ""}
-                    </option>
+                    <option key={c.value || "select-category"} value={c.value}>{c.label}</option>
                   ))}
                 </select>
+                {(categories.length === 0 || categoriesError) && (
+                  <small style={{display:"block",marginTop:4,fontSize:12,color:"#666"}}>
+                    {categoriesError ? <>Could not load categories — <button type="button" onClick={() => { void loadCategories(); }}>Retry</button></> : "Loading categories…"}
+                  </small>
+                )}
               </div>
             </div>
             <div className="modal-field">
