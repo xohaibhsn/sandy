@@ -10,6 +10,7 @@ import { hasRequiresShippingColumn } from '../../lib/shippingSchema';
 import {
   defaultsForType,
   hasProductTypeColumn,
+  hasProductTypeColumns,
   isValidProductType,
   normalizeProductType,
   type ProductType,
@@ -255,6 +256,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
   try {
     if (req.method === 'GET') {
+      // Read-only schema flag for ProductTypeField (products:view). Default list unchanged.
+      if (req.query.meta === '1') {
+        const ready = await hasProductTypeColumns(pool);
+        return res.status(200).json({ product_type_ready: ready });
+      }
       // Options for the product form tax-class select (any admin role; read-only).
       if (req.query.tax_classes === '1') {
         try {

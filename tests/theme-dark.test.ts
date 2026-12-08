@@ -195,6 +195,38 @@ describe("THEME-03b inverse tokens + toggle derivation", () => {
     assert.equal(DARK_NEUTRALS.ink, "#F4F4F5");
   });
 
+  it("POLISH-01: --c-1a1917 stays dark; --on-brand white; brand contrast ≥ 4.5", () => {
+    const tokens = buildDarkTokens(THEME_PRESETS.purple);
+    const css = darkCss(tokens, "cookie");
+    assert.ok(css.includes("--c-1a1917:#1A1917"));
+    assert.ok(css.includes("--c-1a1a1a:#1A1A1A"));
+    assert.ok(css.includes("--on-brand:#FFFFFF"));
+    const lightCss = fs.readFileSync(path.join(root, "app/globals.css"), "utf8");
+    assert.ok(lightCss.includes("--on-brand: var(--bg);"));
+
+    const hexLum = (hex: string) => {
+      const h = hex.replace("#", "");
+      const r = parseInt(h.slice(0, 2), 16) / 255;
+      const g = parseInt(h.slice(2, 4), 16) / 255;
+      const b = parseInt(h.slice(4, 6), 16) / 255;
+      const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    assert.ok(hexLum("#1A1917") < 0.05, "hero panel token must be dark");
+
+    const customs = ["#0E7490", "#7C2D12"];
+    const brands = [
+      THEME_PRESETS.purple.brand,
+      THEME_PRESETS.green.brand,
+      THEME_PRESETS.navy.brand,
+      ...customs,
+    ];
+    for (const brand of brands) {
+      const r = contrastRatio("#FFFFFF", brand);
+      assert.ok(r >= 4.5, `on-brand vs ${brand} = ${r}`);
+    }
+  });
+
   it("inverse-fg/inverse-bg contrast ≥ 4.5 for presets + customs", () => {
     const customs = ["#0E7490", "#7C2D12"];
     const cases = [

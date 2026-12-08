@@ -861,7 +861,7 @@ export default function HomeClient({
               <div className="home-newsletter-title">{news.title || "Stay in the Loop"}</div>
               <p className="home-newsletter-sub">{news.subtitle || "Get the latest products, tips and offers delivered to your inbox"}</p>
               {newsletterDone ? (
-                <p style={{ color: "var(--bg)", fontWeight: 600 }}>{cmsText(sc, "home_newsletter_thanks", "Thank you — we will be in touch.")}</p>
+                <p style={{ color: "var(--inverse-fg)", fontWeight: 600 }}>{cmsText(sc, "home_newsletter_thanks", "Thank you — we will be in touch.")}</p>
               ) : (
                 <div className="home-newsletter-form">
                   <input

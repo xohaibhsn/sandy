@@ -34,6 +34,8 @@ html {
   /* THEME-03b inverse panel aliases (light = ink/bg; darkDecls overrides) */
   --inverse-bg: var(--ink);
   --inverse-fg: var(--bg);
+  /* Text on brand fills (light aliases --bg so OFF pixels stay identical) */
+  --on-brand: var(--bg);
   --surface-1: #F5F5F5;
   --surface-2: #F9F9F9;
   --surface-3: #FAFAFA;

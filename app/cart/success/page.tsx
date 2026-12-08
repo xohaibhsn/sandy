@@ -112,7 +112,7 @@ export default function CartSuccessPage() {
             <div style={{ fontSize: 52, marginBottom: 16 }}>🛒</div>
             <h2 className="title">No order found</h2>
             <p className="subtitle">It looks like you navigated here directly.</p>
-            <Link href="/products" style={{ background: 'var(--brand)', color: 'var(--bg)', textDecoration: 'none', padding: '13px 32px', borderRadius: 9, fontWeight: 700, fontSize: 14, display: 'inline-block' }}>Browse Products</Link>
+            <Link href="/products" style={{ background: 'var(--brand)', color: 'var(--on-brand)', textDecoration: 'none', padding: '13px 32px', borderRadius: 9, fontWeight: 700, fontSize: 14, display: 'inline-block' }}>Browse Products</Link>
           </div>
         </div>
       </>

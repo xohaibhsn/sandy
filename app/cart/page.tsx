@@ -215,7 +215,7 @@ const navStyles = `
   .nav-links { display:flex; gap:36px; list-style:none; }
   .nav-links a { color:var(--ink); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.2s; }
   .nav-links a:hover { color:var(--brand-ink); }
-  .nav-cta { background:var(--brand) !important; color:var(--bg) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
+  .nav-cta { background:var(--brand) !important; color:var(--on-brand) !important; padding:10px 24px !important; border-radius:30px !important; font-weight:600 !important; }
   .nav-cta:hover { background:var(--brand-dark) !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; z-index:101; }
   .hamburger span { display:block; width:25px; height:2px; background:var(--ink); border-radius:2px; }
@@ -253,7 +253,7 @@ const navStyles = `
   .cart-item-actions { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
   .qty-control { display:flex; align-items:center; gap:10px; }
   .qty-btn { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--surface-1); color:var(--ink); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-  .qty-btn:hover { background:var(--brand); color:var(--bg); border-color:var(--brand-ink); }
+  .qty-btn:hover { background:var(--brand); color:var(--on-brand); border-color:var(--brand-ink); }
   .qty-num { font-size:16px; font-weight:700; color:var(--ink); min-width:20px; text-align:center; }
   .remove-btn { background:none; border:none; color:var(--line-3); font-size:13px; cursor:pointer; transition:color 0.2s; }
   .remove-btn:hover { color:var(--danger); }
@@ -337,7 +337,7 @@ const navStyles = `
 
   /* FOOTER */
   footer { background:var(--inverse-bg); padding:50px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
-  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--bg); }
+  .footer-logo { font-family:var(--font-display); font-size:17px; font-weight:800; color:var(--inverse-fg); }
   .footer-copy { font-size:12px; color:rgba(var(--white-rgb), 0.4); }
 
   .whatsapp-btn { position:fixed; bottom:30px; right:30px; z-index:999; width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,var(--wa),var(--wa-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 25px rgba(var(--wa-rgb), 0.5); text-decoration:none; font-size:26px; transition:all 0.3s; }

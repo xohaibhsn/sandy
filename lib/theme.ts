@@ -430,8 +430,9 @@ function darkDecls(t: DarkTokens): string {
     `--success:${t.success};` +
     `--danger:${t.danger};` +
     `--wa:${t.wa};` +
-    `--c-1a1917:${t.ink};` +
-    `--c-1a1a1a:${t.ink};` +
+    // Near-black alias tokens: map by ROLE (panel bg stays dark; text aliases stay light).
+    `--c-1a1917:#1A1917;` +
+    `--c-1a1a1a:#1A1A1A;` +
     `--c-222222:${t.ink};` +
     `--c-3f3a36:${t.muted};` +
     `--c-374151:${t.muted};` +
@@ -442,7 +443,8 @@ function darkDecls(t: DarkTokens): string {
     `--c-dddddd:${t.line};` +
     `--c-bbbbbb:${t.muted};` +
     `--c-777777:${t.muted};` +
-    `--c-64748b:${t.muted};`
+    `--c-64748b:${t.muted};` +
+    `--on-brand:#FFFFFF;`
   );
 }
 
@@ -470,6 +472,12 @@ function darkCompanionRules(prefix: string, t: DarkTokens): string {
   const brandFillText =
     `${p} .newsletter-btn,${p} .cat-btn.active,${p} .add-btn.added` +
     `{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;}`;
+  // Inverse-bg CTAs blend into dark surface (#15151C). Brand alone vs surface can be <3:1
+  // (WCAG 1.4.11); use brand fill + light border so the control boundary is visible.
+  const visibleCtas =
+    `${p} .btn-primary,${p} a.btn-primary,${p} .track-btn,${p} .cta-box a.btn-primary` +
+    `{background:${t.brand} !important;color:#FFFFFF !important;` +
+    `-webkit-text-fill-color:#FFFFFF !important;border:2px solid #FFFFFF !important;}`;
   // Badges on chroma fills: solid dark-enough brand/success + white text (≥4.5).
   const badges =
     `${p} .post-badge,${p} .post-badge.guide,${p} .post-badge.news,${p} .post-badge.tips` +
@@ -505,7 +513,7 @@ function darkCompanionRules(prefix: string, t: DarkTokens): string {
     `@media (max-width:640px){${p} .hero-slider-overlay` +
     `{background:rgba(0,0,0,0.72) !important;}` +
     `${p} .hero-slider-content{background:rgba(0,0,0,0.35) !important;border-radius:8px;}}`;
-  return panels + footerText + nav + brandFillText + badges + heroOverlay + tintControls + heroMobile;
+  return panels + footerText + nav + brandFillText + visibleCtas + badges + heroOverlay + tintControls + heroMobile;
 }
 
 function logoBacking(): string {

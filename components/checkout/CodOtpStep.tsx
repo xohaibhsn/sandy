@@ -92,7 +92,7 @@ export default function CodOtpStep({ phone, onVerified, disabled }: Props) {
     borderRadius: 10,
     border: "1px solid var(--brand)",
     background: "var(--brand)",
-    color: "var(--bg)",
+    color: "var(--on-brand)",
     fontSize: 13,
     fontWeight: 600,
     cursor: "pointer",

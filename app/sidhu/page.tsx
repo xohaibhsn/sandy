@@ -1492,7 +1492,7 @@ export default function AdminPage() {
                 Track inventory
               </label>
             </div>
-            <ProductTypeField value={editProduct.product_type} schemaReady={!products.length || Object.prototype.hasOwnProperty.call(products[0], "product_type")} onChange={(product_type) => setEditProduct({ ...editProduct, product_type, ...(product_type === "physical" ? {} : { requires_shipping: 0, track_inventory: 0, stock_quantity: null }) })} />
+            <ProductTypeField value={editProduct.product_type} onChange={(product_type) => setEditProduct({ ...editProduct, product_type, ...(product_type === "physical" ? {} : { requires_shipping: 0, track_inventory: 0, stock_quantity: null }) })} />
             {shippingEnabled && editProduct.product_type === "physical" ? (
               <div className="modal-field" data-product-requires-shipping="1">
                 <label style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>

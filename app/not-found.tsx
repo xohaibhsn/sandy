@@ -21,7 +21,7 @@ export default function NotFound() {
         .title{font-family:var(--font-display);font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--ink);margin-bottom:14px;}
         .sub{color:var(--text-4);font-size:15px;line-height:1.7;margin-bottom:40px;}
         .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
-        .btn-primary{background:var(--brand);color:var(--bg);padding:14px 32px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.2s;}
+        .btn-primary{background:var(--brand);color:var(--on-brand);padding:14px 32px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.2s;}
         .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(var(--brand-rgb), 0.3);}
         .btn-secondary{background:transparent;color:var(--ink);padding:14px 32px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;border:2px solid var(--line);transition:all 0.2s;}
         .btn-secondary:hover{border-color:var(--brand-ink);color:var(--brand-ink);}

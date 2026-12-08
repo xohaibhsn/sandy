@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   PRODUCT_TYPES,
   PRODUCT_TYPE_DEFAULT,
@@ -14,26 +15,67 @@ const TYPE_HELP: Record<ProductType, string> = {
 };
 
 /**
+ * Admin modal muted hint colour — same as OrderDetailDrawer.tsx:159 field labels
+ * (and AdminGlobalSearch / ActivityLogPanel hints). #888 fails WCAG 4.5 on white;
+ * #666 is the existing modal muted that clears ≥ 4.5.
+ */
+export const PRODUCT_TYPE_HINT_COLOR = "#666";
+
+type SchemaState = "loading" | "ready" | "missing";
+
+/**
  * Admin product form: Physical / Digital / Service selector (PRODUCT-TYPES-01).
- * When migration 0013 is not applied, shows a read-only note instead of the select.
+ * Fetches GET /api/admin-products?meta=1 on every mount (each modal open) so the
+ * schema flag is fresh (F89). Shows a readable note when migration 0013 is absent.
  */
 export default function ProductTypeField({
   value,
   onChange,
-  schemaReady = true,
 }: {
   value: string;
   onChange: (next: ProductType) => void;
-  /** False until products.product_type exists (migration 0013). */
-  schemaReady?: boolean;
 }) {
   const current = normalizeProductType(value || PRODUCT_TYPE_DEFAULT);
+  const [schema, setSchema] = useState<SchemaState>("loading");
 
-  if (!schemaReady) {
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin-products?meta=1", { credentials: "same-origin" });
+        if (!res.ok) {
+          if (!cancelled) setSchema("missing");
+          return;
+        }
+        const data = (await res.json()) as { product_type_ready?: unknown };
+        if (!cancelled) {
+          setSchema(data?.product_type_ready === true ? "ready" : "missing");
+        }
+      } catch {
+        if (!cancelled) setSchema("missing");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (schema === "loading") {
+    return (
+      <div className="modal-field" data-product-type-field="1" data-schema-ready="loading">
+        <label>Product type</label>
+        <small style={{ display: "block", fontSize: 12, color: PRODUCT_TYPE_HINT_COLOR, lineHeight: 1.5 }}>
+          Checking schema…
+        </small>
+      </div>
+    );
+  }
+
+  if (schema === "missing") {
     return (
       <div className="modal-field" data-product-type-field="1" data-schema-ready="0">
         <label>Product type</label>
-        <small style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>
+        <small style={{ display: "block", fontSize: 12, color: PRODUCT_TYPE_HINT_COLOR, lineHeight: 1.5 }}>
           Run migration 0013 to enable product types
         </small>
       </div>
@@ -54,11 +96,11 @@ export default function ProductTypeField({
           </option>
         ))}
       </select>
-      <small style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 6, lineHeight: 1.5 }}>
+      <small style={{ display: "block", fontSize: 12, color: PRODUCT_TYPE_HINT_COLOR, marginTop: 6, lineHeight: 1.5 }}>
         {TYPE_HELP[current]}
       </small>
       {current !== "physical" ? (
-        <small data-no-delivery-charge="1" style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.55)", marginTop: 4 }}>
+        <small data-no-delivery-charge="1" style={{ display: "block", fontSize: 12, color: PRODUCT_TYPE_HINT_COLOR, marginTop: 4 }}>
           No delivery charge
         </small>
       ) : null}
