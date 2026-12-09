@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
 import { installTsResolveHook } from "./orders-test-support.mjs";
 
 installTsResolveHook();
@@ -17,7 +16,6 @@ const {
 type BlogPostRow = import("../lib/blogList.ts").BlogPostRow;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BASE = "8b41a2e52ecbb28c6c88c7e4b1cc88309ac5bac2";
 
 function row(partial: Partial<BlogPostRow> & Pick<BlogPostRow, "id" | "title">): BlogPostRow {
   return {
@@ -140,12 +138,10 @@ describe("blog SSR static checks", () => {
     assert.equal(/setSubscribed/.test(src), false);
   });
 
-  it("layout.tsx unchanged vs 8b41a2e", () => {
-    const out = execFileSync(
-      "git",
-      ["diff", BASE, "--", "app/blog/layout.tsx"],
-      { cwd: root, encoding: "utf8" }
-    );
-    assert.equal(out, "");
+  it("layout.tsx stays force-dynamic with generateMetadata (CMS-SEO-P2)", () => {
+    const src = fs.readFileSync(path.join(root, "app/blog/layout.tsx"), "utf8");
+    assert.match(src, /export const dynamic = "force-dynamic"/);
+    assert.match(src, /export async function generateMetadata/);
+    assert.match(src, /seoPageKey\("blog"\)/);
   });
 });

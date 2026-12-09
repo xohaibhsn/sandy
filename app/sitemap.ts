@@ -2,8 +2,17 @@ import type { MetadataRoute } from "next";
 import type { RowDataPacket } from "mysql2/promise";
 import pool, { isDatabaseConfigured } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
+import {
+  SEO_PAGE_PATH,
+  overridesFromContentMap,
+  parseSeoCategoryIdFromKey,
+  parseSeoPageIdFromKey,
+  type SeoPageId,
+} from "@/lib/seoOverrides";
+import { getSiteContentMap } from "@/lib/siteContent";
 
 type SitemapRow = RowDataPacket & {
+  id?: number;
   slug: string;
   created_at?: string | Date;
   updated_at?: string | Date;
@@ -31,8 +40,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let productPages: MetadataRoute.Sitemap = [];
   let blogPages: MetadataRoute.Sitemap = [];
   let categoryPages: MetadataRoute.Sitemap = [];
+  let noindexPageIds = new Set<SeoPageId>();
+  let noindexCategoryIds = new Set<number>();
 
   if (isDatabaseConfigured()) {
+    try {
+      const contentMap = await getSiteContentMap();
+      const overrides = overridesFromContentMap(contentMap);
+      for (const [key, ov] of overrides) {
+        if (!ov.noindex) continue;
+        const pageId = parseSeoPageIdFromKey(key);
+        if (pageId) noindexPageIds.add(pageId);
+        const catId = parseSeoCategoryIdFromKey(key);
+        if (catId != null) noindexCategoryIds.add(catId);
+      }
+    } catch {
+      noindexPageIds = new Set();
+      noindexCategoryIds = new Set();
+    }
+
     try {
       // Prefer stored slug column; fall back to name-derived slug for older rows
       const [products] = await pool.query<SitemapRow[]>(
@@ -60,12 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     try {
       const [cats] = await pool.query<SitemapRow[]>(
-        `SELECT slug, updated_at, created_at
+        `SELECT id, slug, updated_at, created_at
          FROM categories
          WHERE active = 1 AND slug IS NOT NULL AND slug != ''`
       );
       categoryPages = (Array.isArray(cats) ? cats : [])
-        .filter((c: { slug?: string }) => !!c.slug)
+        .filter((c: { slug?: string; id?: number }) => !!c.slug && !noindexCategoryIds.has(Number(c.id)))
         .map((c: { slug: string; updated_at?: string | Date; created_at?: string | Date }) => ({
           url: `${baseUrl}/category/${c.slug}`,
           lastModified: c.updated_at
@@ -101,5 +127,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return [...staticPages, ...categoryPages, ...productPages, ...blogPages];
+  const filteredStatic = staticPages.filter((entry) => {
+    for (const pageId of noindexPageIds) {
+      const path = SEO_PAGE_PATH[pageId];
+      const full = path === "/" ? baseUrl : `${baseUrl}${path}`;
+      if (entry.url === full) return false;
+    }
+    return true;
+  });
+
+  return [...filteredStatic, ...categoryPages, ...productPages, ...blogPages];
 }

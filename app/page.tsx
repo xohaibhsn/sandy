@@ -6,6 +6,11 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { SiteContentProvider } from "@/hooks/SiteContentProvider";
 import { getSiteContentMap } from "@/lib/siteContent";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  applyHomeOgImage,
+  overrideFromContentMap,
+  seoPageKey,
+} from "@/lib/seoOverrides";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -45,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
     content.home_meta_description?.trim() ||
     "Handpicked quality, authentic products, fast delivery. Shop accessories, gadgets and everyday essentials at S&Y.";
 
-  return {
+  const base: Metadata = {
     title: { absolute: metaTitle },
     description: metaDesc,
     alternates: {
@@ -64,6 +69,10 @@ export async function generateMetadata(): Promise<Metadata> {
       description: metaDesc,
     },
   };
+  // Home title/description stay on home_meta_*; seo_page_home may only add og_image (+ focus).
+  const map = await getSiteContentMap();
+  const homeSeo = overrideFromContentMap(map, seoPageKey("home"));
+  return applyHomeOgImage(base, homeSeo);
 }
 
 export default async function HomePage() {

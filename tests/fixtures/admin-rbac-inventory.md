@@ -161,6 +161,8 @@ Unmodified entirely: `products`, `public-categories`, `orders`, `track`, `contac
   `site_title, site_tagline, site_logo_url, favicon_url, og_default_image, whatsapp_icon_url,
   whatsapp_btn_title, site_meta_description, site_keywords, hero_slide_1..4, social_instagram,
   social_facebook, social_tiktok`.
+* Super admin only (prefix rule, CMS-SEO-P2): `seo_page_*`, `seo_category_*` (same class as `og_default_image`;
+  internal — anonymous GET /api/site-content never returns them).
 * PUT / DELETE: super admin only.
 
 ## 5. Upload folder policy (`/api/upload`)

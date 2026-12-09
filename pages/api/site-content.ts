@@ -74,6 +74,10 @@ import {
   isMenuContentKey,
   validateMenuSetting,
 } from '../../lib/menus';
+import {
+  isSeoContentKeyName,
+  validateSeoOverrideSetting,
+} from '../../lib/seoOverrides';
 
 export class ContentValidationError extends Error {
   constructor(message: string) {
@@ -170,6 +174,14 @@ function persistSiteContentValue(
 
   if (isMenuContentKey(key)) {
     const parsed = validateMenuSetting(key, value);
+    if (!parsed.ok) {
+      throw new ContentValidationError(parsed.error);
+    }
+    return parsed.value;
+  }
+
+  if (isSeoContentKeyName(key)) {
+    const parsed = validateSeoOverrideSetting(key, value);
     if (!parsed.ok) {
       throw new ContentValidationError(parsed.error);
     }

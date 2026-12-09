@@ -40,6 +40,8 @@ import ConfirmDialog from "../../components/admin/ConfirmDialog";
 import MediaLibrary from "../../components/admin/MediaLibrary";
 import MediaPickerModal from "../../components/admin/MediaPickerModal";
 import MenuEditor from "../../components/admin/MenuEditor";
+import SeoPagesEditor from "../../components/admin/SeoPagesEditor";
+import CategorySeoSection, { CategorySeoDot } from "../../components/admin/CategorySeoSection";
 import { isFormDirty, snapshotForm } from "@/lib/formDirty";
 import { clearBlogDraft, formatDraftTime, readBlogDraft, writeBlogDraft } from "@/lib/blogLocalDraft";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
@@ -228,7 +230,7 @@ const styles = `
   }
 `;
 
-type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"media"|"menus"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
+type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"media"|"menus"|"seo-pages"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
 type StoreCategory = { id:number; name:string; slug:string; description:string; image:string; parent_id:number|null; active:number; sort_order:number; };
 type AdminRole = "super_admin"|"manager"|"writer";
 type OrderStatus = "pending"|"confirmed"|"ready_for_pickup"|"dispatched"|"delivered"|"cancelled";
@@ -378,6 +380,7 @@ export default function AdminPage() {
   const [editCategory, setEditCategory] = useState({ name:"", slug:"", description:"", image:"", active:1 as number, sort_order:"0" });
   const [catImgUploading, setCatImgUploading] = useState(false);
   const [categoryMsg, setCategoryMsg] = useState("");
+  const categorySeoSaveRef = useRef<(() => Promise<boolean>) | null>(null);
   const [categoriesError, setCategoriesError] = useState("");
   const [imageUploading, setImageUploading] = useState(false);
   const [heroImgUploading, setHeroImgUploading] = useState(false);
@@ -1320,6 +1323,10 @@ export default function AdminPage() {
       await loadCategories();
       return;
     }
+    if (adminRole === "super_admin" && categorySeoSaveRef.current) {
+      const seoOk = await categorySeoSaveRef.current();
+      if (!seoOk) return;
+    }
     setCategoryModal(null);
     setCategoryMsg(isNew ? "Category created." : "Category updated.");
     await loadCategories();
@@ -1655,6 +1662,9 @@ export default function AdminPage() {
               <input type="checkbox" id="cat-active" checked={editCategory.active !== 0} onChange={e => setEditCategory({ ...editCategory, active: e.target.checked ? 1 : 0 })} />
               <label htmlFor="cat-active" style={{margin:0}}>Active</label>
             </div>
+            {adminRole==="super_admin"&&(
+              <CategorySeoSection categoryId={categoryModal==="new"?null:categoryModal.id} categoryName={editCategory.name} categorySlug={editCategory.slug} categoryDescription={editCategory.description} registerSave={(fn)=>{categorySeoSaveRef.current=fn;}} onError={(msg)=>{setAdminBanner(msg);}} />
+            )}
             <div className="modal-actions">
               <button className="modal-cancel" onClick={() => setCategoryModal(null)}>Cancel</button>
               <button className="modal-save" onClick={saveCategory} disabled={catImgUploading || !editCategory.name.trim()}>Save Category</button>
@@ -1792,6 +1802,7 @@ export default function AdminPage() {
                 {tab==="blog" && <>Manage <span>Blog</span></>}
                 {tab==="media" && <>Media <span>Library</span></>}
                 {tab==="menus" && <>Storefront <span>Menus</span></>}
+                {tab==="seo-pages" && <>SEO: <span>Pages</span></>}
                 {tab==="coupons" && <>Manage <span>Coupons</span></>}
                 {tab==="builder" && <>Page <span>Builder</span></>}
                 {tab==="faqadmin" && <>Manage <span>FAQs</span></>}
@@ -2014,16 +2025,17 @@ export default function AdminPage() {
               </div>
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Image</th><th>Name</th><th>Slug</th><th>Sort</th><th>Status</th><th>Actions</th></tr></thead>
+                  <thead><tr><th>Image</th><th>Name</th><th>Slug</th>{adminRole==="super_admin"&&<th>SEO</th>}<th>Sort</th><th>Status</th><th>Actions</th></tr></thead>
                   <tbody>
                     {categories.length === 0 && (
-                      <tr><td colSpan={6} style={{textAlign:"center",color:"#999",padding:"24px"}}>No categories yet. Click + Add Category.</td></tr>
+                      <tr><td colSpan={adminRole==="super_admin"?7:6} style={{textAlign:"center",color:"#999",padding:"24px"}}>No categories yet. Click + Add Category.</td></tr>
                     )}
                     {categories.map(c => (
                       <tr key={c.id} data-category-id={String(c.id)}>
                         <td>{c.image ? <img src={c.image} alt="" style={{width:44,height:44,objectFit:"cover",borderRadius:6}} /> : "🗂️"}</td>
                         <td style={{fontWeight:600}}>{c.name}</td>
                         <td style={{fontSize:12,color:"#888"}}>{c.slug}</td>
+                        {adminRole==="super_admin"&&<td><CategorySeoDot categoryId={c.id} name={c.name} slug={c.slug} description={c.description||""} /></td>}
                         <td>{c.sort_order}</td>
                         <td>
                           <button
@@ -2477,6 +2489,7 @@ export default function AdminPage() {
           {/* 📋 ACTIVITY LOG (super_admin / audit:view; API enforces too) */}
           {tab==="media" && (adminRole==="super_admin"||adminRole==="manager"||adminRole==="writer") && <MediaLibrary isSuperAdmin={adminRole==="super_admin"} />}
           {tab==="menus" && adminRole==="super_admin" && <MenuEditor />}
+          {tab==="seo-pages" && adminRole==="super_admin" && <SeoPagesEditor />}
           {tab==="activity" && adminRole==="super_admin" && <ActivityLogPanel />}
 
           {/* 🔒 MY ACCOUNT SECURITY (all signed-in roles; APIs enforce) */}

@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { SiteContentProvider } from "@/hooks/SiteContentProvider";
 import { getSiteContentMap } from "@/lib/siteContent";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { applyPageSeoOverride, overrideFromContentMap, seoPageKey } from "@/lib/seoOverrides";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: `About Us — ${SITE_NAME}`,
-  description: "S&Y is a Pakistani online store based in Lahore. Quality products, honest prices, and delivery you can rely on.",
-  alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: { title: `About Us — ${SITE_NAME}`, description: "A Pakistani online store for accessories, gadgets and everyday products.", url: `${SITE_URL}/about`, siteName: SITE_NAME, type: "website" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const map = await getSiteContentMap();
+  const override = overrideFromContentMap(map, seoPageKey("about"));
+  return applyPageSeoOverride("about", override);
+}
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const map = await getSiteContentMap();

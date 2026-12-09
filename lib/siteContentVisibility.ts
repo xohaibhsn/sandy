@@ -35,7 +35,10 @@ export type InternalSiteContentKey = (typeof INTERNAL_SITE_CONTENT_KEYS)[number]
 const INTERNAL_SET = new Set<string>(INTERNAL_SITE_CONTENT_KEYS);
 
 export function isInternalSiteContentKey(key: string): boolean {
-  return INTERNAL_SET.has(key);
+  if (INTERNAL_SET.has(key)) return true;
+  // CMS-SEO-P2: seo_page_* / seo_category_* are internal (storefront reads server-side only).
+  if (key.startsWith("seo_page_") || key.startsWith("seo_category_")) return true;
+  return false;
 }
 
 /** Drop internal keys from a flat content map when the caller is not staff. */
@@ -46,7 +49,7 @@ export function filterSiteContentForPublic(
   if (opts.isStaff) return content;
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(content)) {
-    if (!INTERNAL_SET.has(k)) out[k] = v;
+    if (!isInternalSiteContentKey(k)) out[k] = v;
   }
   return out;
 }

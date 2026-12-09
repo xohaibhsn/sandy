@@ -1,4 +1,10 @@
 import { SITE_NAME } from "@/lib/site";
+import {
+  SEO_PAGE_DEFAULT_NAME,
+  categoryTitleWithOverride,
+  pageTitleWithOverride,
+  type SeoPageId,
+} from "@/lib/seoOverrides";
 
 /** Shared stripHtml — keep byte-identical with prior product metadata behaviour. */
 export function stripHtml(html: string): string {
@@ -62,4 +68,50 @@ export function serpDescription(
   return kind === "product"
     ? productSerpDescription(input as ProductSeoInput)
     : blogSerpDescription(input as BlogSeoInput);
+}
+
+export type PageSeoInput = {
+  pageId: Exclude<SeoPageId, "home">;
+  title?: string | null;
+  description?: string | null;
+  /** Fallback when description override is empty (matches layout default). */
+  defaultDescription: string;
+};
+
+export type CategorySeoInput = {
+  name: string;
+  title?: string | null;
+  description?: string | null;
+  categoryDescription?: string | null;
+};
+
+/** Page SERP title — matches applyPageSeoOverride / layout generateMetadata. */
+export function pageSerpTitle(input: PageSeoInput): string {
+  return pageTitleWithOverride(input.pageId, input.title || undefined);
+}
+
+/** Page SERP description — matches storefront when override or default is used. */
+export function pageSerpDescription(input: PageSeoInput): string {
+  const override = (input.description || "").trim();
+  if (override) return override;
+  return input.defaultDescription;
+}
+
+/** Category SERP title — matches applyCategorySeoOverride. */
+export function categorySerpTitle(input: CategorySeoInput): string {
+  return categoryTitleWithOverride(input.name, input.title || undefined);
+}
+
+/** Category SERP description — matches applyCategorySeoOverride. */
+export function categorySerpDescription(input: CategorySeoInput): string {
+  const override = (input.description || "").trim();
+  if (override) return override;
+  const fromCat = (input.categoryDescription || "").trim();
+  if (fromCat) return fromCat;
+  return `Shop ${input.name} at ${SITE_NAME}. Quality products delivered across Pakistan.`;
+}
+
+/** Default name-part for page SERP placeholders in admin. */
+export function pageDefaultNamePart(pageId: Exclude<SeoPageId, "home">): string {
+  return SEO_PAGE_DEFAULT_NAME[pageId];
 }

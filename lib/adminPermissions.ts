@@ -278,7 +278,11 @@ export const SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS: ReadonlySet<string> = new Set([
 ]);
 
 export function isSuperAdminOnlySiteContentKey(key: unknown): boolean {
-  return SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS.has(String(key ?? "").trim());
+  const k = String(key ?? "").trim();
+  if (SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS.has(k)) return true;
+  // CMS-SEO-P2: seo_page_* / seo_category_* — same class as og_default_image (prefix rule).
+  if (k.startsWith("seo_page_") || k.startsWith("seo_category_")) return true;
+  return false;
 }
 
 /** Upload folders (pages/api/upload.ts allow-list) -> required permission. */

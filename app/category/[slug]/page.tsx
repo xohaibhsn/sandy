@@ -5,6 +5,12 @@ import pool, { isDatabaseConfigured } from "@/lib/db";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { hasProductTypeColumn } from "@/lib/productTypes";
+import {
+  applyCategorySeoOverride,
+  overrideFromContentMap,
+  seoCategoryKey,
+} from "@/lib/seoOverrides";
+import { getSiteContentMap } from "@/lib/siteContent";
 import CategoryClient from "./CategoryClient";
 
 type CategoryRow = RowDataPacket & {
@@ -74,24 +80,9 @@ export async function generateMetadata({
     return { title: `Category Not Found | ${SITE_NAME}` };
   }
 
-  const title = `${category.name} | ${SITE_NAME}`;
-  const description =
-    (category.description || "").trim() ||
-    `Shop ${category.name} at ${SITE_NAME}. Quality products delivered across Pakistan.`;
-  const url = `${SITE_URL}/category/${category.slug}`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: SITE_NAME,
-      type: "website",
-    },
-  };
+  const map = await getSiteContentMap();
+  const override = overrideFromContentMap(map, seoCategoryKey(category.id));
+  return applyCategorySeoOverride(category, override);
 }
 
 export default async function CategoryPage({
