@@ -28,8 +28,9 @@ These `.sql` files are for **owner review and a manual run in phpMyAdmin only**.
 | `0011-admin-audit-log.sql` | SANDY-BATCH-20. Creates `admin_audit_log` (append-only admin activity log). Idempotent `CREATE TABLE IF NOT EXISTS` + guarded indexes. No data rows. |
 | `0012-tax-schema.sql` | SANDY-BATCH-53. Creates `tax_classes`, `tax_rates`, `tax_rules`, `order_tax_snapshots` and adds guarded `products.tax_class_id`. Already applied on production on 2026-11-17 via `01-tax-config-migrate.sql` — running it there is a no-op; for fresh databases only. Seeds tax CLASS rows only (no rate rows). Run after 0002. |
 | `0013-product-types.sql` | SANDY-BATCH-72 / PRODUCT-TYPES-01. Adds `products.product_type` (`VARCHAR(20) NOT NULL DEFAULT 'physical'`) and nullable `order_items.product_type` snapshot. Guarded / idempotent (INFORMATION_SCHEMA + PREPARE). No backfill, no data statements. Until applied, the app treats every product as physical. Owner steps: `owner/HOWTO-0013.md`. Run after 0002. |
+| `0014-media-assets.sql` | SANDY-BATCH-83 / CMS-SEO-P5. Creates `media_assets` (url, url_hash UNIQUE, folder, mime, dimensions, alt_text, title, source upload/import). Idempotent `CREATE TABLE IF NOT EXISTS`. No data rows. Until applied, uploads are unchanged and the Media Library tab shows an enablement note. Owner steps: `owner/HOWTO-0014.md`. |
 
-Order: 0001, 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013 (0001 and 0002 are independent of 0003; 0005–0007 depend on 0002; 0006 and 0007 are independent of each other; 0008 needs 0006 + 0002; 0009 needs 0002 + 0007; 0010 needs 0009; 0011 needs 0003 conceptually; 0012 needs 0002; 0013 needs 0002).
+Order: 0001, 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014 (0001 and 0002 are independent of 0003; 0005–0007 depend on 0002; 0006 and 0007 are independent of each other; 0008 needs 0006 + 0002; 0009 needs 0002 + 0007; 0010 needs 0009; 0011 needs 0003 conceptually; 0012 needs 0002; 0013 needs 0002; 0014 is independent of 0013).
 
 ## Intentionally NOT ported from the removed runtime code (owner decision later)
 

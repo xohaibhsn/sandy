@@ -407,6 +407,12 @@ export const ADMIN_ENDPOINT_POLICY: readonly AdminEndpointPolicy[] = [
 
   { route: "/api/upload", method: "POST", permission: "uploads:content" },
   { route: "/api/upload-favicon", method: "POST", permission: "uploads:favicon" },
+
+  // CMS-SEO-P5 media library (migration 0014). List/PATCH: anyone with uploads:content (SA,M,W).
+  // Import: uploads:branding (super_admin only).
+  { route: "/api/admin-media", method: "GET", permission: "uploads:content" },
+  { route: "/api/admin-media", method: "PATCH", permission: "uploads:content" },
+  { route: "/api/admin-media", method: "POST", permission: "uploads:branding" },
 ];
 
 /**

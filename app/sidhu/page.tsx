@@ -37,6 +37,8 @@ import ProductListTable from "../../components/admin/ProductListTable";
 import BlogListTable from "../../components/admin/BlogListTable";
 import StickySaveBar from "../../components/admin/StickySaveBar";
 import ConfirmDialog from "../../components/admin/ConfirmDialog";
+import MediaLibrary from "../../components/admin/MediaLibrary";
+import MediaPickerModal from "../../components/admin/MediaPickerModal";
 import { isFormDirty, snapshotForm } from "@/lib/formDirty";
 import { clearBlogDraft, formatDraftTime, readBlogDraft, writeBlogDraft } from "@/lib/blogLocalDraft";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
@@ -225,7 +227,7 @@ const styles = `
   }
 `;
 
-type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
+type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"media"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
 type StoreCategory = { id:number; name:string; slug:string; description:string; image:string; parent_id:number|null; active:number; sort_order:number; };
 type AdminRole = "super_admin"|"manager"|"writer";
 type OrderStatus = "pending"|"confirmed"|"ready_for_pickup"|"dispatched"|"delivered"|"cancelled";
@@ -393,6 +395,8 @@ export default function AdminPage() {
   const [blogMsg, setBlogMsg] = useState("");
   const [blogModal, setBlogModal] = useState<BlogPost|"new"|null>(null);
   const [featImgUploading, setFeatImgUploading] = useState(false);
+  const [mediaLibOn, setMediaLibOn] = useState(false);
+  const [mediaPickerFor, setMediaPickerFor] = useState<null | "product" | "category" | "blog">(null);
   const editorRef = useRef<HTMLDivElement>(null);
   const defaultBlog = { title:"", slug:"", excerpt:"", content:"", category:"Guides", emoji:"📝", badge:"guide", badgeText:"Guide", featured_image:"", meta_title:"", meta_description:"", focus_keyword:"", status:"published" as "published"|"draft", featured:false, canonical_url:"", faqs:[] as Array<{question:string;answer:string}> };
   const [editBlog, setEditBlog] = useState<typeof defaultBlog>(defaultBlog);
@@ -710,6 +714,13 @@ export default function AdminPage() {
     })();
   }, [loggedIn, adminRole, loadOrders, loadPendingBadge, loadRecentOrders, loadCustomers, loadProducts, loadCategories, loadBlog, loadCoupons, loadSections, loadFaqs, loadStaff]);
 
+  useEffect(() => {
+    if (!loggedIn) return;
+    fetch("/api/admin-media?page=1", { credentials: "same-origin" })
+      .then((r) => r.json())
+      .then((d) => setMediaLibOn(!!d?.enabled))
+      .catch(() => setMediaLibOn(false));
+  }, [loggedIn]);
 
   // Refresh all site_content (incl. OG + WhatsApp icon) when Site Settings opens
   useEffect(() => {
@@ -1550,6 +1561,7 @@ export default function AdminPage() {
                   {imageUploading ? "Uploading..." : "Upload Image"}
                   <input type="file" accept="image/*" style={{display:"none"}} onChange={e => e.target.files?.[0] && handleProductImage(e.target.files[0])} disabled={imageUploading} />
                 </label>
+                {mediaLibOn && <button type="button" style={{cursor:"pointer",background:"rgba(139,0,255,0.08)",border:"1px solid rgba(139,0,255,0.35)",padding:"8px 14px",borderRadius:8,fontSize:13,color:"#5B21B6"}} onClick={() => setMediaPickerFor("product")}>Choose from library</button>}
                 {editProduct.image && <button style={{background:"none",border:"none",color:"rgba(255,100,100,0.7)",cursor:"pointer",fontSize:13}} onClick={() => setEditProduct(p=>({...p,image:""}))}>Remove</button>}
               </div>
             </div>
@@ -1630,6 +1642,7 @@ export default function AdminPage() {
                   {catImgUploading ? "Uploading..." : "Upload Image"}
                   <input type="file" accept="image/*" style={{display:"none"}} onChange={e => e.target.files?.[0] && handleCategoryImage(e.target.files[0])} disabled={catImgUploading} />
                 </label>
+                {mediaLibOn && <button type="button" style={{cursor:"pointer",background:"rgba(139,0,255,0.08)",border:"1px solid rgba(139,0,255,0.35)",padding:"8px 14px",borderRadius:8,fontSize:13,color:"#5B21B6"}} onClick={() => setMediaPickerFor("category")}>Choose from library</button>}
                 {editCategory.image && <button style={{background:"none",border:"none",color:"rgba(255,100,100,0.7)",cursor:"pointer",fontSize:13}} onClick={() => setEditCategory(c=>({...c,image:""}))}>Remove</button>}
               </div>
             </div>
@@ -1668,6 +1681,7 @@ export default function AdminPage() {
                   {featImgUploading?"Uploading...":"Upload Image"}
                   <input type="file" accept="image/*" style={{display:"none"}} onChange={e=>e.target.files?.[0]&&handleFeatImg(e.target.files[0])} disabled={featImgUploading} />
                 </label>
+                {mediaLibOn && <button type="button" style={{cursor:"pointer",background:"rgba(139,0,255,0.08)",border:"1px solid rgba(139,0,255,0.35)",padding:"7px 12px",borderRadius:8,fontSize:13,color:"#5B21B6"}} onClick={() => setMediaPickerFor("blog")}>Choose from library</button>}
                 {editBlog.featured_image && <button type="button" style={{background:"none",border:"none",color:"rgba(255,100,100,0.7)",cursor:"pointer",fontSize:12}} onClick={()=>setEditBlog(p=>({...p,featured_image:""}))}>Remove</button>}
               </div>
             </div>
@@ -1775,6 +1789,7 @@ export default function AdminPage() {
                 {tab==="categories" && <>Manage <span>Categories</span></>}
                 {tab==="customers" && <>Customer <span>Data</span></>}
                 {tab==="blog" && <>Manage <span>Blog</span></>}
+                {tab==="media" && <>Media <span>Library</span></>}
                 {tab==="coupons" && <>Manage <span>Coupons</span></>}
                 {tab==="builder" && <>Page <span>Builder</span></>}
                 {tab==="faqadmin" && <>Manage <span>FAQs</span></>}
@@ -2458,6 +2473,7 @@ export default function AdminPage() {
           {tab==="tax" && adminRole==="super_admin" && <TaxSettingsPanel />}
 
           {/* 📋 ACTIVITY LOG (super_admin / audit:view; API enforces too) */}
+          {tab==="media" && (adminRole==="super_admin"||adminRole==="manager"||adminRole==="writer") && <MediaLibrary isSuperAdmin={adminRole==="super_admin"} />}
           {tab==="activity" && adminRole==="super_admin" && <ActivityLogPanel />}
 
           {/* 🔒 MY ACCOUNT SECURITY (all signed-in roles; APIs enforce) */}
@@ -3306,6 +3322,16 @@ export default function AdminPage() {
           )}
         </main>
       </div>
+      <MediaPickerModal
+        open={mediaPickerFor != null}
+        onClose={() => setMediaPickerFor(null)}
+        onSelect={(asset) => {
+          if (mediaPickerFor === "product") setEditProduct((p) => ({ ...p, image: asset.url }));
+          if (mediaPickerFor === "category") setEditCategory((c) => ({ ...c, image: asset.url }));
+          if (mediaPickerFor === "blog") setEditBlog((p) => ({ ...p, featured_image: asset.url }));
+          setMediaPickerFor(null);
+        }}
+      />
     </>
   );
 }

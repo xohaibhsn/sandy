@@ -10,6 +10,10 @@ import {
 import type { AdminSession } from '../../lib/adminAuth';
 import pool from '../../lib/db';
 import { recordAudit } from '../../lib/auditLog';
+import {
+  createdByFromSession,
+  recordMediaAssetOnUpload,
+} from '../../lib/mediaAssets';
 
 export const config = {
   api: { bodyParser: { sizeLimit: '10mb' } },
@@ -157,6 +161,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       const result = await cloudinary.uploader.upload(safeFile, uploadOptions);
       await auditUpload(req, session, cloudinaryFolder, safeFile, name, 'cloudinary');
+      // Best-effort library record (non-private folders only). Never fails the upload.
+      const mimeFromResult =
+        typeof result.format === 'string' ? `image/${result.format}` : null;
+      await recordMediaAssetOnUpload(pool, {
+        url: result.secure_url,
+        folder: cloudinaryFolder,
+        publicId: typeof result.public_id === 'string' ? result.public_id : null,
+        mime: mimeFromResult,
+        width: typeof result.width === 'number' ? result.width : null,
+        height: typeof result.height === 'number' ? result.height : null,
+        bytes: typeof result.bytes === 'number' ? result.bytes : null,
+        createdBy: createdByFromSession(session),
+      });
       return res.status(200).json({ path: result.secure_url });
     }
 
@@ -175,14 +192,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const webpName = safeName.replace(/\.[^.]+$/, '.webp');
         await sharp(inputBuffer).resize(800, 800, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(uploadsDir, webpName));
         await auditUpload(req, session, cloudinaryFolder, safeFile, name, 'local');
-        return res.status(200).json({ path: `/uploads/${webpName}` });
+        const localPath = `/uploads/${webpName}`;
+        await recordMediaAssetOnUpload(pool, {
+          url: localPath,
+          folder: cloudinaryFolder,
+          mime: 'image/webp',
+          createdBy: createdByFromSession(session),
+        });
+        return res.status(200).json({ path: localPath });
       } catch { /* sharp not available, fall through */ }
     }
 
     fs.writeFileSync(path.join(uploadsDir, safeName), base64Data, 'base64');
     await auditUpload(req, session, cloudinaryFolder, safeFile, name, 'local');
     const sub = localSub ? `${localSub}/` : '';
-    return res.status(200).json({ path: `/uploads/${sub}${safeName}` });
+    const localPath = `/uploads/${sub}${safeName}`;
+    await recordMediaAssetOnUpload(pool, {
+      url: localPath,
+      folder: cloudinaryFolder,
+      createdBy: createdByFromSession(session),
+    });
+    return res.status(200).json({ path: localPath });
 
   } catch (error: unknown) {
     console.error('[api/upload] request failed', (error as { code?: unknown } | null | undefined)?.code || 'unknown');

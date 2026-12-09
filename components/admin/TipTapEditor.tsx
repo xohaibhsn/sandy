@@ -11,11 +11,14 @@ import Placeholder from "@tiptap/extension-placeholder";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useCallback, useState, useEffect } from "react";
 import { isInternalHref, linkMarkAttrs } from "@/lib/seoLinks";
+import MediaPickerModal, { type MediaPickerAsset } from "./MediaPickerModal";
 
 interface TipTapEditorProps {
   content: string;
   onChange: (html: string) => void;
   placeholder?: string;
+  /** When true, show "Insert from library" (blog content). Default true. */
+  enableLibrary?: boolean;
 }
 
 type EditorMode = "visual" | "html";
@@ -104,12 +107,13 @@ const Sep = () => (
   <div style={{ width: 1, background: "#E5E5E5", margin: "2px 4px", alignSelf: "stretch" }} />
 );
 
-export default function TipTapEditor({ content, onChange, placeholder = "Write your blog post..." }: TipTapEditorProps) {
+export default function TipTapEditor({ content, onChange, placeholder = "Write your blog post...", enableLibrary = true }: TipTapEditorProps) {
   const [mode, setMode] = useState<EditorMode>("visual");
   const [linkUrl, setLinkUrl] = useState("");
   const [showLinkInput, setShowLinkInput] = useState(false);
   const [imgUrl, setImgUrl] = useState("");
   const [showImgInput, setShowImgInput] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
 
   const editor = useEditor({
     extensions: [
@@ -183,6 +187,12 @@ export default function TipTapEditor({ content, onChange, placeholder = "Write y
     setImgUrl(""); setShowImgInput(false);
   }, [editor, imgUrl]);
 
+  const insertFromLibrary = useCallback((asset: MediaPickerAsset) => {
+    if (!editor) return;
+    editor.chain().focus().setImage({ src: asset.url, alt: asset.alt_text || "" }).run();
+    setLibraryOpen(false);
+  }, [editor]);
+
   if (!editor) return null;
 
   const charCount = editor.storage.characterCount?.characters?.() ?? 0;
@@ -191,6 +201,9 @@ export default function TipTapEditor({ content, onChange, placeholder = "Write y
 
   return (
     <div style={{ border: "1px solid #E5E5E5", borderRadius: 10, overflow: "hidden", background: "#FFFFFF" }}>
+      {enableLibrary ? (
+        <MediaPickerModal open={libraryOpen} onClose={() => setLibraryOpen(false)} onSelect={insertFromLibrary} />
+      ) : null}
       {/* Mode selector */}
       <div style={{ padding: "8px 10px", borderBottom: "1px solid #E5E5E5", background: "#F3F4F6", display: "flex", gap: 6, alignItems: "center" }}>
         <button
@@ -271,6 +284,9 @@ export default function TipTapEditor({ content, onChange, placeholder = "Write y
 
             {/* Image */}
             <ToolBtn active={showImgInput} onClick={() => { setShowLinkInput(false); setShowImgInput(v => !v); }} title="Insert Image">🖼️</ToolBtn>
+            {enableLibrary ? (
+              <ToolBtn active={libraryOpen} onClick={() => { setShowLinkInput(false); setShowImgInput(false); setLibraryOpen(true); }} title="Insert from library">📚</ToolBtn>
+            ) : null}
 
             {/* HR */}
             <ToolBtn active={false} onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal Rule">—</ToolBtn>

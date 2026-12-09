@@ -94,6 +94,9 @@ Method rows below are machine-checked by `tests/admin-rbac-policy.test.mjs` and
 | `/api/admin-pickup-points` | DELETE | — | n/a (BATCH-17) | `settings:shipping` | SA | NEW (BATCH-17) |
 | `/api/upload` | POST | — | requireAdmin -> SA,M,W (any folder, finding 7) | `uploads:content` (+ per-folder, section 5) | SA,M,W | TIGHTENED for non-default folders |
 | `/api/upload-favicon` | POST | — | requireAdmin -> SA,M,W (finding 7) | `uploads:favicon` | SA | TIGHTENED (manager/writer 403) |
+| `/api/admin-media` | GET | — | n/a (BATCH-83) | `uploads:content` | SA,M,W | NEW (CMS-SEO-P5 media library list/usage) |
+| `/api/admin-media` | PATCH | — | n/a (BATCH-83) | `uploads:content` | SA,M,W | NEW (CMS-SEO-P5 alt/title) |
+| `/api/admin-media` | POST | — | n/a (BATCH-83) | `uploads:branding` | SA | NEW (CMS-SEO-P5 import_existing) |
 
 No `pages/api` route still imports `requireAdmin` / `requireRole` directly (checked by the policy test).
 Explicit role enforcement was MISSING (finding 7: `requireAdmin` accepts all roles) on: admin-products GET,
