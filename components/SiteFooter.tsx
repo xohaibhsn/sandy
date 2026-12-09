@@ -2,6 +2,8 @@
 
 import { cmsText, useSiteContent } from "@/hooks/useSiteContent";
 import { FOOTER_COPY, SITE_NAME, SITE_NAME_CAPS } from "@/lib/site";
+import { parseMenuJson } from "@/lib/menus";
+import Link from "next/link";
 
 export default function SiteFooter() {
   const sc = useSiteContent();
@@ -11,6 +13,7 @@ export default function SiteFooter() {
   const ig = cmsText(sc, "social_instagram", "");
   const fb = cmsText(sc, "social_facebook", "");
   const tt = cmsText(sc, "social_tiktok", "");
+  const customMenu = parseMenuJson(sc?.menu_footer_json, "footer");
 
   return (
     <>
@@ -72,11 +75,37 @@ export default function SiteFooter() {
           {tagline ? <div className="site-footer-tag">{tagline}</div> : null}
         </div>
         <ul className="site-footer-links">
+          {customMenu ? (
+            customMenu.map((item, index) => {
+              const isExternal = /^https:\/\//i.test(item.href);
+              if (isExternal) {
+                return (
+                  <li key={`f-ext-${index}`}>
+                    <a
+                      href={item.href}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              }
+              return (
+                <li key={`f-int-${index}`}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              );
+            })
+          ) : (
+            <>
           <li><a href="/privacy-policy">{cmsText(sc, "footer_privacy", "Privacy Policy")}</a></li>
           <li><a href="/terms">{cmsText(sc, "footer_terms", "Terms & Conditions")}</a></li>
           <li><a href="/refund-policy">{cmsText(sc, "footer_refund", "Refund Policy")}</a></li>
           <li><a href="/shipping-policy">{cmsText(sc, "footer_shipping", "Shipping Policy")}</a></li>
           <li><a href="/faq">{cmsText(sc, "footer_faq", "FAQ")}</a></li>
+            </>
+          )}
         </ul>
         {(ig || fb || tt) ? (
           <div className="site-footer-social">

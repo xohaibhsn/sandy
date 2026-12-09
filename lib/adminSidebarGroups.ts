@@ -11,6 +11,7 @@ export type SidhuNavTabId =
   | "customers"
   | "blog"
   | "media"
+  | "menus"
   | "coupons"
   | "builder"
   | "faqadmin"
@@ -134,6 +135,12 @@ export const SIDEBAR_GROUPS: SidebarGroupDef[] = [
         label: "FAQs",
         roles: ["super_admin", "manager"],
       },
+      {
+        id: "menus",
+        icon: "🔗",
+        label: "Menus",
+        roles: ["super_admin"],
+      },
     ],
   },
   {
@@ -199,6 +206,7 @@ export const ALL_SIDEBAR_TAB_IDS: SidhuNavTabId[] = [
   "builder",
   "blog",
   "media",
+  "menus",
   "faqadmin",
   "redirects",
   "settings",

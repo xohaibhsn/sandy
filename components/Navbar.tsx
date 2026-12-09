@@ -7,6 +7,7 @@ import { cmsText, useSiteContent } from "@/hooks/useSiteContent";
 import { SITE_NAME, SITE_NAME_CAPS } from "@/lib/site";
 import { CUSTOMER_TEXTS } from "@/lib/customerTexts";
 import ThemeToggle from "@/components/ThemeToggle";
+import { parseMenuJson, type MenuItem } from "@/lib/menus";
 
 export interface NavbarProps {
   logoUrl?: string;
@@ -84,6 +85,61 @@ export default function Navbar({
   const close = () => {
     setMenuOpen(false);
     setCatsOpen(false);
+  };
+
+  const customMenu = parseMenuJson(sc?.menu_header_json, "header");
+
+  const renderCustomItem = (item: MenuItem, index: number) => {
+    if (item.kind === "categories") {
+      if (categories.length === 0) return null;
+      return (
+        <li
+          key={`cat-${index}`}
+          className={`nav-cats ${catsOpen ? "open" : ""}`}
+          onMouseEnter={() => setCatsOpen(true)}
+          onMouseLeave={() => setCatsOpen(false)}
+        >
+          <button
+            type="button"
+            className="nav-cats-trigger"
+            aria-expanded={catsOpen}
+            aria-haspopup="true"
+            onClick={() => setCatsOpen((v) => !v)}
+          >
+            {item.label || "Categories"}
+          </button>
+          <div className="nav-cats-panel" role="menu">
+            {categories.map((c) => (
+              <a key={c.slug} href={`/category/${c.slug}`} onClick={close} role="menuitem">
+                {c.name}
+              </a>
+            ))}
+          </div>
+        </li>
+      );
+    }
+    const isExternal = /^https:\/\//i.test(item.href);
+    if (isExternal) {
+      return (
+        <li key={`ext-${index}`}>
+          <a
+            href={item.href}
+            onClick={close}
+            target={item.newTab ? "_blank" : undefined}
+            rel="noopener noreferrer"
+          >
+            {item.label}
+          </a>
+        </li>
+      );
+    }
+    return (
+      <li key={`int-${index}`}>
+        <Link href={item.href} onClick={close}>
+          {item.label}
+        </Link>
+      </li>
+    );
   };
 
   const logoEl = logo ? (
@@ -189,6 +245,33 @@ export default function Navbar({
       <nav className="site-nav">
         {logoEl}
         <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+          {customMenu ? (
+            <>
+              {customMenu.map((item, index) => renderCustomItem(item, index))}
+              {accountsOn && (
+                <li>
+                  <a href={signedIn ? "/account" : "/account/login"} onClick={close}>
+                    {signedIn ? CUSTOMER_TEXTS.NAV_ACCOUNT : CUSTOMER_TEXTS.NAV_LOGIN}
+                  </a>
+                </li>
+              )}
+              {cta === "cart" && (
+                <li>
+                  <a href="/cart" className="nav-cta" onClick={close}>
+                    {cmsText(sc, "nav_cart_label", "Cart")}{cartCount > 0 ? ` (${cartCount})` : ""}
+                  </a>
+                </li>
+              )}
+              {cta === "shop" && (
+                <li>
+                  <a href={shopHref} className="nav-cta" onClick={close}>
+                    {cmsText(sc, "nav_shop_label", "Shop Now")}
+                  </a>
+                </li>
+              )}
+            </>
+          ) : (
+            <>
           <li><Link href="/" onClick={close}>{cmsText(sc, "nav_home", "Home")}</Link></li>
           <li><Link href="/products" onClick={close}>{cmsText(sc, "nav_products", "Products")}</Link></li>
           {categories.length > 0 && (
@@ -238,6 +321,8 @@ export default function Navbar({
                 {cmsText(sc, "nav_shop_label", "Shop Now")}
               </a>
             </li>
+          )}
+            </>
           )}
         </ul>
         <div className="nav-end">

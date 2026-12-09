@@ -39,6 +39,7 @@ import StickySaveBar from "../../components/admin/StickySaveBar";
 import ConfirmDialog from "../../components/admin/ConfirmDialog";
 import MediaLibrary from "../../components/admin/MediaLibrary";
 import MediaPickerModal from "../../components/admin/MediaPickerModal";
+import MenuEditor from "../../components/admin/MenuEditor";
 import { isFormDirty, snapshotForm } from "@/lib/formDirty";
 import { clearBlogDraft, formatDraftTime, readBlogDraft, writeBlogDraft } from "@/lib/blogLocalDraft";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
@@ -227,7 +228,7 @@ const styles = `
   }
 `;
 
-type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"media"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
+type Tab = "dashboard"|"orders"|"products"|"categories"|"customers"|"blog"|"media"|"menus"|"settings"|"pages"|"redirects"|"coupons"|"builder"|"faqadmin"|"staff"|"tax"|"activity"|"security";
 type StoreCategory = { id:number; name:string; slug:string; description:string; image:string; parent_id:number|null; active:number; sort_order:number; };
 type AdminRole = "super_admin"|"manager"|"writer";
 type OrderStatus = "pending"|"confirmed"|"ready_for_pickup"|"dispatched"|"delivered"|"cancelled";
@@ -1790,6 +1791,7 @@ export default function AdminPage() {
                 {tab==="customers" && <>Customer <span>Data</span></>}
                 {tab==="blog" && <>Manage <span>Blog</span></>}
                 {tab==="media" && <>Media <span>Library</span></>}
+                {tab==="menus" && <>Storefront <span>Menus</span></>}
                 {tab==="coupons" && <>Manage <span>Coupons</span></>}
                 {tab==="builder" && <>Page <span>Builder</span></>}
                 {tab==="faqadmin" && <>Manage <span>FAQs</span></>}
@@ -2474,6 +2476,7 @@ export default function AdminPage() {
 
           {/* 📋 ACTIVITY LOG (super_admin / audit:view; API enforces too) */}
           {tab==="media" && (adminRole==="super_admin"||adminRole==="manager"||adminRole==="writer") && <MediaLibrary isSuperAdmin={adminRole==="super_admin"} />}
+          {tab==="menus" && adminRole==="super_admin" && <MenuEditor />}
           {tab==="activity" && adminRole==="super_admin" && <ActivityLogPanel />}
 
           {/* 🔒 MY ACCOUNT SECURITY (all signed-in roles; APIs enforce) */}

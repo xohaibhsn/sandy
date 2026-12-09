@@ -70,6 +70,10 @@ import {
   isThemeContentKey,
   validateThemeSetting,
 } from '../../lib/theme';
+import {
+  isMenuContentKey,
+  validateMenuSetting,
+} from '../../lib/menus';
 
 export class ContentValidationError extends Error {
   constructor(message: string) {
@@ -158,6 +162,14 @@ function persistSiteContentValue(
 
   if (isThemeContentKey(key)) {
     const parsed = validateThemeSetting(key, value);
+    if (!parsed.ok) {
+      throw new ContentValidationError(parsed.error);
+    }
+    return parsed.value;
+  }
+
+  if (isMenuContentKey(key)) {
+    const parsed = validateMenuSetting(key, value);
     if (!parsed.ok) {
       throw new ContentValidationError(parsed.error);
     }

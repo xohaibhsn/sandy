@@ -272,6 +272,9 @@ export const SUPER_ADMIN_ONLY_SITE_CONTENT_KEYS: ReadonlySet<string> = new Set([
   "theme_dark_mode",
   // PRODUCT-TYPES-01: allow COD when the cart includes digital items (default off).
   "digital_cod_enabled",
+  // CMS-SEO-P6: header/footer menus — Menus tab is super_admin only (public keys, not internal).
+  "menu_header_json",
+  "menu_footer_json",
 ]);
 
 export function isSuperAdminOnlySiteContentKey(key: unknown): boolean {
