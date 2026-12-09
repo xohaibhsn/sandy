@@ -33,6 +33,12 @@ import OrderToolsSettingsPanel from "../../components/admin/OrderToolsSettingsPa
 import ThemeSettingsPanel from "../../components/admin/ThemeSettingsPanel";
 import ProductTypeField from "../../components/admin/ProductTypeField";
 import SeoPanel from "../../components/admin/SeoPanel";
+import ProductListTable from "../../components/admin/ProductListTable";
+import BlogListTable from "../../components/admin/BlogListTable";
+import StickySaveBar from "../../components/admin/StickySaveBar";
+import ConfirmDialog from "../../components/admin/ConfirmDialog";
+import { isFormDirty, snapshotForm } from "@/lib/formDirty";
+import { clearBlogDraft, formatDraftTime, readBlogDraft, writeBlogDraft } from "@/lib/blogLocalDraft";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
 import BlacklistPanel, { CustomerBlockButton } from "../../components/admin/BlacklistPanel";
 import DashboardCards from "../../components/admin/DashboardCards";
@@ -390,6 +396,11 @@ export default function AdminPage() {
   const editorRef = useRef<HTMLDivElement>(null);
   const defaultBlog = { title:"", slug:"", excerpt:"", content:"", category:"Guides", emoji:"📝", badge:"guide", badgeText:"Guide", featured_image:"", meta_title:"", meta_description:"", focus_keyword:"", status:"published" as "published"|"draft", featured:false, canonical_url:"", faqs:[] as Array<{question:string;answer:string}> };
   const [editBlog, setEditBlog] = useState<typeof defaultBlog>(defaultBlog);
+  const [productSnap, setProductSnap] = useState<typeof editProduct | null>(null);
+  const [blogSnap, setBlogSnap] = useState<typeof defaultBlog | null>(null);
+  const [editorGuard, setEditorGuard] = useState<null | { kind: "discard-product" | "discard-blog" | "restore-blog"; message: string; draft?: { savedAt: number; form: Record<string, unknown> } }>(null);
+  const productDirty = !!(productModal && productSnap && isFormDirty(productSnap, editProduct));
+  const blogDirty = !!(blogModal && blogSnap && isFormDirty(blogSnap, editBlog));
 
   // Site Content
   const [siteContent, setSiteContent] = useState<Record<string,string>>({});
@@ -1056,6 +1067,16 @@ export default function AdminPage() {
     if (html) setEditBlog(p=>({...p, content: html}));
   }, []);
 
+  const requestCloseProduct = () => { if (productDirty) setEditorGuard({ kind: "discard-product", message: "Discard unsaved changes?" }); else { setProductModal(null); setProductSnap(null); } };
+  const requestCloseBlog = () => { if (blogDirty) setEditorGuard({ kind: "discard-blog", message: "Discard unsaved changes?" }); else { setBlogModal(null); setBlogSnap(null); } };
+  const offerBlogRestore = (id: number | "new") => { try { const draft = readBlogDraft(window.localStorage, id); if (draft) setEditorGuard({ kind: "restore-blog", message: `Restore unsaved draft from ${formatDraftTime(draft.savedAt)}?`, draft }); } catch {} };
+  useEffect(() => {
+    if (!blogModal || !blogDirty) return;
+    const id = blogModal === "new" ? "new" as const : (blogModal as BlogPost).id;
+    const tick = () => { try { writeBlogDraft(window.localStorage, id, { ...editBlog }); } catch {} };
+    const t = window.setInterval(tick, 10000); const d = window.setTimeout(tick, 800);
+    return () => { window.clearInterval(t); window.clearTimeout(d); };
+  }, [blogModal, blogDirty, editBlog]);
   const saveBlog = async () => {
     const content = editorRef.current?.innerHTML || editBlog.content;
     const payload = { ...editBlog, content };
@@ -1067,7 +1088,8 @@ export default function AdminPage() {
     });
     if (res.ok) {
       setBlogMsg(isNew ? "✅ Post published!" : "✅ Post updated!");
-      setBlogModal(null);
+      try { clearBlogDraft(window.localStorage, isNew ? "new" : (blogModal as BlogPost).id); } catch {}
+      setBlogModal(null); setBlogSnap(null);
       await loadBlog();
     } else {
       setBlogMsg(`❌ ${res.errorMessage || "Save failed"}`);
@@ -1182,7 +1204,7 @@ export default function AdminPage() {
       });
       if (!res.ok) { setAdminBanner(res.errorMessage || "Could not save product."); return; }
     }
-    setProductModal(null);
+    setProductModal(null); setProductSnap(null);
     await loadProducts();
   };
 
@@ -1191,14 +1213,16 @@ export default function AdminPage() {
     const tracked = !(p.track_inventory === 0 || p.track_inventory === false || p.track_inventory === "0");
     const qtyRaw = p.stock_quantity;
     const qtyNum = qtyRaw === null || qtyRaw === undefined || qtyRaw === "" ? 0 : Number(qtyRaw);
-    setEditProduct({ name:p.name||"", slug:p.slug||toSlug(p.name||""), category:p.category||defaultProductCategory(), price:rawPrice, track_inventory: tracked ? 1 : 0, stock_quantity: tracked ? (Number.isFinite(qtyNum) ? qtyNum : 0) : null, image:p.image||"", short_description:p.short_description||"", full_description:p.full_description||"", features:p.features||"", seo_title:p.seo_title||"", meta_description:p.meta_description||"", focus_keyword:p.focus_keyword||"", active: (p.active === 0 || p.active === false || p.active === "0") ? 0 : 1, tax_class_id: p.tax_class_id != null && Number(p.tax_class_id) > 0 ? String(p.tax_class_id) : "", requires_shipping: (p.requires_shipping === 0 || p.requires_shipping === false || p.requires_shipping === "0") ? 0 : 1, product_type: (p.product_type === "digital" || p.product_type === "service") ? p.product_type : "physical" });
+    const next = { name:p.name||"", slug:p.slug||toSlug(p.name||""), category:p.category||defaultProductCategory(), price:rawPrice, track_inventory: tracked ? 1 : 0, stock_quantity: tracked ? (Number.isFinite(qtyNum) ? qtyNum : 0) : null, image:p.image||"", short_description:p.short_description||"", full_description:p.full_description||"", features:p.features||"", seo_title:p.seo_title||"", meta_description:p.meta_description||"", focus_keyword:p.focus_keyword||"", active: (p.active === 0 || p.active === false || p.active === "0") ? 0 : 1, tax_class_id: p.tax_class_id != null && Number(p.tax_class_id) > 0 ? String(p.tax_class_id) : "", requires_shipping: (p.requires_shipping === 0 || p.requires_shipping === false || p.requires_shipping === "0") ? 0 : 1, product_type: (p.product_type === "digital" || p.product_type === "service") ? p.product_type : "physical" };
+    setEditProduct(next); setProductSnap(snapshotForm(next));
     void loadTaxClassOptions();
     if (categories.length === 0) void loadCategories();
     setProductModal(p);
   };
 
   const openNewProduct = () => {
-    setEditProduct({ name:"", slug:"", category:defaultProductCategory(), price:"", track_inventory:1, stock_quantity:0, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1, tax_class_id:"", requires_shipping:1, product_type:"physical" });
+    const next = { name:"", slug:"", category:defaultProductCategory(), price:"", track_inventory:1, stock_quantity:0, image:"", short_description:"", full_description:"", features:"", seo_title:"", meta_description:"", focus_keyword:"", active:1, tax_class_id:"", requires_shipping:1, product_type:"physical" };
+    setEditProduct(next); setProductSnap(snapshotForm(next));
     void loadTaxClassOptions();
     if (categories.length === 0) void loadCategories();
     setProductModal("new");
@@ -1392,7 +1416,7 @@ export default function AdminPage() {
 
       {/* PRODUCT MODAL */}
       {productModal && (
-        <div className="modal-overlay">
+        <div className="modal-overlay" onClick={requestCloseProduct}>
           <div className="modal modal-product" onMouseDown={(e)=>e.stopPropagation()} onClick={(e)=>e.stopPropagation()}>
             <div className="modal-title">{productModal === "new" ? "Add New Product" : "Edit Product"}</div>
 
@@ -1559,10 +1583,7 @@ export default function AdminPage() {
               <label htmlFor="product-active" style={{margin:0}}>Active (visible on the public site)</label>
             </div>
 
-            <div className="modal-actions">
-              <button className="modal-cancel" onClick={() => setProductModal(null)}>Cancel</button>
-              <button className="modal-save" onClick={saveProduct} disabled={imageUploading}>Save Product</button>
-            </div>
+            <StickySaveBar dirty={productDirty} saveLabel="Save Product" onSave={() => { void saveProduct(); }} onCancel={requestCloseProduct} saveDisabled={imageUploading} viewHref={productModal !== "new" && editProduct.active !== 0 && editProduct.slug ? `${SITE_URL}/products/${editProduct.slug}` : null} />
           </div>
         </div>
       )}
@@ -1630,7 +1651,7 @@ export default function AdminPage() {
 
       {/* BLOG MODAL — Rich Editor */}
       {blogModal && (
-        <div className="modal-overlay">
+        <div className="modal-overlay" onClick={requestCloseBlog}>
           <div className="modal modal-blog" onMouseDown={(e)=>e.stopPropagation()} onClick={(e)=>e.stopPropagation()}>
             <div className="modal-title">{blogModal==="new"?"New Blog Post":"Edit Blog Post"}</div>
 
@@ -1709,16 +1730,12 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="modal-actions" style={{marginTop:"20px"}}>
-              <button className="modal-cancel" onClick={()=>setBlogModal(null)}>Cancel</button>
-              <button className="modal-save" onClick={saveBlog} disabled={!editBlog.title}>
-                {editBlog.status==="published"?"Publish Post":"Save Draft"}
-              </button>
-            </div>
+            <StickySaveBar dirty={blogDirty} saveLabel={editBlog.status==="published"?"Publish Post":"Save Draft"} onSave={() => { void saveBlog(); }} onCancel={requestCloseBlog} saveDisabled={!editBlog.title} viewHref={blogModal !== "new" && editBlog.status==="published" && editBlog.slug ? `${SITE_URL}/blog/${editBlog.slug}` : null} />
           </div>
         </div>
       )}
 
+      <ConfirmDialog open={!!editorGuard} title={editorGuard?.kind==="restore-blog"?"Restore draft":"Unsaved changes"} message={editorGuard?.message||""} confirmLabel={editorGuard?.kind==="restore-blog"?"Restore":"Discard"} cancelLabel={editorGuard?.kind==="restore-blog"?"Discard":"Keep editing"} tone="danger" onCancel={()=>{ if(editorGuard?.kind==="restore-blog"){ const id=blogModal==="new"?"new":(blogModal as BlogPost).id; try{clearBlogDraft(window.localStorage,id);}catch{} } setEditorGuard(null); }} onConfirm={()=>{ const g=editorGuard; setEditorGuard(null); if(!g) return; if(g.kind==="discard-product"){ setProductModal(null); setProductSnap(null); } else if(g.kind==="discard-blog"){ const id=blogModal==="new"?"new":(blogModal as BlogPost)?.id; try{clearBlogDraft(window.localStorage, (id === "new" || typeof id === "number") ? id : "new");}catch{} setBlogModal(null); setBlogSnap(null); } else if(g.kind==="restore-blog" && g.draft?.form){ const d=g.draft; setEditBlog((p)=>({...p, ...(d.form as Partial<typeof defaultBlog>)})); setTimeout(()=>{ if(editorRef.current && d.form.content!=null) editorRef.current.innerHTML=String(d.form.content); },50); } }} />
       {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
       {adminDropOpen && <div style={{position:"fixed",inset:0,zIndex:199}} onClick={() => setAdminDropOpen(false)} />}
 
@@ -2037,46 +2054,7 @@ export default function AdminPage() {
                 <div data-products-loading="1" style={{padding:"24px 20px",color:"#666",fontSize:13}}>Loading products…</div>
               )}
               {!productsError && productsReady && (
-              <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Inventory</th><th>Status</th><th>Actions</th></tr></thead>
-                  <tbody>
-                    {products.length === 0 && (
-                      <tr><td colSpan={7} data-products-empty="1" style={{textAlign:"center",color:"#999",padding:"24px"}}>No products in the database yet. Click + Add Product.</td></tr>
-                    )}
-                    {products.map(p => (
-                      <tr key={p.id} data-product-id={String(p.id)}>
-                        <td>
-                          <div className="product-thumb">
-                            {p.image
-                              ? <img src={p.image} alt="" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:8}} />
-                              : (p.emoji || "📦")}
-                          </div>
-                        </td>
-                        <td style={{fontWeight:600}}>{p.name}{(p.product_type==="digital"||p.product_type==="service")?<span data-product-type-badge={p.product_type} style={{marginLeft:8,fontSize:11,opacity:0.75}}>{p.product_type==="digital"?"Digital":"Service"}</span>:null}</td>
-                        <td><span style={{background:"rgba(139,0,255,0.1)",border:"1px solid rgba(139,0,255,0.2)",padding:"3px 10px",borderRadius:"10px",fontSize:"12px"}}>{p.category}</span></td>
-                        <td style={{fontWeight:700,color:"#5B21B6"}}>{formatPrice(parsePrice(p.price))}</td>
-                        <td>{(p.track_inventory === 0 || p.track_inventory === false || p.track_inventory === "0") ? "Inventory: Not tracked" : ("Stock: " + String(p.stock_quantity ?? 0))}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className={`status-badge ${p.active === 0 || p.active === false || p.active === "0" ? "status-pending" : "status-delivered"}`}
-                            style={{cursor:"pointer"}}
-                            onClick={() => toggleProductActive(p)}
-                            title="Click to toggle active status"
-                          >
-                            {p.active === 0 || p.active === false || p.active === "0" ? "Inactive" : "Active"}
-                          </button>
-                        </td>
-                        <td>
-                          <button className="action-btn btn-edit" onClick={() => openEditProduct(p)}>Edit</button>
-                          <button className="action-btn btn-delete" onClick={() => deleteProduct(p.id)}>Delete</button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                <ProductListTable products={products} canBulkEdit={adminRole==="manager"||adminRole==="super_admin"} onEdit={openEditProduct} onDelete={(id)=>deleteProduct(id)} onBulkSave={async (payload)=>{ const res=await adminRequest("/api/admin-products",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); return {ok:res.ok,error:res.errorMessage}; }} onBulkDone={loadProducts} />
               )}
             </div>
           )}
@@ -2091,31 +2069,10 @@ export default function AdminPage() {
                 <div className="section-title">Blog Posts ({blogPosts.length})</div>
                 <div className="section-actions">
                   <button type="button" className="action-btn btn-view" data-refresh="blog" onClick={() => { void loadBlog(); }}>Refresh</button>
-                  <button className="add-btn" onClick={() => { setEditBlog(defaultBlog); setTimeout(()=>{if(editorRef.current)editorRef.current.innerHTML="";},50); setBlogModal("new"); }}>+ Add Post</button>
+                  <button className="add-btn" onClick={() => { setEditBlog(defaultBlog); setBlogSnap(snapshotForm(defaultBlog)); offerBlogRestore("new"); setTimeout(()=>{if(editorRef.current)editorRef.current.innerHTML="";},50); setBlogModal("new"); }}>+ Add Post</button>
                 </div>
               </div>
-              <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
-                  <tbody>
-                    {blogPosts.length === 0 && (
-                      <tr><td colSpan={5} style={{textAlign:"center",color:"rgba(255,255,255,0.3)",padding:"24px"}}>No blog posts yet. Add your first post above.</td></tr>
-                    )}
-                    {blogPosts.map(p => (
-                      <tr key={p.id} data-blog-id={String(p.id)}>
-                        <td>{p.featured_image ? <img src={p.featured_image} alt="" style={{width:44,height:44,objectFit:"cover",borderRadius:6,border:"1px solid rgba(139,0,255,0.3)"}} /> : <span style={{fontSize:"20px"}}>{p.emoji||"📝"}</span>}</td>
-                        <td style={{fontWeight:600,maxWidth:"240px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.featured?<span style={{color:"#5B21B6",marginRight:4}}>⭐</span>:null}{p.title}</td>
-                        <td><span style={{background:"rgba(139,0,255,0.1)",border:"1px solid rgba(139,0,255,0.2)",padding:"3px 10px",borderRadius:"10px",fontSize:"12px"}}>{p.category}</span></td>
-                        <td><span style={{fontSize:"11px",padding:"3px 10px",borderRadius:"10px",fontWeight:700,background:p.status==="published"?"rgba(0,200,100,0.12)":"rgba(255,180,0,0.12)",border:p.status==="published"?"1px solid rgba(0,200,100,0.3)":"1px solid rgba(255,180,0,0.3)",color:p.status==="published"?"#00c864":"#ffb400"}}>{p.status==="published"?"Published":"Draft"}</span></td>
-                        <td style={{whiteSpace:"nowrap"}}>
-                          <button className="action-btn btn-edit" onClick={() => { const faqsParsed = p.faqs ? (typeof p.faqs==="string" ? JSON.parse(p.faqs) : p.faqs) : []; setEditBlog({title:p.title,slug:p.slug||"",excerpt:p.excerpt||"",content:p.content||"",category:p.category||"Guides",emoji:p.emoji||"📝",badge:p.badge||"guide",badgeText:p.badgeText||"Guide",featured_image:p.featured_image||"",meta_title:p.meta_title||"",meta_description:p.meta_description||"",focus_keyword:p.focus_keyword||"",status:p.status||"published",featured:!!p.featured,canonical_url:p.canonical_url||"",faqs:faqsParsed}); setBlogModal(p); setTimeout(()=>{if(editorRef.current)editorRef.current.innerHTML=p.content||"";},80); }}>Edit</button>
-                          <button className="action-btn btn-delete" onClick={() => deleteBlog(p.id)}>Delete</button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <BlogListTable posts={blogPosts} canBulkEdit={adminRole==="writer"||adminRole==="manager"||adminRole==="super_admin"} onEdit={(p)=>{ const faqsParsed = p.faqs ? (typeof p.faqs==="string" ? JSON.parse(String(p.faqs)) : p.faqs) : []; setEditBlog({title:String(p.title||""),slug:String(p.slug||""),excerpt:String(p.excerpt||""),content:String(p.content||""),category:String(p.category||"Guides"),emoji:String(p.emoji||"📝"),badge:String(p.badge||"guide"),badgeText:String(p.badgeText||"Guide"),featured_image:String(p.featured_image||""),meta_title:String(p.meta_title||""),meta_description:String(p.meta_description||""),focus_keyword:String(p.focus_keyword||""),status:(p.status==="draft"?"draft":"published"),featured:!!p.featured,canonical_url:String(p.canonical_url||""),faqs:Array.isArray(faqsParsed)?faqsParsed as Array<{question:string;answer:string}>:[]}); const blogNext={title:String(p.title||""),slug:String(p.slug||""),excerpt:String(p.excerpt||""),content:String(p.content||""),category:String(p.category||"Guides"),emoji:String(p.emoji||"📝"),badge:String(p.badge||"guide"),badgeText:String(p.badgeText||"Guide"),featured_image:String(p.featured_image||""),meta_title:String(p.meta_title||""),meta_description:String(p.meta_description||""),focus_keyword:String(p.focus_keyword||""),status:(p.status==="draft"?"draft":"published") as "published"|"draft",featured:!!p.featured,canonical_url:String(p.canonical_url||""),faqs:Array.isArray(faqsParsed)?faqsParsed as Array<{question:string;answer:string}>:[]}; setBlogSnap(snapshotForm(blogNext)); offerBlogRestore(Number(p.id)); setBlogModal(p as BlogPost); setTimeout(()=>{if(editorRef.current)editorRef.current.innerHTML=String(p.content||"");},80); }} onDelete={(id)=>deleteBlog(id)} onBulkSave={async (payload)=>{ const res=await adminRequest("/api/blog",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); return {ok:res.ok,error:res.errorMessage}; }} onBulkDone={loadBlog} />
             </div>
             </div>
           )}
