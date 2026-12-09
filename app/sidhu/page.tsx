@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, Fragment } from "react";
 import dynamic from "next/dynamic";
 import { toEditorHtml } from "@/lib/contentHtml";
 import { LEGAL_DEFAULT_HTML } from "@/lib/legalContent";
-import { CLOUDINARY_FOLDER, SITE_NAME, SITE_NAME_CAPS, SITE_URL, formatPrice, parsePrice } from "@/lib/site";
+import { CLOUDINARY_FOLDER, SITE_NAME_CAPS, SITE_URL, formatPrice, parsePrice } from "@/lib/site";
 import { adminFetchList, adminRequest } from "@/lib/adminRequest";
 import { buildProductCategoryOptions } from "@/lib/adminCategoryOptions";
 import AdminBanner from "../../components/admin/AdminBanner";
@@ -32,6 +32,7 @@ import CustomerEmailSettingsPanel from "../../components/admin/CustomerEmailSett
 import OrderToolsSettingsPanel from "../../components/admin/OrderToolsSettingsPanel";
 import ThemeSettingsPanel from "../../components/admin/ThemeSettingsPanel";
 import ProductTypeField from "../../components/admin/ProductTypeField";
+import SeoPanel from "../../components/admin/SeoPanel";
 import ShippingSettingsPanel from "../../components/admin/ShippingSettingsPanel";
 import BlacklistPanel, { CustomerBlockButton } from "../../components/admin/BlacklistPanel";
 import DashboardCards from "../../components/admin/DashboardCards";
@@ -686,26 +687,16 @@ export default function AdminPage() {
   // splitting staff out of this effect adds a react-hooks/set-state-in-effect finding.
   useEffect(() => {
     if (!loggedIn) return;
-    // Writers must not call catalogue / coupon / order admin endpoints (server returns 403).
-    if (adminRole === "super_admin" || adminRole === "manager") {
-      void loadProducts();
-      void loadOrders();
-      void loadPendingBadge();
-      void loadRecentOrders();
-      void loadCustomers(1);
-      void loadCategories();
-      void loadCoupons();
-    }
-    void loadBlog();
-    void loadSections("home");
-    void loadFaqs();
-    if (adminRole === "super_admin") {
-      void loadStaff();
-    }
-    fetch("/api/site-content?page=all")
-      .then(r => r.json())
-      .then(d => { if (d && typeof d === "object") setSiteContent(d); })
-      .catch(() => {});
+    // F95: stage loaders (≤4 / group) so DB pool queueLimit is not overflowed.
+    void (async () => {
+      if (adminRole === "super_admin" || adminRole === "manager") {
+        await Promise.all([loadProducts(), loadOrders(), loadPendingBadge(), loadRecentOrders()]);
+        await Promise.all([loadCustomers(1), loadCategories(), loadCoupons(), loadBlog()]);
+      } else { await loadBlog(); }
+      const g3: Array<Promise<unknown>> = [loadSections("home"), loadFaqs(), fetch("/api/site-content?page=all").then(r => r.json()).then(d => { if (d && typeof d === "object") setSiteContent(d); }).catch(() => {})];
+      if (adminRole === "super_admin") g3.push(loadStaff());
+      await Promise.all(g3);
+    })();
   }, [loggedIn, adminRole, loadOrders, loadPendingBadge, loadRecentOrders, loadCustomers, loadProducts, loadCategories, loadBlog, loadCoupons, loadSections, loadFaqs, loadStaff]);
 
 
@@ -1561,25 +1552,7 @@ export default function AdminPage() {
               <textarea rows={3} placeholder={"✅ 1 Year Streaming Access\n✅ 10,000+ Channels\n✅ Free Setup Support"} value={editProduct.features} onChange={e => setEditProduct({...editProduct,features:e.target.value})} style={{resize:"vertical"}} />
             </div>
 
-            {/* SEO Section */}
-            <div className="seo-box">
-              <div className="seo-box-title">🔍 SEO Settings</div>
-              <div className="modal-field">
-                <label style={{display:"flex",justifyContent:"space-between"}}>
-                  SEO Title <span style={{fontSize:11,color:editProduct.seo_title.length>55?"#ff6666":editProduct.seo_title.length>40?"#00c864":"rgba(255,255,255,0.3)"}}>{editProduct.seo_title.length}/60</span>
-                </label>
-                <input placeholder={`Auto: "${editProduct.name || 'Product Name'} | ${SITE_NAME}"`} maxLength={60} value={editProduct.seo_title} onChange={e => setEditProduct({...editProduct,seo_title:e.target.value})} />
-                <div className="char-bar" style={{background:"rgba(255,255,255,0.08)",width:"100%"}}><div className="char-bar" style={{width:`${Math.min(100,(editProduct.seo_title.length/60)*100)}%`,background:editProduct.seo_title.length>55?"#ff6666":editProduct.seo_title.length>40?"#00c864":"rgba(139,0,255,0.5)"}} /></div>
-              </div>
-              <div className="modal-field">
-                <label style={{display:"flex",justifyContent:"space-between"}}>
-                  Meta Description <span style={{fontSize:11,color:editProduct.meta_description.length>=175?"#ff6666":editProduct.meta_description.length>=140?"#00c864":"rgba(255,255,255,0.3)"}}>{editProduct.meta_description.length}/180</span>
-                </label>
-                <textarea rows={2} placeholder={`Auto: Short description will be used if empty (max 180 chars)`} maxLength={180} value={editProduct.meta_description} onChange={e => setEditProduct({...editProduct,meta_description:e.target.value})} style={{resize:"none"}} />
-                <div className="char-bar" style={{background:"rgba(255,255,255,0.08)",width:"100%"}}><div className="char-bar" style={{width:`${Math.min(100,(editProduct.meta_description.length/180)*100)}%`,background:editProduct.meta_description.length>=175?"#ff6666":editProduct.meta_description.length>=140?"#00c864":"rgba(139,0,255,0.5)"}} /></div>
-              </div>
-              <div className="modal-field" style={{marginBottom:0}}><label>Focus Keyword</label><input placeholder="e.g. phone case pakistan" value={editProduct.focus_keyword} onChange={e => setEditProduct({...editProduct,focus_keyword:e.target.value})} /></div>
-            </div>
+            <SeoPanel kind="product" values={{ seo_title: editProduct.seo_title, meta_description: editProduct.meta_description, focus_keyword: editProduct.focus_keyword, name: editProduct.name, slug: editProduct.slug, short_description: editProduct.short_description, full_description: editProduct.full_description }} onChange={(patch) => setEditProduct({ ...editProduct, ...patch })} otherFocusKeywords={products.filter((p) => String(p.id) !== String(productModal === "new" ? "" : productModal?.id || "")).map((p) => String(p.focus_keyword || "")).filter(Boolean)} />
 
             <div className="modal-field" style={{display:"flex",alignItems:"center",gap:10,marginTop:8,marginBottom:4}}>
               <input type="checkbox" id="product-active" checked={editProduct.active !== 0} onChange={e => setEditProduct({...editProduct, active: e.target.checked ? 1 : 0})} />
@@ -1702,22 +1675,7 @@ export default function AdminPage() {
               <div className="modal-field"><label>Badge Text</label><input placeholder="e.g. Guide" value={editBlog.badgeText} onChange={e=>setEditBlog(p=>({...p,badgeText:e.target.value,badge:e.target.value.toLowerCase()}))} /></div>
             </div>
 
-            {/* SEO Section */}
-            <div className="seo-section">
-              <h5>🔍 SEO Settings</h5>
-              <div className="modal-field"><label>Meta Title</label><input placeholder="SEO title (50-60 chars)" value={editBlog.meta_title} onChange={e=>setEditBlog(p=>({...p,meta_title:e.target.value}))} /></div>
-              <div className="modal-field">
-                <label>Meta Description</label>
-                <textarea rows={2} placeholder="SEO description (max 180 chars)" value={editBlog.meta_description} onChange={e=>setEditBlog(p=>({...p,meta_description:e.target.value.slice(0,180)}))} style={{resize:"none"}} />
-                <div className="char-count" style={{color:editBlog.meta_description.length>=175?"#DC2626":editBlog.meta_description.length>=140?"#16A34A":"#999999"}}>{editBlog.meta_description.length}/180</div>
-              </div>
-              <div className="modal-field"><label>Focus Keyword</label><input placeholder="e.g. accessories pakistan" value={editBlog.focus_keyword} onChange={e=>setEditBlog(p=>({...p,focus_keyword:e.target.value}))} /></div>
-              <div className="modal-field" style={{marginBottom:0}}>
-                <label>Canonical URL</label>
-                <input placeholder={`${SITE_URL}/blog/${editBlog.slug||"post-slug"}`} value={editBlog.canonical_url} onChange={e=>setEditBlog(p=>({...p,canonical_url:e.target.value}))} />
-                <div style={{fontSize:11,color:"rgba(255,255,255,0.3)",marginTop:3}}>Leave empty to auto-generate from slug</div>
-              </div>
-            </div>
+            <SeoPanel kind="blog" values={{ meta_title: editBlog.meta_title, meta_description: editBlog.meta_description, focus_keyword: editBlog.focus_keyword, canonical_url: editBlog.canonical_url, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content }} onChange={(patch) => setEditBlog((p) => ({ ...p, ...patch }))} otherFocusKeywords={blogPosts.filter((p) => String(p.id) !== String(blogModal && blogModal !== "new" ? blogModal.id : "")).map((p) => String(p.focus_keyword || "")).filter(Boolean)} />
 
             {/* FAQ Section */}
             <div className="seo-section" style={{marginTop:8}}>

@@ -9,6 +9,7 @@ import { CURRENCY_CODE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublicAvailability, schemaAvailabilityUrl } from "@/lib/inventoryAvailability";
 import { getSiteContentMap } from "@/lib/siteContent";
 import { getRelatedProducts, parseRelatedCms } from "@/lib/relatedProducts";
+import { productSerpDescription, productSerpTitle, stripHtml } from "@/lib/seoMetadata";
 
 interface Product {
   id: number; name: string; description: string;
@@ -54,23 +55,13 @@ async function getProduct(slug: string): Promise<Product | null> {
   }
 }
 
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return { title: `Product Not Found | ${SITE_NAME}` };
 
-  const title = `${product.seo_title || product.name} | ${SITE_NAME}`;
-  const rawDescription =
-    product.meta_description || product.short_description || product.description || "";
-  const description = stripHtml(rawDescription);
+  const title = productSerpTitle(product);
+  const description = productSerpDescription(product);
   const image = product.og_image || product.image || "";
 
   return {

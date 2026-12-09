@@ -5,6 +5,7 @@ import pool from "../../../lib/db";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { blogSerpDescription, blogSerpTitle } from "@/lib/seoMetadata";
 
 interface Post {
   id: number; title: string; slug: string; content: string; excerpt: string;
@@ -36,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  const title = `${post.meta_title || post.title} | ${SITE_NAME} Blog`;
-  const description = post.meta_description || post.excerpt || "";
+  const title = blogSerpTitle(post);
+  const description = blogSerpDescription(post);
   const canonical = post.canonical_url || `${SITE_URL}/blog/${slug}`;
 
   return {

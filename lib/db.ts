@@ -44,7 +44,7 @@ function createPool(): mysql.Pool {
     port:            Number(process.env.DB_PORT) || 3306,
     connectionLimit: 3,
     waitForConnections: true,
-    queueLimit:      5,
+    queueLimit:      50,
     connectTimeout:  8000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
